@@ -1,0 +1,13 @@
+import React from "react";
+
+import Style from "../style/task.module.sass";
+
+export default ({ task }) => (
+	<div className={`card ${Style.task}`}>
+		<div className="card-header">
+			<p className="card-header-title">{task.title}</p>
+		</div>
+
+		<div className="card-content">{task.description}</div>
+	</div>
+);
