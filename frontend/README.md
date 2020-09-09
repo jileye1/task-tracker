@@ -8,7 +8,7 @@ This is a static website created using [Gatsby](https://www.gatsbyjs.com) that i
 
 First, run `npm i -g gatsby-cli` and restart your terminal to get the Gatsby CLI working.
 
-Then, change to the `frontend` directory and run `npm install` (or `npm i` as a shortcut.
+Then, change to the `frontend` directory and run `npm install` (or `npm i` as a shortcut).
 
 You can now run `gatsby develop` to start a live-reloading instance of the web app. Check your terminal for the link the Gatsby development server provides.
 
