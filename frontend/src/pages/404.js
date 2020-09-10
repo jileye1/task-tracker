@@ -7,7 +7,7 @@ import Container from "../components/layout/container";
 import Content from "../components/layout/content";
 
 export default () => (
-	<div>
+	<>
 		<Navbar></Navbar>
 		<Hero title="404" subtitle="Not found" colour="warning"></Hero>
 		<Section>
@@ -21,5 +21,5 @@ export default () => (
 				</Content>
 			</Container>
 		</Section>
-	</div>
+	</>
 );

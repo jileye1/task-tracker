@@ -10,7 +10,7 @@ import Board from "../components/tasks/board";
 
 export default function Home() {
 	return (
-		<div>
+		<>
 			<Navbar></Navbar>
 			<Section>
 				<Container>
@@ -18,6 +18,6 @@ export default function Home() {
 					<Board></Board>
 				</Container>
 			</Section>
-		</div>
+		</>
 	);
 }
