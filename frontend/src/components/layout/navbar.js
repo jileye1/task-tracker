@@ -17,7 +17,7 @@ export default () => (
 							}
 						}
 					`}
-					render={(data) => <span>{data.site.siteMetaData.title}</span>}
+					render={(data) => <span>{data.site.siteMetadata.title}</span>}
 				></StaticQuery>
 			</a>
 		</div>
