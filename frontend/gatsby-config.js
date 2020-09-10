@@ -5,24 +5,28 @@
  */
 
 module.exports = {
-  /* Your site config here */
-  plugins: [
-    {
-      resolve: `gatsby-plugin-sass`,
-      options: {
-        intendedSyntax: true,
-      },
-    },
-    {
-      resolve: `gatsby-plugin-manifest`,
-      options: {
-        name: `Timesheet`,
-        short_name: `Timesheet`,
-        start_url: `/`,
-        background_color: `#222`,
-        theme_color: `#b4a`,
-        display: `standalone`,
-      },
-    },
-  ],
-}
+	/* Your site config here */
+	siteMetadata: {
+		title: `Timesheet`,
+		apiKey: process.env.TIMESHEET_API_KEY || "Set an API key",
+	},
+	plugins: [
+		{
+			resolve: `gatsby-plugin-sass`,
+			options: {
+				intendedSyntax: true,
+			},
+		},
+		{
+			resolve: `gatsby-plugin-manifest`,
+			options: {
+				name: `Timesheet`,
+				short_name: `Timesheet`,
+				start_url: `/`,
+				background_color: `#222`,
+				theme_color: `#b4a`,
+				display: `standalone`,
+			},
+		},
+	],
+};

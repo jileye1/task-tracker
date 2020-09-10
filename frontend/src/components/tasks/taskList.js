@@ -10,8 +10,8 @@ export default ({ tasks, title }) => (
 			<div className={Style.bar}></div>
 		</div>
 
-		{tasks.map((task) => (
-			<Task key={task.id} task={task}></Task>
-		))}
+		{tasks
+			? tasks.map((task) => <Task key={task.id} task={task}></Task>)
+			: null}
 	</div>
 );
