@@ -28,7 +28,7 @@ module.exports = {
 				background_color: `#222`,
 				theme_color: `#b4a`,
 				display: `standalone`,
-				icon: `src/logo.svg`,
+				icon: `src/images/logo.svg`,
 			},
 		},
 		`gatsby-plugin-react-helmet`,
