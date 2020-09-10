@@ -4,6 +4,7 @@ import React from "react";
 import Section from "../components/layout/section";
 import Container from "../components/layout/container";
 import Navbar from "../components/layout/navbar";
+import Head from "../components/meta/head";
 
 // task list
 import Board from "../components/tasks/board";
@@ -11,6 +12,7 @@ import Board from "../components/tasks/board";
 export default function Home() {
 	return (
 		<>
+			<Head />
 			<Navbar></Navbar>
 			<Section>
 				<Container>

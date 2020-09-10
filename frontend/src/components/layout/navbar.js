@@ -1,25 +1,14 @@
 import React from "react";
-import { graphql, StaticQuery } from "gatsby";
 
 import navStyle from "../style/navbar.module.sass";
+import Logo from "../../images/logoWhite.svg";
 
 export default () => (
-	<nav className="navbar">
+	<nav className="navbar is-primary">
 		<div className="navbar-brand">
-			<a className={`navbar-item ${navStyle.logo}`} href="/">
-				<StaticQuery
-					query={graphql`
-						query TitleQuery {
-							site {
-								siteMetadata {
-									title
-								}
-							}
-						}
-					`}
-					render={(data) => <span>{data.site.siteMetadata.title}</span>}
-				></StaticQuery>
-			</a>
+			<div className={`navbar-item ${navStyle.logo}`}>
+				<img src={Logo} alt="Logo"></img>
+			</div>
 		</div>
 		<div className="navbar-menu">
 			<div className="navbar-start">
