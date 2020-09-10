@@ -4,10 +4,12 @@
  * See: https://www.gatsbyjs.org/docs/gatsby-config/
  */
 
+const appName = "Timesheet";
+
 module.exports = {
 	/* Your site config here */
 	siteMetadata: {
-		title: `Timesheet`,
+		title: appName,
 		apiKey: process.env.TIMESHEET_API_KEY || "Set an API key",
 	},
 	plugins: [
@@ -20,8 +22,8 @@ module.exports = {
 		{
 			resolve: `gatsby-plugin-manifest`,
 			options: {
-				name: `Timesheet`,
-				short_name: `Timesheet`,
+				name: appName,
+				short_name: appName,
 				start_url: `/`,
 				background_color: `#222`,
 				theme_color: `#b4a`,

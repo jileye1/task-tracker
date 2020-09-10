@@ -1,4 +1,5 @@
 import React from "react";
+import { graphql, StaticQuery } from "gatsby";
 
 import navStyle from "../style/navbar.module.sass";
 
@@ -6,7 +7,18 @@ export default () => (
 	<nav className="navbar">
 		<div className="navbar-brand">
 			<a className={`navbar-item ${navStyle.logo}`} href="/">
-				Timesheet
+				<StaticQuery
+					query={graphql`
+						query TitleQuery {
+							site {
+								siteMetadata {
+									title
+								}
+							}
+						}
+					`}
+					render={(data) => <span>{data.site.siteMetaData.title}</span>}
+				></StaticQuery>
 			</a>
 		</div>
 		<div className="navbar-menu">
