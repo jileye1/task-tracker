@@ -1,0 +1,14 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\backend",
+    "\\backend\\demo",
+    "\\frontend",
+    "\\frontend\\src",
+    "\\frontend\\src\\components",
+    "\\frontend\\src\\components\\layout",
+    "\\frontend\\src\\components\\tasks"
+  ],
+  "SelectedNode": "\\frontend\\src\\components\\tasks\\board.js",
+  "PreviewInSolutionExplorer": false
+}
