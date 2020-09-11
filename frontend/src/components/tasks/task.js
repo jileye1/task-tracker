@@ -14,6 +14,7 @@ export default ({ task }) => (
             <a href="#" class="card-footer-item">To Do</a>
             <a href="#" class="card-footer-item">In Progress</a>
             <a href="#" class="card-footer-item">Done</a>
+            <a href="#" class="card-footer-item">Edit</a>
         </footer>
 	</div>
 );
