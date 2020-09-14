@@ -2,7 +2,7 @@
 	"name": "timesheet",
 	"private": true,
 	"description": "An app to help students track time spent on project tasks.",
-	"version": "0.0.0",
+	"version": "0.1.0",
 	"license": "ISC",
 	"scripts": {
 		"build": "gatsby build",
