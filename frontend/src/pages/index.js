@@ -16,7 +16,6 @@ export default function Home() {
 			<Head />
 			<Navbar></Navbar>
 			<Section>
-				<Sidebar></Sidebar>
 				<Container>
 					<h2 className="title">Tasks</h2>
 					<Board></Board>
