@@ -5,6 +5,7 @@ import Section from "../components/layout/section";
 import Container from "../components/layout/container";
 import Navbar from "../components/layout/navbar";
 import Head from "../components/meta/head";
+import Sidebar from "../components/layout/sidebar";
 
 // task list
 import Board from "../components/tasks/board";
@@ -15,6 +16,7 @@ export default function Home() {
 			<Head />
 			<Navbar></Navbar>
 			<Section>
+				<Sidebar></Sidebar>
 				<Container>
 					<h2 className="title">Tasks</h2>
 					<Board></Board>
