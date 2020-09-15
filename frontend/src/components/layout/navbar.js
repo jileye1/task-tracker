@@ -4,7 +4,7 @@ import navStyle from "../style/navbar.module.sass";
 import Logo from "../../images/logoWhite.svg";
 
 export default () => (
-	<nav className={`navbar is-primary ${navStyle.barPosition}`}>
+	<nav className="navbar is-primary">
 		<div className="navbar-brand">
 			<div className={`navbar-item ${navStyle.logo}`}>
 				<img src={Logo} alt="Logo"></img>
