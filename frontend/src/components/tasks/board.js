@@ -60,7 +60,7 @@ export default () => {
 	}, [apiQuery]);
 
 	return (
-		<div className={"columns " + Style.columns}>
+		<div className={"columns is-mobile " + Style.columns}>
 			<TaskList title="Backlog" tasks={tasks}></TaskList>
 			<TaskList title="To do" tasks={apiTasks}></TaskList>
 			<TaskList title="In progress" tasks={tasks}></TaskList>
