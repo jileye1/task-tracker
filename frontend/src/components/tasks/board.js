@@ -18,7 +18,7 @@ const tasks = [
 	},
 	{
 		id: i++,
-		title: `Task ${i}`,
+		title: `Task ${i + 10}`,
 		description: "Lorem ipsum...",
 	},
 ];
@@ -40,9 +40,9 @@ export default () => {
 
 	useEffect(() => {
 		// get data
-		fetch(`https://fit2101-api.azurewebsites.net/api/demo`, {
+		fetch(`http://localhost:7071/api/demo`, {
 			body: JSON.stringify({
-				projectId: 8,
+				projectId: 5,
 			}),
 			method: "POST",
 			credentials: "include",
@@ -59,13 +59,14 @@ export default () => {
 
 	return (
 		<div className="columns is-variable is-8">
+			<TaskList title="Backlog" tasks={tasks}></TaskList>
 			<TaskList title="To do" tasks={apiTasks}></TaskList>
 			<TaskList title="In progress" tasks={tasks}></TaskList>
 			<TaskList title="Done" tasks={tasks}></TaskList>
 
-			<button class="button is-light">
-				<span class="icon is-small">
-					<i class="fas fa-plus"></i>
+			<button className="button is-light">
+				<span className="icon is-small">
+					<i className="fas fa-plus"></i>
 				</span>
 				<span>Add Task</span>
 			</button>

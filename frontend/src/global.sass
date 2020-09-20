@@ -11,3 +11,23 @@ $primary: #b4a
 
 html, body
 	font-family: 'Source Sans Pro'
+
+body
+	padding-top: 3.25em
+
+.flex
+	display: flex
+
+	.body
+		flex-grow: 1
+
+.sidebar-label
+	margin-left: 0.75em
+	margin-right: 0.5em
+	vertical-align: 0.4em
+
+	.collapsed
+		display: none
+
+	@media(max-width: 1200px)
+		display: none

@@ -15,13 +15,19 @@ export default function Home() {
 		<>
 			<Head />
 			<Navbar></Navbar>
-			<Sidebar></Sidebar>
-			<Section>
-				<Container>
-					<h2 className="title">Tasks</h2>
-					<Board></Board>
-				</Container>
-			</Section>
+			<div className="flex">
+				<div className="sidebar">
+					<Sidebar></Sidebar>
+				</div>
+				<div className="body">
+					<Section>
+						<Container>
+							<h2 className="title">Tasks</h2>
+							<Board></Board>
+						</Container>
+					</Section>
+				</div>
+			</div>
 		</>
 	);
 }
