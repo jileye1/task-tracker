@@ -4,5 +4,7 @@
     "azureFunctions.projectLanguage": "JavaScript",
     "azureFunctions.projectRuntime": "~3",
     "debug.internalConsoleOptions": "neverOpen",
-    "azureFunctions.preDeployTask": "npm prune"
+    "azureFunctions.preDeployTask": "npm prune",
+    "appService.deploySubpath": "frontend/public",
+    "appService.defaultWebAppToDeploy": "/subscriptions/0b5a6d70-3c49-47b8-899d-5f5e7cc6baa8/resourceGroups/fit2101/providers/Microsoft.Web/sites/fit2101-dev"
 }

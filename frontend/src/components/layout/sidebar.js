@@ -1,23 +1,29 @@
 import React from "react";
-// import { Icon, InlineIcon } from "@iconify/react";
+import { Icon, InlineIcon } from "@iconify/react";
 import Style from "../style/sidebar.module.sass";
+
+// icons
+import home from "@iconify/icons-ic/round-home";
+import tasks from "@iconify/icons-ic/round-dashboard";
+import projects from "@iconify/icons-ic/round-group-work";
+import graphs from "@iconify/icons-ic/round-insert-chart";
 
 export default () => (
 	<div className={Style.sidebar}>
 		<a href="/" className={Style.item}>
-			<span className="iconify" data-icon="ic:round-home"></span>
+			<Icon icon={home} />
 			<span className="sidebar-label">Home</span>
 		</a>
 		<a href="/" className={Style.active}>
-			<span className="iconify" data-icon="ic:round-dashboard"></span>
+			<Icon icon={tasks} />
 			<span className="sidebar-label">Tasks</span>
 		</a>
 		<a href="/projects" className={Style.item}>
-			<span className="iconify" data-icon="ic:round-group-work"></span>
+			<Icon icon={projects} />
 			<span className="sidebar-label">Projects</span>
 		</a>
 		<a href="/taskGraphs" className={Style.item}>
-			<span className="iconify" data-icon="ic:round-insert-chart"></span>
+			<Icon icon={graphs} />
 			<span className="sidebar-label">Graphs</span>
 		</a>
 	</div>
