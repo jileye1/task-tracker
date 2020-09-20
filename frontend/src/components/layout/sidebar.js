@@ -11,20 +11,28 @@ import graphs from "@iconify/icons-ic/round-insert-chart";
 export default () => (
 	<div className={Style.sidebar}>
 		<a href="/" className={Style.item}>
-			<Icon icon={home} />
-			<span className="sidebar-label">Home</span>
+			<div className="icon">
+				<Icon icon={home} width="100%" height="100%" />
+			</div>
+			<span className={Style.label}>Home</span>
 		</a>
-		<a href="/" className={Style.active}>
-			<Icon icon={tasks} />
-			<span className="sidebar-label">Tasks</span>
+		<a href="/" className={`${Style.active} ${Style.item}`}>
+			<i className="icon">
+				<Icon icon={tasks} width="100%" height="100%" />
+			</i>
+			<span className={Style.label}>Tasks</span>
 		</a>
 		<a href="/projects" className={Style.item}>
-			<Icon icon={projects} />
-			<span className="sidebar-label">Projects</span>
+			<i className="icon">
+				<Icon icon={projects} width="100%" height="100%" />
+			</i>
+			<span className={Style.label}>Projects</span>
 		</a>
 		<a href="/taskGraphs" className={Style.item}>
-			<Icon icon={graphs} />
-			<span className="sidebar-label">Graphs</span>
+			<i className="icon">
+				<Icon icon={graphs} width="100%" height="100%" />
+			</i>
+			<span className={Style.label}>Graphs</span>
 		</a>
 	</div>
 );
