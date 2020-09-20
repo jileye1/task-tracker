@@ -11,15 +11,28 @@ $primary: #b4a
 
 html, body
 	font-family: 'Source Sans Pro'
+	height: 100%
+	overflow: hidden
 
-body
-	padding-top: 3.25em
+#___gatsby
+	height: 100%
+
+#gatsby-focus-wrapper
+	height: 100%
 
 .flex
+	height: calc(100% - 52px)
 	display: flex
 
 	.body
+		overflow: hidden
+		height: 100%
 		flex-grow: 1
+		padding: 3rem
+		overflow-x: scroll
+
+	.sidebar
+		flex-shrink: 0
 
 .sidebar-label
 	margin-left: 0.75em

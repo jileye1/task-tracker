@@ -3,6 +3,8 @@ import { useStaticQuery, graphql } from "gatsby";
 
 import TaskList from "./taskList";
 
+import Style from "../style/board.module.sass";
+
 let i = 23;
 
 const tasks = [
@@ -58,7 +60,7 @@ export default () => {
 	}, [apiQuery]);
 
 	return (
-		<div className="columns is-variable is-8">
+		<div className={"columns " + Style.columns}>
 			<TaskList title="Backlog" tasks={tasks}></TaskList>
 			<TaskList title="To do" tasks={apiTasks}></TaskList>
 			<TaskList title="In progress" tasks={tasks}></TaskList>

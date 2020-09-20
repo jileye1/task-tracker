@@ -1,8 +1,6 @@
 import React from "react";
 
 // Our components
-import Section from "../components/layout/section";
-import Container from "../components/layout/container";
 import Navbar from "../components/layout/navbar";
 import Head from "../components/meta/head";
 import Sidebar from "../components/layout/sidebar";
@@ -20,12 +18,8 @@ export default function Home() {
 					<Sidebar></Sidebar>
 				</div>
 				<div className="body">
-					<Section>
-						<Container>
-							<h2 className="title">Tasks</h2>
-							<Board></Board>
-						</Container>
-					</Section>
+					<h2 className="title">Tasks</h2>
+					<Board></Board>
 				</div>
 			</div>
 		</>

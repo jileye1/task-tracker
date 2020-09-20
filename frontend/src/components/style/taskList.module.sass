@@ -1,10 +1,24 @@
+$barsize: 3px
+$col-padding: 1rem
+
 .title
 	text-align: center
+	display: block
 
 	h4
 		margin-bottom: 0.5em !important
 
-	.bar
-		margin: 0 auto 1em auto
-		width: 4em
-		border-bottom: 2px solid #777
+.column
+	height: 100%
+	display: flex
+	flex-direction: column
+
+.list
+	padding: $col-padding
+	min-width: calc(280px + 1rem)
+	max-width: calc(400px + 1rem)
+	border: 2px solid #f0f0f0
+	border-radius: 0.5rem
+	overflow-y: scroll
+	overflow-x: hidden
+	flex-grow: 1
