@@ -65,13 +65,6 @@ export default () => {
 			<TaskList title="To do" tasks={apiTasks}></TaskList>
 			<TaskList title="In progress" tasks={tasks}></TaskList>
 			<TaskList title="Done" tasks={tasks}></TaskList>
-
-			<button className="button is-light">
-				<span className="icon is-small">
-					<i className="fas fa-plus"></i>
-				</span>
-				<span>Add Task</span>
-			</button>
 		</div>
 	);
 };

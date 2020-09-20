@@ -3,6 +3,9 @@ import React from "react";
 import Task from "./task";
 import Style from "../style/taskList.module.sass";
 
+import { Icon } from "@iconify/react";
+import add from "@iconify/icons-ic/round-add";
+
 export default ({ tasks, title }) => (
 	<div className="column">
 		<div className={Style.column}>
@@ -11,6 +14,12 @@ export default ({ tasks, title }) => (
 			</div>
 
 			<div className={Style.list}>
+				<button className={"button is-light " + Style.button}>
+					<span className="icon">
+						<Icon icon={add} width="100%" height="100%" />
+					</span>
+					<span>Add task</span>
+				</button>
 				{tasks
 					? tasks.map((task) => <Task key={task.id} task={task}></Task>)
 					: null}
