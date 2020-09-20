@@ -9,17 +9,7 @@ module.exports = async function (context, req, items) {
 
 	context.log(`Got ${items.length} items.`);
 
-	// make it frontend friendly: this is temporary
-	tasks = items.map((item) => {
-		return {
-			id: item.id,
-			projectId: item.projectId,
-			title: item.TaskTitle,
-			description: item.TaskDesc,
-		};
-	});
-
-	const responseMessage = JSON.stringify(tasks);
+	const responseMessage = JSON.stringify(items);
 
 	context.res = {
 		// status: 200, /* Defaults to 200 */

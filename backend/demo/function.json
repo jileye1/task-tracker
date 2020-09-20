@@ -18,7 +18,7 @@
 			"name": "getTasks",
 			"databaseName": "fit2101",
 			"collectionName": "tasks",
-			"connectionStringSetting": "fit2101-ro",
+			"connectionStringSetting": "fit2101ro",
 			"direction": "in",
 			"sqlQuery": "SELECT * from c where c.projectId = {projectId}"
 		}
