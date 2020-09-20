@@ -10,7 +10,6 @@ module.exports = {
 	/* Your site config here */
 	siteMetadata: {
 		title: appName,
-		apiKey: process.env.TIMESHEET_API_KEY || "Set an API key",
 	},
 	plugins: [
 		{

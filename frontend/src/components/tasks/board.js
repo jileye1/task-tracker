@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useStaticQuery, graphql } from "gatsby";
+import config from "../../config";
 
 import TaskList from "./taskList";
 
@@ -28,28 +28,16 @@ const tasks = [
 export default () => {
 	const [apiTasks, updateApiTasks] = useState(0);
 
-	const apiQuery = useStaticQuery(
-		graphql`
-			query {
-				site {
-					siteMetadata {
-						apiKey
-					}
-				}
-			}
-		`
-	);
-
 	useEffect(() => {
 		// get data
-		fetch(`http://localhost:7071/api/demo`, {
+		fetch(`${config.apiUrl}/demo`, {
 			body: JSON.stringify({
 				projectId: 5,
 			}),
 			method: "POST",
 			credentials: "include",
 			headers: {
-				"x-functions-key": apiQuery.site.siteMetadata.apiKey,
+				"x-functions-key": config.apiKey,
 			},
 		})
 			.then((res) => res.json())
@@ -57,7 +45,7 @@ export default () => {
 				updateApiTasks(data);
 			})
 			.catch((error) => console.error(error));
-	}, [apiQuery]);
+	});
 
 	return (
 		<div className={"columns is-mobile " + Style.columns}>
