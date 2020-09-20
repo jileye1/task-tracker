@@ -1,10 +1,23 @@
+$ipv: 12px
+$iph: 16px
 $itemPadding: 12px 16px
 
 .sidebar
+  display: flex
+  flex-direction: column
   width: auto
   height: 100%
   background-color: #f0f0f0
   padding-top: 20px
+  flex-shrink: 0
+  flex-grow: 0
+
+  @media(max-width: 768px)
+    width: 100%
+    height: auto
+    padding: 0
+    flex-direction: row
+    justify-content: center
 
 .item
   color: #000
@@ -12,6 +25,9 @@ $itemPadding: 12px 16px
   padding: $itemPadding
   height: auto
   font-size: 0
+
+  @media(max-width: 768px)
+    padding: $ipv ($iph * 2)
 
   &:hover
     background-color: #ddd

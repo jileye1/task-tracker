@@ -23,13 +23,15 @@ html, body
 .flex
 	height: calc(100% - 52px)
 	display: flex
+	flex-direction: row
+
+	@media(max-width: 768px)
+		flex-direction: column-reverse
 
 	.body
 		overflow: hidden
 		height: 100%
-		flex-grow: 1
-		padding: 3rem
 		overflow-x: scroll
 
-	.sidebar
-		flex-shrink: 0
+		@media(max-width: 768px)
+			padding-top: 1.5rem

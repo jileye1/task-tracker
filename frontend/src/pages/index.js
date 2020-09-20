@@ -14,10 +14,8 @@ export default function Home() {
 			<Head />
 			<Navbar></Navbar>
 			<div className="flex">
-				<div className="sidebar">
-					<Sidebar></Sidebar>
-				</div>
-				<div className="body">
+				<Sidebar></Sidebar>
+				<div className="body section">
 					<h2 className="title">Tasks</h2>
 					<Board></Board>
 				</div>
