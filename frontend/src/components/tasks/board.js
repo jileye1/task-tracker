@@ -28,12 +28,11 @@ const tasks = [
 export default () => {
 	const [apiTasks, updateApiTasks] = useState(0);
 
+	const invariant = true;
+
 	useEffect(() => {
 		// get data
-		fetch(`${config.apiUrl}/demo`, {
-			body: JSON.stringify({
-				projectId: 5,
-			}),
+		fetch(`${config.apiUrl}/demo/5`, {
 			method: "POST",
 			credentials: "include",
 			headers: {
@@ -45,7 +44,7 @@ export default () => {
 				updateApiTasks(data);
 			})
 			.catch((error) => console.error(error));
-	});
+	}, [invariant]);
 
 	return (
 		<div className={"columns is-mobile " + Style.columns}>

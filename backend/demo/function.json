@@ -1,19 +1,26 @@
 {
-  "bindings": [
-    {
-      "authLevel": "function",
-      "type": "httpTrigger",
-      "direction": "in",
-      "name": "req",
-      "methods": [
-        "get",
-        "post"
-      ]
-    },
-    {
-      "type": "http",
-      "direction": "out",
-      "name": "res"
-    }
-  ]
+	"bindings": [
+		{
+			"authLevel": "anonymous",
+			"type": "httpTrigger",
+			"direction": "in",
+			"name": "req",
+			"methods": ["get", "post"],
+			"route": "demo/{projectId}"
+		},
+		{
+			"type": "http",
+			"direction": "out",
+			"name": "res"
+		},
+		{
+			"type": "cosmosDB",
+			"name": "getTasks",
+			"databaseName": "fit2101",
+			"collectionName": "tasks",
+			"connectionStringSetting": "fit2101-ro",
+			"direction": "in",
+			"sqlQuery": "SELECT * from c where c.projectId = {projectId}"
+		}
+	]
 }
