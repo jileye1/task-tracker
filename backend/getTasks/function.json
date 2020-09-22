@@ -8,7 +8,7 @@
       "methods": [
         "get"
       ],
-      "route": "tasks/{projectId}"
+      "route": "tasks"
     },
     {
       "type": "http",
