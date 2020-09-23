@@ -32,7 +32,7 @@ export default () => {
 
 	useEffect(() => {
 		// get data
-		fetch(`${config.apiUrl}/getTasks/`, {
+		fetch(`${config.apiUrl}/tasks/`, {
 			method: "POST",
 			credentials: "include",
 			headers: {
