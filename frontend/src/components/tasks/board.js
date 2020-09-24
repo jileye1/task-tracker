@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import config from "../../config";
-
+import TimeLog from "./timelog"
 import TaskList from "./taskList";
 
 import Style from "../style/board.module.sass";

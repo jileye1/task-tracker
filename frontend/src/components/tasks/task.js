@@ -1,5 +1,4 @@
 import React from "react";
-
 import Style from "../style/task.module.sass";
 
 export default ({ task }) => (
