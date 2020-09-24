@@ -11,7 +11,7 @@ const config = {
 		authority: global.auth.url + "B2C_1_FIT2101_MJJJ",
 		clientId: global.auth.clientId,
 		validateAuthority: false,
-		redirectUri: "http://localhost:8000",
+		redirectUri: global.authRedirectUri,
 	},
 	cache: {
 		cacheLocation: "localStorage",
