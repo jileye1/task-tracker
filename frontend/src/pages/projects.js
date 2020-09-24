@@ -8,7 +8,7 @@ export default () => (
 		<Navbar></Navbar>
 		<Hero
 			title="Not implemented"
-			subtitle="Azure AD projects page goes here."
+			subtitle="Projects page goes here."
 			colour="info"
 		></Hero>
 	</>
