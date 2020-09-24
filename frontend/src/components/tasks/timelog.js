@@ -17,7 +17,7 @@ export default () => (
 			<a href="#" className="card-footer-item">
 				Add Time
 			</a>
-			<a href="#" className="card-footer-item">
+			<a href="/taskGraphs" className="card-footer-item">
 				View Graph
 			</a>
 		</footer>
