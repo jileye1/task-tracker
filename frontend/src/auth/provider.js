@@ -1,10 +1,17 @@
 import { MsalAuthProvider, LoginType } from "react-aad-msal";
+import global from "../config";
+
+import "regenerator-runtime/runtime";
+
+const isDev = process.env.NODE_ENV !== "production";
 
 // Msal Configurations
 const config = {
 	auth: {
-		authority: "https://fit2101mjjj.b2clogin.com/fit2101mjjj.onmicrosoft.com/",
-		clientId: "23439821-a19e-463a-933c-1fab0ecd7510",
+		authority: global.auth.url + "B2C_1_FIT2101_MJJJ",
+		clientId: global.auth.clientId,
+		validateAuthority: false,
+		redirectUri: "http://localhost:8000",
 	},
 	cache: {
 		cacheLocation: "localStorage",
@@ -14,15 +21,12 @@ const config = {
 
 // Authentication Parameters
 const authenticationParameters = {
-	scopes: [
-		"user.read",
-		"https://fit2101mjjj.onmicrosoft.com/Timesheet/demo.read",
-	],
+	scopes: global.auth.scopes,
 };
 
 // Options
 const options = {
-	loginType: LoginType.Popup,
+	loginType: LoginType.Redirect,
 	tokenRefreshUri: window.location.origin + "/auth.html",
 };
 
