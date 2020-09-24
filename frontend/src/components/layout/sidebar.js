@@ -28,7 +28,7 @@ export default () => (
 			</i>
 			<span className={Style.label}>Projects</span>
 		</a>
-		<a href="/taskGraphs" className={Style.item}>
+		<a href="/graphs" className={Style.item}>
 			<i className="icon">
 				<Icon icon={graphs} width="100%" height="100%" />
 			</i>
