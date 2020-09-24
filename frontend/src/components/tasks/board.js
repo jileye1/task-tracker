@@ -52,6 +52,9 @@ export default () => {
 			<TaskList title="To do" tasks={apiTasks}></TaskList>
 			<TaskList title="In progress" tasks={tasks}></TaskList>
 			<TaskList title="Done" tasks={tasks}></TaskList>
+			<div>
+				<TimeLog></TimeLog>
+			</div>
 		</div>
 	);
 };
