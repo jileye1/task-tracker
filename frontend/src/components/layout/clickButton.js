@@ -10,7 +10,7 @@ class ClickButton extends React.Component {
               onClick={() => this.props.onClick()}
             >
             <i className="icon">
-              <Icon icon={this.props.icon} width="100%" height="100%" />
+              <Icon icon={this.props.icon}/>
             </i>
             <span>{this.props.text}</span>
             </button>
