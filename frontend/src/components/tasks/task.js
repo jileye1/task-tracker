@@ -1,27 +1,50 @@
 import React from "react";
 import Style from "../style/task.module.sass";
 
+import { Card, Button, Icon, Dropdown } from "react-bulma-components";
+
+import { Icon as Iconify } from "@iconify/react";
+import arrow from "@iconify/icons-ic/round-keyboard-arrow-down";
+import edit from "@iconify/icons-ic/round-edit";
+import archive from "@iconify/icons-ic/round-archive";
+import move from "@iconify/icons-ic/round-swap-horiz";
+
 export default ({ task }) => (
-	<div className={`card ${Style.task}`}>
-		<div className="card-header">
-			<p className="card-header-title">{task.title}</p>
-		</div>
-
-		<div className="card-content">{task.description}</div>
-
-		<footer class="card-footer">
-			<a href="#" className="card-footer-item">
-				To Do
-			</a>
-			<a href="#" className="card-footer-item">
-				In Progress
-			</a>
-			<a href="#" className="card-footer-item">
-				Done
-			</a>
-			<a href="#" className="card-footer-item">
-				Edit
-			</a>
-		</footer>
-	</div>
+	<Card className={Style.task}>
+		<Card.Header>
+			<Card.Header.Title>{task.title}</Card.Header.Title>
+			<div className="dropdown is-right">
+				<div className="dropdown-trigger">
+					<Button className={Style.button} color="white">
+						<Icon>
+							<Iconify icon={arrow} width="100%" height="100%" />
+						</Icon>
+					</Button>
+				</div>
+				<div className="dropdown-menu" id="dropdown-menu" role="menu">
+					<div className="dropdown-content">
+						<a href="#" className="dropdown-item">
+							<Icon size="small" className={Style.icon}>
+								<Iconify icon={edit} width="100%" height="100%" />
+							</Icon>
+							<span className={Style.label}>Edit</span>
+						</a>
+						<a href="#" className="dropdown-item">
+							<Icon size="small" className={Style.icon}>
+								<Iconify icon={move} width="100%" height="100%" />
+							</Icon>
+							<span className={Style.label}>Move</span>
+						</a>
+						<a href="#" className="dropdown-item">
+							<Icon size="small" className={Style.icon}>
+								<Iconify icon={archive} width="100%" height="100%" />
+							</Icon>
+							<span className={Style.label}>Archive</span>
+						</a>
+					</div>
+				</div>
+			</div>
+		</Card.Header>
+		<Card.Content>{task.description}</Card.Content>
+	</Card>
 );

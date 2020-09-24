@@ -1,6 +1,6 @@
 import React from "react";
 import Style from "../style/sidebar.module.sass";
-import { Icon, InlineIcon } from "@iconify/react";
+import { Icon } from "@iconify/react";
 
 // icons
 import home from "@iconify/icons-ic/round-home";
