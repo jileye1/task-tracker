@@ -1,6 +1,7 @@
 import React from "react";
 
 import Style from "../style/task.module.sass";
+import ClickButton from "../components/layout/clickButton";
 
 export default ({ task }) => (
 	<div className={`card ${Style.task}`}>
@@ -20,9 +21,7 @@ export default ({ task }) => (
 			<a href="#" className="card-footer-item">
 				Done
 			</a>
-			<a href="#" className="card-footer-item">
-				Edit
-			</a>
+			<ClickButton text="Edit" icon=""></ClickButton>
 		</footer>
 	</div>
 );
