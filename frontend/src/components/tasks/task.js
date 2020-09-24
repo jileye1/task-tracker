@@ -1,7 +1,7 @@
 import React from "react";
 
 import Style from "../style/task.module.sass";
-import ClickButton from "../components/layout/clickButton";
+import ClickButton from "../layout/clickButton";
 
 export default ({ task }) => (
 	<div className={`card ${Style.task}`}>
