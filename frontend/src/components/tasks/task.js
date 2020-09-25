@@ -21,7 +21,7 @@ export default ({ task, editFunc }) => (
 			<a href="#" className="card-footer-item">
 				Done
 			</a>
-			<ClickButton text="Edit" icon="" onClick={() => editFunc(task.title, task.description)}></ClickButton>
+			<ClickButton text="Edit" icon="" onClick={editFunc}></ClickButton>
 		</footer>
 	</div>
 );

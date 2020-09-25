@@ -7,9 +7,9 @@ import EditTaskDialog from "./editTaskDialog";
 import { Icon } from "@iconify/react";
 import add from "@iconify/icons-ic/round-add";
 
-const [editDialogOpen, setEditDialogOpen] = react.useState(false);
-const [chosenTitle, chooseTaskTitle] = react.useState("");
-const [chosenDesc, chooseTaskDesc] = react.useState("");
+const [editDialogOpen, setEditDialogOpen] = React.useState(false);
+const [chosenTitle, chooseTaskTitle] = React.useState("");
+const [chosenDesc, chooseTaskDesc] = React.useState("");
 
 const showEditDialog = (chosenTask) => {
 	setEditDialogOpen(true);
@@ -36,7 +36,7 @@ export default ({ tasks, title }) => {
 					<span>Add task</span>
 				</button>
 				{tasks
-					? tasks.map((task) => <Task key={task.id} task={task} onClick={() => showEditDialog(task)}></Task>)
+					? tasks.map((task) => <Task key={task.id} task={task} editFunc={() => showEditDialog(task)}></Task>)
 					: null}
 			</div>
 		</div>
