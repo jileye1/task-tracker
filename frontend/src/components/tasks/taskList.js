@@ -7,19 +7,17 @@ import EditTaskDialog from "./editTaskDialog";
 import { Icon } from "@iconify/react";
 import add from "@iconify/icons-ic/round-add";
 
-const [editDialogOpen, setEditDialogOpen] = React.useState(false);
-const [chosenTitle, chooseTaskTitle] = React.useState("");
-const [chosenDesc, chooseTaskDesc] = React.useState("");
-
-const showEditDialog = (chosenTask) => {
-	setEditDialogOpen(true);
-	chooseTaskTitle(chosenTask.title);
-	chooseTaskDesc(chosenTask.description);
-};
-
 export default ({ tasks, title }) => {
 
+	const [editDialogOpen, setEditDialogOpen] = React.useState(false);
+	const [chosenTitle, chooseTaskTitle] = React.useState("");
+	const [chosenDesc, chooseTaskDesc] = React.useState("");
 
+	const showEditDialog = (chosenTask) => {
+		setEditDialogOpen(true);
+		chooseTaskTitle(chosenTask.title);
+		chooseTaskDesc(chosenTask.description);
+	};
 
 	return (
 	<div className="column">
