@@ -6,7 +6,7 @@ class ClickButton extends React.Component {
     render() {
         return (
           <div>
-            <button
+            <button className="button"
               onClick={() => this.props.onClick()}
             >
             <i className="icon">
