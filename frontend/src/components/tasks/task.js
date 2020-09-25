@@ -3,7 +3,7 @@ import React from "react";
 import Style from "../style/task.module.sass";
 import ClickButton from "../layout/clickButton";
 
-export default ({ task }) => (
+export default ({ task, editFunc }) => (
 	<div className={`card ${Style.task}`}>
 		<div className="card-header">
 			<p className="card-header-title">{task.title}</p>
@@ -21,7 +21,7 @@ export default ({ task }) => (
 			<a href="#" className="card-footer-item">
 				Done
 			</a>
-			<ClickButton text="Edit" icon=""></ClickButton>
+			<ClickButton text="Edit" icon="" onClick={() => editFunc(task.title, task.description)}></ClickButton>
 		</footer>
 	</div>
 );

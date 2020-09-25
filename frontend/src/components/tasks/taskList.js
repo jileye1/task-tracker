@@ -2,11 +2,26 @@ import React from "react";
 
 import Task from "./task";
 import Style from "../style/taskList.module.sass";
+import EditTaskDialog from "./editTaskDialog";
 
 import { Icon } from "@iconify/react";
 import add from "@iconify/icons-ic/round-add";
 
-export default ({ tasks, title }) => (
+const [editDialogOpen, setEditDialogOpen] = react.useState(false);
+const [chosenTitle, chooseTaskTitle] = react.useState("");
+const [chosenDesc, chooseTaskDesc] = react.useState("");
+
+const showEditDialog = (chosenTask) => {
+	setEditDialogOpen(true);
+	chooseTaskTitle(chosenTask.title);
+	chooseTaskDesc(chosenTask.description);
+};
+
+export default ({ tasks, title }) => {
+
+
+
+	return (
 	<div className="column">
 		<div className={Style.column}>
 			<div className={Style.title}>
@@ -21,9 +36,10 @@ export default ({ tasks, title }) => (
 					<span>Add task</span>
 				</button>
 				{tasks
-					? tasks.map((task) => <Task key={task.id} task={task}></Task>)
+					? tasks.map((task) => <Task key={task.id} task={task} onClick={() => showEditDialog(task)}></Task>)
 					: null}
 			</div>
 		</div>
+		<EditTaskDialog open={editDialogOpen} taskTitle={chosenTitle} taskDesc={chosenDesc}></EditTaskDialog>
 	</div>
-);
+)};
