@@ -38,6 +38,6 @@ export default ({ tasks, title }) => {
 					: null}
 			</div>
 		</div>
+		<EditTaskDialog open={editDialogOpen} taskTitle={chosenTitle} taskDesc={chosenDesc}></EditTaskDialog>
 	</div>
-	<EditTaskDialog open={editDialogOpen} taskTitle={chosenTitle} taskDesc={chosenDesc}></EditTaskDialog>
 )};
