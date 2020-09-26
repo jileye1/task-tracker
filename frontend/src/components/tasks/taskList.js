@@ -3,21 +3,12 @@ import React from "react";
 import Task from "./task";
 import Style from "../style/taskList.module.sass";
 import EditTaskDialog from "./editTaskDialog";
+import {showEditDialog} from "../components/pages/index";
 
 import { Icon } from "@iconify/react";
 import add from "@iconify/icons-ic/round-add";
 
 export default ({ tasks, title }) => {
-
-	const [editDialogOpen, setEditDialogOpen] = React.useState(false);
-	const [chosenTitle, chooseTaskTitle] = React.useState("");
-	const [chosenDesc, chooseTaskDesc] = React.useState("");
-
-	const showEditDialog = (chosenTask) => {
-		setEditDialogOpen(true);
-		chooseTaskTitle(chosenTask.title);
-		chooseTaskDesc(chosenTask.description);
-	};
 
 	return (
 	<div className="column">
@@ -38,6 +29,5 @@ export default ({ tasks, title }) => {
 					: null}
 			</div>
 		</div>
-		<EditTaskDialog open={editDialogOpen} taskTitle={chosenTitle} taskDesc={chosenDesc}></EditTaskDialog>
 	</div>
 )};
