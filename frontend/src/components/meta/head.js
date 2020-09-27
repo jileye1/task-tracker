@@ -4,6 +4,8 @@ import { Helmet } from "react-helmet";
 
 import meta from "../../config";
 
+import { cacheDigest } from "../../../static/manifest.json";
+
 export default () => {
 	return (
 		<div>
@@ -13,6 +15,18 @@ export default () => {
 					rel="stylesheet"
 				/>
 				<script src={withPrefix("lib/dropdowns.js")} type="text/javascript" />
+
+				<link
+					rel="icon"
+					href={`/favicon.svg?v=${cacheDigest}`}
+					type="image/svg+xml"
+				/>
+				<link
+					rel="icon"
+					href={`/favicon-32x32.png?v=${cacheDigest}`}
+					type="image/png"
+				/>
+				<link rel="manifest" href="/manifest.json" />
 			</Helmet>
 		</div>
 	);

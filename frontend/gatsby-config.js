@@ -18,18 +18,15 @@ module.exports = {
 				intendedSyntax: true,
 			},
 		},
+		`gatsby-plugin-react-helmet`,
 		{
-			resolve: `gatsby-plugin-manifest`,
+			resolve: `gatsby-plugin-react-svg`,
 			options: {
-				name: appName,
-				short_name: appName,
-				start_url: `/`,
-				background_color: `#222`,
-				theme_color: `#b4a`,
-				display: `standalone`,
-				icon: `src/images/logo.svg`,
+				rule: {
+					include: /src\/images/,
+				},
 			},
 		},
-		`gatsby-plugin-react-helmet`,
+		`gatsby-plugin-offline`,
 	],
 };

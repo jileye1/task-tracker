@@ -1,25 +1,19 @@
 import React from "react";
 
 // Our components
-import Navbar from "../components/layout/navbar";
-import Head from "../components/meta/head";
-import Sidebar from "../components/layout/sidebar";
+import TasksPage from "../components/layout/tasksPage";
+import Landing from "../components/layout/landing";
 
-// task list
-import Board from "../components/tasks/board";
+// get msal obj to validate login
+import { msalObj } from "../auth/provider";
+
+// get details for validation
+const accountDetails = msalObj.getAccount();
+
+// check that we have a usable id token
+const loggedIn =
+	accountDetails !== null && accountDetails.idToken instanceof Object;
 
 export default function Home() {
-	return (
-		<>
-			<Head />
-			<Navbar></Navbar>
-			<div className="flex">
-				<Sidebar></Sidebar>
-				<div className="body section">
-					<h2 className="title">Tasks</h2>
-					<Board></Board>
-				</div>
-			</div>
-		</>
-	);
+	return <>{loggedIn ? <TasksPage /> : <Landing />}</>;
 }

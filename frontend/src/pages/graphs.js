@@ -1,15 +1,21 @@
 import React from "react";
 
-import Navbar from "../components/layout/navbar";
-import Hero from "../components/layout/hero";
+import { Container, Hero, Heading } from "react-bulma-components";
+
+// layout
+import Page from "../components/layout/page";
 
 export default () => (
-	<>
-		<Navbar></Navbar>
-		<Hero
-			title="Not implemented"
-			subtitle="Graphs page goes here."
-			colour="info"
-		></Hero>
-	</>
+	<Page>
+		<Hero color="info">
+			<Hero.Body>
+				<Container>
+					<Heading>Not implemented</Heading>
+					<Heading subtitle size={5}>
+						The graphs page will be here when work on it begins.
+					</Heading>
+				</Container>
+			</Hero.Body>
+		</Hero>
+	</Page>
 );

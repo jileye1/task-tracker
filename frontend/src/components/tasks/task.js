@@ -23,24 +23,24 @@ export default ({ task }) => (
 				</div>
 				<div className="dropdown-menu" id="dropdown-menu" role="menu">
 					<div className="dropdown-content">
-						<a href="#" className="dropdown-item">
+						<Dropdown.Item className={Style.action} value="edit">
 							<Icon size="small" className={Style.icon}>
 								<Iconify icon={edit} width="100%" height="100%" />
 							</Icon>
 							<span className={Style.label}>Edit</span>
-						</a>
-						<a href="#" className="dropdown-item">
+						</Dropdown.Item>
+						<Dropdown.Item className={Style.action} value="move">
 							<Icon size="small" className={Style.icon}>
 								<Iconify icon={move} width="100%" height="100%" />
 							</Icon>
 							<span className={Style.label}>Move</span>
-						</a>
-						<a href="#" className="dropdown-item">
+						</Dropdown.Item>
+						<Dropdown.Item className={Style.action} value="archive">
 							<Icon size="small" className={Style.icon}>
 								<Iconify icon={archive} width="100%" height="100%" />
 							</Icon>
 							<span className={Style.label}>Archive</span>
-						</a>
+						</Dropdown.Item>
 					</div>
 				</div>
 			</div>
