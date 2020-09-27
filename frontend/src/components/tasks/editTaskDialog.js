@@ -7,7 +7,7 @@ import ClickButton from "../layout/clickButton";
 class EditTaskDialog extends React.Component {
 	render() {
 		return (
-      <div className={dialogStyle.modalBackground} style={this.props.open ? "display:block" : "display:none"}>
+      <div className={dialogStyle.modalBackground} style={{display: this.props.open ? 'block' : 'none'}}>
 			<div className={dialogStyle.modalContent}>
       <span>{this.props.taskTitle}</span>
       <span>{this.props.taskDesc}</span>

@@ -34,4 +34,4 @@ export default function Home() {
 			<EditTaskDialog open={editDialogOpen} taskTitle={chosenTitle} taskDesc={chosenDesc}></EditTaskDialog>
 		</>
 	);
-}
+};
