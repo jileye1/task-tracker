@@ -6,7 +6,7 @@ import Style from "../style/taskList.module.sass";
 import { Icon } from "@iconify/react";
 import add from "@iconify/icons-ic/round-add";
 
-export default ({ tasks, title }) => {
+export default ({ tasks, title, editTaskFunc }) => {
 
 	return (
 	<div className="column">
@@ -23,7 +23,7 @@ export default ({ tasks, title }) => {
 					<span>Add task</span>
 				</button>
 				{tasks
-					? tasks.map((task) => <Task key={task.id} task={task}></Task>)
+					? tasks.map((task) => <Task key={task.id} task={task} editTaskCallback={editTaskFunc}></Task>)
 					: null}
 			</div>
 		</div>
