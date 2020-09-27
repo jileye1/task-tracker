@@ -24,10 +24,6 @@ import LogoBlack from "../../images/logoBlack.svg";
 import Style from "../style/landing.module.sass";
 
 class Landing extends React.Component {
-	constructor(props) {
-		super(props);
-	}
-
 	render() {
 		return (
 			<>
