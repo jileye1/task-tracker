@@ -29,7 +29,6 @@ function authCallback(error, response) {
 		) {
 			// sign-in or sign-up, so handle authentication
 			idToken = response.idToken;
-			console.log(`RETRIEVED ID TOKEN: ${idToken}`);
 		}
 	}
 }
