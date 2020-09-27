@@ -2,12 +2,11 @@ import React from "react";
 
 import { Container, Hero, Heading } from "react-bulma-components";
 
-import Navbar from "../components/layout/navbar";
+// layout
+import Page from "../components/layout/page";
 
 export default () => (
-	<>
-		<Navbar></Navbar>
-
+	<Page>
 		<Hero color="info">
 			<Hero.Body>
 				<Container>
@@ -18,5 +17,5 @@ export default () => (
 				</Container>
 			</Hero.Body>
 		</Hero>
-	</>
+	</Page>
 );
