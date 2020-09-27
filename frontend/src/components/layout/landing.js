@@ -11,11 +11,14 @@ import {
 	Button,
 	Icon,
 	Content,
+	Footer,
+	Columns,
 } from "react-bulma-components";
 
 import { Icon as Iconify } from "@iconify/react";
 import arrow from "@iconify/icons-ic/round-arrow-forward";
 import Logo from "../../images/logo.svg";
+import LogoBlack from "../../images/logoBlack.svg";
 
 // style
 import Style from "../style/landing.module.sass";
@@ -90,6 +93,29 @@ export default () => {
 					</Content>
 				</Container>
 			</Section>
+			<Footer>
+				<Container>
+					<Columns centered>
+						<Columns.Column narrow className={Style.footerLogo}>
+							<Icon size="medium">
+								<LogoBlack />
+							</Icon>
+						</Columns.Column>
+						<Columns.Column>
+							<Content>
+								<p>
+									<b>Timesheet</b> created by Team MJJJ. This is a group project
+									by students at Monash University for FIT2101.
+								</p>
+								<p>
+									Frontend powered by React and Gatsby and styled with Bulma.
+									Backend powered by Microsoft Azure.
+								</p>
+							</Content>
+						</Columns.Column>
+					</Columns>
+				</Container>
+			</Footer>
 		</>
 	);
 };
