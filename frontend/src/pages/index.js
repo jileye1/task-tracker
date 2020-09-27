@@ -28,7 +28,7 @@ export default function Home() {
 				<Sidebar></Sidebar>
 				<div className="body section">
 					<h2 className="title">Tasks</h2>
-					<Board></Board>
+					<Board editTaskDialogFunc={showEditDialog}></Board>
 				</div>
 			</div>
 			<EditTaskDialog open={editDialogOpen} taskTitle={chosenTitle} taskDesc={chosenDesc}></EditTaskDialog>
