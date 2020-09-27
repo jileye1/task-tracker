@@ -8,12 +8,14 @@ module.exports = {
 	apiKey: process.env.TIMESHEET_API_KEY || "Set an API key",
 	title: "Timesheet",
 	auth: {
+		tenant: "fit2101mjjj.onmicrosoft.com",
+		flow: "B2C_1_FIT2101_MJJJ",
 		url: "https://fit2101mjjj.b2clogin.com/fit2101mjjj.onmicrosoft.com/",
 		clientId: "23439821-a19e-463a-933c-1fab0ecd7510",
-		scopes: ["https://fit2101mjjj.onmicrosoft.com/Timesheet/demo.read"],
+		scopes: ["openid", "profile"],
+		redirectUri:
+			process.env.NODE_ENV === "production"
+				? "https://fit2101-dev.azurewebsites.net"
+				: "http://localhost:8000/",
 	},
-	authRedirectUri:
-		process.env.NODE_ENV === "production"
-			? "https://fit2101-dev.azurewebsites.net"
-			: "http://localhost:8000/",
 };
