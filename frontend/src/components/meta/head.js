@@ -13,7 +13,7 @@ export default () => {
 					rel="stylesheet"
 				/>
 				<script src={withPrefix("lib/dropdowns.js")} type="text/javascript" />
-				<script src={withPrefix("lib/login.js")} type="text/javascript" />
+				{/* <script src={withPrefix("lib/login.js")} type="text/javascript" /> */}
 			</Helmet>
 		</div>
 	);

@@ -10,7 +10,7 @@ import Style from "../style/navbar.module.sass";
 import Logo from "../../images/logoWhite.svg";
 
 export default () => (
-	<Navbar color="primary">
+	<Navbar color="primary" fixed="top">
 		<Navbar.Brand>
 			<Navbar.Item className={Style.logo}>
 				<img src={Logo} alt={`${config.title} logo`}></img>

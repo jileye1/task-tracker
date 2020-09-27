@@ -10,9 +10,12 @@ $primary: #b4a
 @import ../node_modules/bulma/sass/layout/_all
 
 html, body
-	font-family: 'Source Sans Pro'
 	height: 100%
-	overflow: hidden
+	overflow-y: hidden
+
+body
+	font-family: 'Source Sans Pro'
+	color: #333
 
 #___gatsby
 	height: 100%
@@ -20,18 +23,11 @@ html, body
 #gatsby-focus-wrapper
 	height: 100%
 
-.flex
-	height: calc(100% - 52px)
-	display: flex
-	flex-direction: row
+.body
+	height: 100%
+	margin-left: 10rem
 
 	@media(max-width: 768px)
-		flex-direction: column-reverse
-
-	.body
-		overflow: hidden
-		height: 100%
-		overflow-x: scroll
-
-		@media(max-width: 768px)
-			padding-top: 1.5rem
+		height: calc(100% - 3rem)
+		padding-top: 1.5rem
+		margin-left: 0

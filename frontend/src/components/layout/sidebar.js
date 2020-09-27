@@ -1,31 +1,55 @@
 import React from "react";
 import Style from "../style/sidebar.module.sass";
-import { Icon } from "@iconify/react";
+import config from "../../config";
+
+import { Icon as Iconify } from "@iconify/react";
+import { Icon } from "react-bulma-components";
+
+// logo
+import logo from "../../images/logoBlack.svg";
 
 // icons
 import tasks from "@iconify/icons-ic/round-dashboard";
 import projects from "@iconify/icons-ic/round-group-work";
 import graphs from "@iconify/icons-ic/round-insert-chart";
+import settings from "@iconify/icons-ic/round-settings";
 
 export default () => (
 	<div className={Style.sidebar}>
+		<div className={`${Style.logo}`}>
+			<Icon>
+				<img
+					src={logo}
+					alt={`${config.title} logo`}
+					width="100%"
+					height="100%"
+				></img>
+			</Icon>
+			<span className={Style.label}>Timesheet</span>
+		</div>
 		<a href="/" className={`${Style.active} ${Style.item}`}>
 			<i className="icon">
-				<Icon icon={tasks} width="100%" height="100%" />
+				<Iconify icon={tasks} width="100%" height="100%" />
 			</i>
 			<span className={Style.label}>Tasks</span>
 		</a>
 		<a href="/projects" className={Style.item}>
 			<i className="icon">
-				<Icon icon={projects} width="100%" height="100%" />
+				<Iconify icon={projects} width="100%" height="100%" />
 			</i>
 			<span className={Style.label}>Projects</span>
 		</a>
 		<a href="/graphs" className={Style.item}>
 			<i className="icon">
-				<Icon icon={graphs} width="100%" height="100%" />
+				<Iconify icon={graphs} width="100%" height="100%" />
 			</i>
 			<span className={Style.label}>Graphs</span>
+		</a>
+		<a href="/settings" className={`${Style.item} ${Style.settings}`}>
+			<Icon>
+				<Iconify icon={settings} width="100%" height="100%" />
+			</Icon>
+			<span className={Style.label}>Settings</span>
 		</a>
 	</div>
 );
