@@ -46,4 +46,4 @@ function logout() {
 	msalObj.logout();
 }
 
-export { msalObj, loginRequest };
+export { msalObj, loginRequest, login, logout };
