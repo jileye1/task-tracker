@@ -34,7 +34,7 @@ export default () => (
 			<Icon>
 				<Logo width="100%" height="100%" />
 			</Icon>
-			<span className={Style.label}>Timesheet</span>
+			<span className={Style.label}>{config.title}</span>
 		</div>
 		<a href="/" className={`${Style.item} ${autoActive("")}`}>
 			<i className="icon">
