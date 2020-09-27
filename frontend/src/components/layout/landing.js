@@ -20,7 +20,10 @@ import logo from "../../images/logo.svg";
 // style
 import Style from "../style/landing.module.sass";
 
-export default ({ children }) => {
+// MSAL authentication trigger
+import { login } from "../../auth/provider";
+
+export default () => {
 	return (
 		<>
 			<Head />
@@ -47,7 +50,7 @@ export default ({ children }) => {
 							{config.title} helps teams keep track of the time they spend on
 							projects.
 						</Heading>
-						<Button color="primary" inverted size="medium">
+						<Button color="primary" inverted size="medium" onClick={login}>
 							<span>Sign in or sign up</span>
 							<Icon>
 								<Iconify icon={arrow} height="75%" width="75%" />

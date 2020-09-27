@@ -1,4 +1,4 @@
-import Msal from "msal";
+import * as Msal from "msal";
 
 import config from "../config";
 
@@ -44,4 +44,4 @@ function logout() {
 	msalObj.logout();
 }
 
-export default { msalObj, login, logout };
+export { msalObj, login, logout };

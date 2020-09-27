@@ -16,7 +16,4 @@ const loginRequest = {
 	scopes: config.auth.scopes,
 };
 
-export default {
-	msalConf,
-	loginRequest,
-};
+export { msalConf, loginRequest };
