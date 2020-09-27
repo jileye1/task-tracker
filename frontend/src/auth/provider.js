@@ -1,14 +1,6 @@
-import * as Msal from "msal";
-
 import config from "../config";
 
 import { msalConf, loginRequest } from "./config";
-
-// create msal object
-const msalObj = new Msal.UserAgentApplication(msalConf);
-
-// create idtoken variable
-let idToken;
 
 // callback for redirect authentication
 function authCallback(error, response) {
@@ -27,22 +19,9 @@ function authCallback(error, response) {
 			response.tokenType === "id_token" &&
 			response.idToken.claims["tfp"] === config.auth.flow
 		) {
-			// sign-in or sign-up, so handle authentication
-			idToken = response.idToken;
+			console.log("logged in");
 		}
 	}
 }
 
-msalObj.handleRedirectCallback(authCallback);
-
-// login function
-function login() {
-	msalObj.loginRedirect(loginRequest);
-}
-
-// logout function
-function logout() {
-	msalObj.logout();
-}
-
-export { msalObj, loginRequest, login, logout };
+export { authCallback, msalConf, loginRequest };

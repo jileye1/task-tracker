@@ -4,16 +4,36 @@ import React from "react";
 import TasksPage from "../components/layout/tasksPage";
 import Landing from "../components/layout/landing";
 
+// get msal
+import * as Msal from "msal";
+
 // get msal obj to validate login
-import { msalObj } from "../auth/provider";
+import { msalConf, loginRequest, authCallback } from "../auth/provider";
 
-// get details for validation
-const accountDetails = msalObj.getAccount();
+class Home extends React.Component {
+	constructor(props) {
+		super(props);
+		this.state = { content: <div></div> };
+	}
 
-// check that we have a usable id token
-const loggedIn =
-	accountDetails !== null && accountDetails.idToken instanceof Object;
+	componentDidMount() {
+		const msalObj = new Msal.UserAgentApplication(msalConf);
 
-export default function Home() {
-	return <>{loggedIn ? <TasksPage /> : <Landing />}</>;
+		msalObj.handleRedirectCallback(authCallback);
+
+		this.setState({
+			content:
+				msalObj.getAccount() !== null ? (
+					<TasksPage />
+				) : (
+					<Landing loginFunction={() => msalObj.loginRedirect(loginRequest)} />
+				),
+		});
+	}
+
+	render() {
+		return <>{this.state.content}</>;
+	}
 }
+
+export default Home;
