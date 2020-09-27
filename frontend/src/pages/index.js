@@ -24,6 +24,7 @@ export default function Home() {
 		<>
 			<Head />
 			<Navbar></Navbar>
+			<EditTaskDialog open={editDialogOpen} taskTitle={chosenTitle} taskDesc={chosenDesc}></EditTaskDialog>
 			<div className="flex">
 				<Sidebar></Sidebar>
 				<div className="body section">
@@ -31,7 +32,6 @@ export default function Home() {
 					<Board editTaskDialogFunc={showEditDialog}></Board>
 				</div>
 			</div>
-			<EditTaskDialog open={editDialogOpen} taskTitle={chosenTitle} taskDesc={chosenDesc}></EditTaskDialog>
 		</>
 	);
 };
