@@ -6,7 +6,7 @@ import { Icon as Iconify } from "@iconify/react";
 import { Icon } from "react-bulma-components";
 
 // logo
-import logo from "../../images/logoBlack.svg";
+import Logo from "../../images/logo.svg";
 
 // icons
 import tasks from "@iconify/icons-ic/round-dashboard";
@@ -32,12 +32,7 @@ export default () => (
 	<div className={Style.sidebar}>
 		<div className={`${Style.logo}`}>
 			<Icon>
-				<img
-					src={logo}
-					alt={`${config.title} logo`}
-					width="100%"
-					height="100%"
-				></img>
+				<Logo width="100%" height="100%" />
 			</Icon>
 			<span className={Style.label}>Timesheet</span>
 		</div>

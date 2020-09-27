@@ -1,25 +1,24 @@
 import React from "react";
 
 import {
-	Container,
 	Section,
-	Hero,
+	Container,
 	Content,
+	Hero,
 	Heading,
 } from "react-bulma-components";
 
-// our components
-import Navbar from "../components/layout/navbar";
+// layout
+import Page from "../components/layout/page";
 
 export default () => (
-	<>
-		<Navbar></Navbar>
+	<Page>
 		<Hero color="warning">
 			<Hero.Body>
 				<Container>
 					<Heading>404</Heading>
 					<Heading subtitle size={5}>
-						Not found
+						Not found.
 					</Heading>
 				</Container>
 			</Hero.Body>
@@ -35,5 +34,5 @@ export default () => (
 				</Content>
 			</Container>
 		</Section>
-	</>
+	</Page>
 );

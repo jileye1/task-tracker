@@ -15,7 +15,7 @@ import {
 
 import { Icon as Iconify } from "@iconify/react";
 import arrow from "@iconify/icons-ic/round-arrow-forward";
-import logo from "../../images/logo.svg";
+import Logo from "../../images/logo.svg";
 
 // style
 import Style from "../style/landing.module.sass";
@@ -31,12 +31,7 @@ export default () => {
 				<Container>
 					<Heading className={Style.logo}>
 						<Icon size="large">
-							<img
-								src={logo}
-								alt={`${config.title} logo`}
-								width="100%"
-								height="100%"
-							></img>
+							<Logo width="100%" height="100%" />
 						</Icon>
 						<span>{config.title}</span>
 					</Heading>
