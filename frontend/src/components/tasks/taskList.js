@@ -2,8 +2,6 @@ import React from "react";
 
 import Task from "./task";
 import Style from "../style/taskList.module.sass";
-import EditTaskDialog from "./editTaskDialog";
-import {showEditDialog} from "/frontend/src/pages/index";
 
 import { Icon } from "@iconify/react";
 import add from "@iconify/icons-ic/round-add";
@@ -25,7 +23,7 @@ export default ({ tasks, title }) => {
 					<span>Add task</span>
 				</button>
 				{tasks
-					? tasks.map((task) => <Task key={task.id} task={task} editFunc={() => showEditDialog(task)}></Task>)
+					? tasks.map((task) => <Task key={task.id} task={task}></Task>)
 					: null}
 			</div>
 		</div>
