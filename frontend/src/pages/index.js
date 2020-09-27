@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useState} from "react";
 
 // Our components
 import Navbar from "../components/layout/navbar";
@@ -9,9 +9,9 @@ import EditTaskDialog from "../components/tasks/editTaskDialog";
 // task list
 import Board from "../components/tasks/board";
 
-const [editDialogOpen, setEditDialogOpen] = React.useState(false);
-const [chosenTitle, chooseTaskTitle] = React.useState("");
-const [chosenDesc, chooseTaskDesc] = React.useState("");
+const [editDialogOpen, setEditDialogOpen] = useState(false);
+const [chosenTitle, chooseTaskTitle] = useState("");
+const [chosenDesc, chooseTaskDesc] = useState("");
 
 export const showEditDialog = (chosenTask) => {
 	setEditDialogOpen(true);
