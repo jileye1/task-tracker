@@ -9,17 +9,18 @@ import EditTaskDialog from "../components/tasks/editTaskDialog";
 // task list
 import Board from "../components/tasks/board";
 
-const [editDialogOpen, setEditDialogOpen] = useState(false);
-const [chosenTitle, chooseTaskTitle] = useState("");
-const [chosenDesc, chooseTaskDesc] = useState("");
-
-export const showEditDialog = (chosenTask) => {
-	setEditDialogOpen(true);
-	chooseTaskTitle(chosenTask.title);
-	chooseTaskDesc(chosenTask.description);
-};
-
 export default function Home() {
+
+	const [editDialogOpen, setEditDialogOpen] = useState(false);
+	const [chosenTitle, chooseTaskTitle] = useState("");
+	const [chosenDesc, chooseTaskDesc] = useState("");
+
+	export const showEditDialog = (chosenTask) => {
+		setEditDialogOpen(true);
+		chooseTaskTitle(chosenTask.title);
+		chooseTaskDesc(chosenTask.description);
+	};
+
 	return (
 		<>
 			<Head />
