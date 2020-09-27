@@ -34,6 +34,8 @@ function authCallback(error, response) {
 	}
 }
 
+msalObj.handleRedirectCallback(authCallback);
+
 // login function
 function login() {
 	msalObj.loginRedirect(loginRequest);
@@ -44,4 +46,4 @@ function logout() {
 	msalObj.logout();
 }
 
-export { msalObj, login, logout };
+export { msalObj, loginRequest };

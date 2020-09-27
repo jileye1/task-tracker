@@ -10,7 +10,7 @@ module.exports = {
 	auth: {
 		tenant: "fit2101mjjj.onmicrosoft.com",
 		flow: "B2C_1_FIT2101_MJJJ",
-		url: "https://fit2101mjjj.b2clogin.com/fit2101mjjj.onmicrosoft.com/",
+		url: "https://fit2101mjjj.b2clogin.com/tfp/fit2101mjjj.onmicrosoft.com/",
 		clientId: "23439821-a19e-463a-933c-1fab0ecd7510",
 		scopes: ["openid", "profile"],
 		redirectUri:
