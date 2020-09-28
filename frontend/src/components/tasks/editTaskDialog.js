@@ -6,6 +6,14 @@ import ClickButton from "../layout/clickButton";
 
 class EditTaskDialog extends React.Component {
 
+	constructor(props){
+		super(props);
+		this.state = {
+			title: this.props.task.title,
+			description: this.props.task.description
+		};
+	}
+
 	closeDialog(shouldSave){
 			if (shouldSave) {
 					// Code to update task goes here
@@ -15,25 +23,29 @@ class EditTaskDialog extends React.Component {
 	}
 
 	setTitle(event){
-			console.log(event.target.value);
+			this.setState({title: event.target.value})
+			console.log(this.state.title);
+			console.log(this.state.description);
 	}
 
 	setDesc(event){
-			console.log(event.target.value);
+			this.setState({description: event.target.value})
+			console.log(this.state.title);
+			console.log(this.state.description);
 	}
 
 	render() {
 		return (
       <div className={dialogStyle.modalBackground} style={{display: this.props.open ? 'block' : 'none'}}>
 				<div className={dialogStyle.modalContent}>
-		      <h2>Title:</h2>
-					<InputField type="text" placeholder="Enter title" value={this.props.task.title} onChange={(e) => this.setTitle(e)}></InputField>
-					<h2>Description:</h2>
-					<InputField type="text" placeholder="Enter description" value={this.props.task.description} onChange={(e) => this.setDesc(e)}></InputField>
-					<span>
+					<div className={dialogStyle.flexContent}>
+			      <h2>Title:</h2>
+						<InputField type="text" placeholder="Enter title" value={this.state.title} onChange={(e) => this.setTitle(e)}></InputField>
+						<h2>Description:</h2>
+						<InputField type="text" placeholder="Enter description" value={this.state.description} onChange={(e) => this.setDesc(e)}></InputField>
+					</div>
 						<ClickButton text="Save" icon="" onClick={() => this.closeDialog(true)}></ClickButton>
 						<ClickButton text="Discard" icon="" onClick={() => this.closeDialog(false)}></ClickButton>
-					</span>
 	      </div>
       </div>
 		);
