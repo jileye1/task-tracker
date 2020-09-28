@@ -1,21 +1,42 @@
 import React from "react";
 
-import { Container, Hero, Heading } from "react-bulma-components";
+import SettingsPage from "../components/pages/settings";
+import Loading from "../components/layout/loading";
+import Landing from "../components/layout/landing";
 
-// layout
-import Page from "../components/layout/page";
+// get msal
+import * as Msal from "msal";
 
-export default () => (
-	<Page>
-		<Hero color="info">
-			<Hero.Body>
-				<Container>
-					<Heading>Not implemented</Heading>
-					<Heading subtitle size={5}>
-						The settings page will be here when work on it begins.
-					</Heading>
-				</Container>
-			</Hero.Body>
-		</Hero>
-	</Page>
-);
+// get msal obj to validate login
+import { msalConf, loginRequest, authCallback } from "../auth/provider";
+
+class Settings extends React.Component {
+	constructor(props) {
+		super(props);
+		this.state = { content: <Loading /> };
+	}
+
+	componentDidMount() {
+		const msalObj = new Msal.UserAgentApplication(msalConf);
+
+		msalObj.handleRedirectCallback(authCallback);
+
+		this.setState({
+			content:
+				msalObj.getAccount() !== null ? (
+					<SettingsPage
+						logoutFunction={() => msalObj.logout()}
+						account={msalObj.getAccount()}
+					/>
+				) : (
+					<Landing loginFunction={() => msalObj.loginRedirect(loginRequest)} />
+				),
+		});
+	}
+
+	render() {
+		return <>{this.state.content}</>;
+	}
+}
+
+export default Settings;
