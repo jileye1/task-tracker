@@ -23,8 +23,8 @@ export default function Home() {
 	return (
 		<>
 			<Head />
-			<Navbar></Navbar>
 			<EditTaskDialog open={editDialogOpen} taskTitle={chosenTitle} taskDesc={chosenDesc}></EditTaskDialog>
+			<Navbar></Navbar>
 			<div className="flex">
 				<Sidebar></Sidebar>
 				<div className="body section">
