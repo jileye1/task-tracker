@@ -15,7 +15,7 @@ class EditTaskDialog extends React.Component {
 					<InputField type="text" value={this.props.taskDesc}></InputField>
 				<div>
 					<ClickButton text="Save" icon="" onClick={() => {}}></ClickButton>
-					<ClickButton text="Discard" icon="" onClick={() => {}}}></ClickButton>
+					<ClickButton text="Discard" icon="" onClick={() => {}}></ClickButton>
 				</div>
 	      </div>
       </div>
