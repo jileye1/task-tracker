@@ -1,25 +1,29 @@
 import React from "react";
 
+import { Card, Icon, Content } from "react-bulma-components";
+import { Icon as Iconify } from "@iconify/react";
+import arrowDown from "@iconify/icons-ic/round-keyboard-arrow-down";
+
 export default () => (
-	<div className="card">
-		<header className="card-header">
-			<p className="card-header-title">Time Log</p>
-			<a href="#" className="card-header-icon" aria-label="more options">
-				<span className="icon">
-					<i className="fas fa-angle-down" aria-hidden="true"></i>
-				</span>
-			</a>
-		</header>
-		<div className="card-content">
-			<div className="content">User time spent on tasks (Place holder)</div>
-		</div>
-		<footer className="card-footer">
-			<a href="#" className="card-footer-item">
-				Add Time
-			</a>
-			<a href="/taskGraphs" className="card-footer-item">
-				View Graph
-			</a>
-		</footer>
-	</div>
+	<>
+		<Card>
+			<Card.Header>
+				<Card.Header.Title>Time Log</Card.Header.Title>
+				<Card.Header.Icon>
+					<Icon>
+						<Iconify icon={arrowDown} width="100%" height="100%" />
+					</Icon>
+				</Card.Header.Icon>
+			</Card.Header>
+			<Card.Content>
+				<Content>
+					<p>User time spent on tasks (placeholder)</p>
+				</Content>
+			</Card.Content>
+			<Card.Footer>
+				<Card.Footer.Item>Add time</Card.Footer.Item>
+				<Card.Footer.Item>View graph</Card.Footer.Item>
+			</Card.Footer>
+		</Card>
+	</>
 );
