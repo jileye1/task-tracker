@@ -11,19 +11,25 @@ import Board from "../components/tasks/board";
 
 export default function Home() {
 	const [editDialogOpen, setEditDialogOpen] = useState(false);
-	const [chosenTitle, chooseTaskTitle] = useState("");
-	const [chosenDesc, chooseTaskDesc] = useState("");
+	const [chosenTask, chooseTask] = useState({
+		id: 0,
+		title: "",
+		description: "",
+	});
 
 	const showEditDialog = (chosenTask) => {
 		setEditDialogOpen(true);
-		chooseTaskTitle(chosenTask.title);
-		chooseTaskDesc(chosenTask.description);
+		chooseTask(chosenTask);
+	};
+
+	const closeEditDialog = () => {
+		setEditDialogOpen(false);
 	};
 
 	return (
 		<>
 			<Head />
-			<EditTaskDialog open={editDialogOpen} taskTitle={chosenTitle} taskDesc={chosenDesc}></EditTaskDialog>
+			<EditTaskDialog open={editDialogOpen} task={chosenTask} handleClose={closeEditDialog}></EditTaskDialog>
 			<Navbar></Navbar>
 			<div className="flex">
 				<Sidebar></Sidebar>
