@@ -3,6 +3,7 @@ import React from "react";
 // Our components
 import TasksPage from "../components/layout/tasksPage";
 import Landing from "../components/layout/landing";
+import Loading from "../components/layout/loading";
 
 // get msal
 import * as Msal from "msal";
@@ -13,7 +14,7 @@ import { msalConf, loginRequest, authCallback } from "../auth/provider";
 class Home extends React.Component {
 	constructor(props) {
 		super(props);
-		this.state = { content: <div></div> };
+		this.state = { content: <Loading /> };
 	}
 
 	componentDidMount() {
