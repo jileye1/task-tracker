@@ -45,7 +45,7 @@ export default ({ editTaskDialogFunc }) => {
 				updateApiTasks(data);
 			})
 			.catch((error) => console.error(error));
-	}, [invariant]);
+	}, []);
 
 	return (
 		<div className={"columns is-mobile " + Style.columns}>
