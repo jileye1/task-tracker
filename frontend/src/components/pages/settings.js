@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Section, Heading, Card, Icon } from "react-bulma-components";
+import { Section, Heading, Card } from "react-bulma-components";
 
 // layout
 import Page from "../layout/page";

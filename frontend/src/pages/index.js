@@ -2,8 +2,8 @@ import React from "react";
 
 // Our components
 import TasksPage from "../components/layout/tasksPage";
-import Landing from "../components/layout/landing";
-import Loading from "../components/layout/loading";
+import Landing from "../components/pages/landing";
+import Loading from "../components/pages/loading";
 
 // get msal
 import * as Msal from "msal";
