@@ -3,7 +3,7 @@ import React from "react";
 import { Modal, Media, Content } from "react-bulma-components";
 
 // Creating the archive button to view tasks that have been archived
-export default () => (
+export default () => {
     /*<div className="modal">
         <div className="modal-background"></div>
         <div className="modal-card">
@@ -20,6 +20,7 @@ export default () => (
             </footer>
         </div>
     </div>*/
+    return (
     <>
         <Modal>
             <Modal.Card>
@@ -40,4 +41,5 @@ export default () => (
             </Modal.Card>
         </Modal>
     </>
-);
+    );
+};
