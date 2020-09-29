@@ -57,7 +57,7 @@ export default ({editTaskDialogFunc}) => {
 				<TimeLog></TimeLog>
 			</div>
 			<div>
-				<Archive></Archive>
+				<button onClick={Archive}>Archive</button>
 			</div>
 		</div>
 	);
