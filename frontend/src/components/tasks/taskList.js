@@ -12,9 +12,11 @@ export default ({ tasks, title, editTaskFunc }) => {
 	return (
 		<Columns.Column>
 			<div className={Style.column}>
-				<Heading size={5} renderAs="h2" className={Style.title}>
-					{title}
-				</Heading>
+				{title && (
+					<Heading size={5} renderAs="h2" className={Style.title}>
+						{title}
+					</Heading>
+				)}
 
 				<div className={Style.list}>
 					<Button color="light" className={Style.button}>

@@ -1,9 +1,12 @@
 import React from "react";
 
-import { Section, Heading } from "react-bulma-components";
+import { Section, Heading, Columns, Button } from "react-bulma-components";
 
 // task list
 import Board from "../tasks/board";
+
+// archive
+import Archive from "../tasks/archive";
 
 // import layout
 import Page from "./page";
@@ -15,7 +18,15 @@ export default () => {
 	return (
 		<Page className={Style.page}>
 			<Section className="body">
-				<Heading>Tasks</Heading>
+				<Columns>
+					<Columns.Column>
+						<Heading>Tasks</Heading>
+					</Columns.Column>
+					<Columns.Column narrow>
+						<Archive />
+					</Columns.Column>
+				</Columns>
+
 				<Board></Board>
 			</Section>
 		</Page>

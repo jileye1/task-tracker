@@ -27,7 +27,7 @@ export default () => {
 					href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap"
 					rel="stylesheet"
 				/>
-				<script src={withPrefix("lib/dropdowns.js")} type="text/javascript" />
+				{/* <script src={withPrefix("lib/dropdowns.js")} type="text/javascript" /> */}
 
 				<link
 					rel="icon"

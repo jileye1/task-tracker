@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import config from "../../config";
-import TimeLog from "./timelog"
+import TimeLog from "./timelog";
 import TaskList from "./taskList";
 import Archive from "./archive";
 
@@ -26,7 +26,7 @@ const tasks = [
 	},
 ];
 
-export default ({editTaskDialogFunc}) => {
+export default ({ editTaskDialogFunc }) => {
 	const [apiTasks, updateApiTasks] = useState(0);
 
 	const invariant = true;
@@ -53,10 +53,6 @@ export default ({editTaskDialogFunc}) => {
 			<TaskList title="To do" tasks={apiTasks}></TaskList>
 			<TaskList title="In progress" tasks={tasks}></TaskList>
 			<TaskList title="Done" tasks={tasks}></TaskList>
-			<div>
-				<TimeLog></TimeLog>
-				<Archive></Archive>
-			</div>
 		</div>
 	);
 };
