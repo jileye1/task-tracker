@@ -14,6 +14,15 @@ class EditTaskDialog extends React.Component {
 		};
 	}
 
+	componentWillReceiveProps(nextProps){
+		if (this.state.title != nextProps.task.title || this.state.description != nextProps.task.description){
+			this.setState({
+				title: nextProps.task.title,
+				description: nextProps.task.description
+			});
+		}
+	}
+
 	closeDialog(shouldSave){
 			if (shouldSave) {
 					// Code to update task goes here
