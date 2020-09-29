@@ -1,14 +1,18 @@
 import React from "react";
+import { Icon } from "@iconify/react";
 
 class ClickButton extends React.Component {
 
     render() {
         return (
           <div>
-            <button
+            <button className="button"
               onClick={() => this.props.onClick()}
             >
-              {this.props.text}
+            <i className="icon">
+              <Icon icon={this.props.icon}/>
+            </i>
+            <span>{this.props.text}</span>
             </button>
           </div>
         );

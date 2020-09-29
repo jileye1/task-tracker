@@ -25,7 +25,7 @@ const tasks = [
 	},
 ];
 
-export default () => {
+export default ({editTaskDialogFunc}) => {
 	const [apiTasks, updateApiTasks] = useState(0);
 
 	const invariant = true;
