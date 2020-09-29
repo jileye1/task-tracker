@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import config from "../../config";
 import TimeLog from "./timelog"
 import TaskList from "./taskList";
-import Archive from "./archive";
 
 import Style from "../style/board.module.sass";
 
@@ -55,9 +54,6 @@ export default ({editTaskDialogFunc}) => {
 			<TaskList title="Done" tasks={tasks}></TaskList>
 			<div>
 				<TimeLog></TimeLog>
-			</div>
-			<div>
-				<Archive></Archive>
 			</div>
 		</div>
 	);
