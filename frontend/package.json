@@ -20,6 +20,7 @@
 		"gatsby-plugin-react-helmet": "^3.3.11",
 		"gatsby-plugin-react-svg": "^3.0.0",
 		"gatsby-plugin-sass": "^2.3.13",
+		"md5": "^2.3.0",
 		"msal": "^1.4.0",
 		"node-sass": "^4.14.1",
 		"react": "^16.12.0",
