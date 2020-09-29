@@ -7,7 +7,7 @@ import Loading from "../components/pages/loading";
 import * as Msal from "msal";
 
 // get msal obj to validate login
-import { msalConf, authCallback } from "../auth/provider";
+import { msalConf } from "../auth/provider";
 
 class Settings extends React.Component {
 	constructor(props) {
