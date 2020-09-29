@@ -25,7 +25,9 @@ export default ({ logoutFunction, account }) => {
 								<Image
 									rounded
 									size={64}
-									src={`https://www.gravatar.com/avatar/${md5(email)}`}
+									src={`https://www.gravatar.com/avatar/${md5(
+										email
+									)}?d=identicon`}
 									alt="your photo"
 								/>
 							</Columns.Column>
@@ -36,7 +38,7 @@ export default ({ logoutFunction, account }) => {
 								</Heading>
 								<p className={Style.gravatar}>
 									<small>
-										Photo provided by{" "}
+										Photo provided through{" "}
 										<a href="https://gravatar.com">Gravatar</a>
 									</small>
 								</p>
