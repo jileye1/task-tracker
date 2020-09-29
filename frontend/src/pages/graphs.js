@@ -18,8 +18,6 @@ class Graphs extends React.Component {
 	componentDidMount() {
 		const msalObj = new Msal.UserAgentApplication(msalConf);
 
-		msalObj.handleRedirectCallback(authCallback);
-
 		if (msalObj.getAccount() !== null)
 			this.setState({
 				content: <GraphsPage />,

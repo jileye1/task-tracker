@@ -24,8 +24,9 @@ export default ({ logoutFunction, account }) => {
 							<Columns.Column narrow>
 								<Image
 									rounded
-									size={48}
+									size={64}
 									src={`https://www.gravatar.com/avatar/${md5(email)}`}
+									alt="your photo"
 								/>
 							</Columns.Column>
 							<Columns.Column>
@@ -33,6 +34,12 @@ export default ({ logoutFunction, account }) => {
 								<Heading subtitle size={6}>
 									{email}
 								</Heading>
+								<p className={Style.gravatar}>
+									<small>
+										Photo provided by{" "}
+										<a href="https://gravatar.com">Gravatar</a>
+									</small>
+								</p>
 							</Columns.Column>
 						</Columns>
 					</Card.Content>
