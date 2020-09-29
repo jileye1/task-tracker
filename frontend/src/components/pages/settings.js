@@ -1,6 +1,7 @@
 import React from "react";
+import md5 from "md5";
 
-import { Section, Heading, Card } from "react-bulma-components";
+import { Section, Heading, Card, Image, Columns } from "react-bulma-components";
 
 // layout
 import Page from "../layout/page";
@@ -8,20 +9,40 @@ import Page from "../layout/page";
 // style
 import Style from "../style/settings.module.sass";
 
-export default ({ logoutFunction, account }) => (
-	<Page>
-		<Section>
-			<Heading>Settings</Heading>
-			<Heading size={4}>Profile</Heading>
+export default ({ logoutFunction, account }) => {
+	const email = account && account.idTokenClaims["emails"][0];
 
-			<Card className={Style.profile}>
-				<Card.Content>
-					<Heading size={5}>{account && account.name}</Heading>
-				</Card.Content>
-				<Card.Footer renderAs="a">
-					<Card.Footer.Item onClick={logoutFunction}>Log out</Card.Footer.Item>
-				</Card.Footer>
-			</Card>
-		</Section>
-	</Page>
-);
+	return (
+		<Page>
+			<Section>
+				<Heading>Settings</Heading>
+				<Heading size={4}>Profile</Heading>
+
+				<Card className={Style.profile}>
+					<Card.Content>
+						<Columns>
+							<Columns.Column narrow>
+								<Image
+									rounded
+									size={48}
+									src={`https://www.gravatar.com/avatar/${md5(email)}`}
+								/>
+							</Columns.Column>
+							<Columns.Column>
+								<Heading size={5}>{account && account.name}</Heading>
+								<Heading subtitle size={6}>
+									{email}
+								</Heading>
+							</Columns.Column>
+						</Columns>
+					</Card.Content>
+					<Card.Footer renderAs="a">
+						<Card.Footer.Item onClick={logoutFunction}>
+							Log out
+						</Card.Footer.Item>
+					</Card.Footer>
+				</Card>
+			</Section>
+		</Page>
+	);
+};
