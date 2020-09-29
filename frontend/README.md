@@ -43,12 +43,16 @@ If you decide to deploy yourself, you **must** provision yourself an API key fro
 
 All important code is in the `src` folder, structured as such:
 
+- **auth**: code for managing authentication.
 - **components**: snippets of JS/HTML/Sass used to build up the website piece-by-piece.
   - **layout**: components critical to laying out the website
   - **style**: specific style sheets for components - they'll have matching names before the `.module.sass` extension
     - Note: we're using Sass to make things a little easier to write & because it lets us interface with Bulma's styles better
   - **tasks**: components just related to displaying tasks
   - more to come...
+  - **pages**: components that contain the content for a given page
+- **images**: the logo as a series of SVGs
 - **pages**: actual pages you can reach, for example:
   - `index.js` can be reached at `fit2101.azurewebsites.net`
   - `login.js` can be reached at `fit2101.azurewebsites.net/login`
+  - These are all basic wrappers that import and insert the actual content inside **components/pages**.
