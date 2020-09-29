@@ -15,8 +15,8 @@ class EditTaskDialog extends React.Component {
 
 	componentWillReceiveProps(nextProps) {
 		if (
-			this.state.title != nextProps.task.title ||
-			this.state.description != nextProps.task.description
+			this.state.title !== nextProps.task.title ||
+			this.state.description !== nextProps.task.description
 		) {
 			this.setState({
 				title: nextProps.task.title,
