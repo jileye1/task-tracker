@@ -1,29 +1,37 @@
 import React from "react";
 
-import navStyle from "../style/navbar.module.sass";
+import { Navbar, Icon } from "react-bulma-components";
+import { Icon as Iconify } from "@iconify/react";
+import account from "@iconify/icons-ic/round-account-circle";
+
+import config from "../../config";
+
+import Style from "../style/navbar.module.sass";
 import Logo from "../../images/logoWhite.svg";
 
 export default () => (
-	<nav className="navbar is-primary">
-		<div className="navbar-brand">
-			<div className={`navbar-item ${navStyle.logo}`}>
-				<img src={Logo} alt="Logo"></img>
-			</div>
-		</div>
-		<div className="navbar-menu">
-			<div className="navbar-start">
-				<a className="navbar-item" href="/">
-					Home
-				</a>
-			</div>
-			<div className="navbar-end">
-				<a className="navbar-item" href="/settings">
-					Settings
-				</a>
-				<a className="navbar-item" href="/login">
-					Login
-				</a>
-			</div>
-		</div>
-	</nav>
+	<Navbar color="primary" fixed="top">
+		<Navbar.Brand>
+			<Navbar.Item className={Style.logo}>
+				<img src={Logo} alt={`${config.title} logo`}></img>
+			</Navbar.Item>
+			<Navbar.Burger />
+		</Navbar.Brand>
+		<Navbar.Menu>
+			<Navbar.Container position="end">
+				<Navbar.Item dropdown hoverable>
+					<Navbar.Link>
+						<Icon>
+							<Iconify icon={account} width="100%" height="100%" />
+						</Icon>
+					</Navbar.Link>
+					<Navbar.Dropdown right>
+						<Navbar.Item>Profile</Navbar.Item>
+						<Navbar.Item>Settings</Navbar.Item>
+						<Navbar.Item>Log out</Navbar.Item>
+					</Navbar.Dropdown>
+				</Navbar.Item>
+			</Navbar.Container>
+		</Navbar.Menu>
+	</Navbar>
 );

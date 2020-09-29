@@ -1,38 +1,74 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Style from "../style/sidebar.module.sass";
-import { Icon, InlineIcon } from "@iconify/react";
+import config from "../../config";
+
+import { Icon as Iconify } from "@iconify/react";
+import { Icon } from "react-bulma-components";
+
+// logo
+import Logo from "../../images/logo.svg";
 
 // icons
-import home from "@iconify/icons-ic/round-home";
 import tasks from "@iconify/icons-ic/round-dashboard";
 import projects from "@iconify/icons-ic/round-group-work";
 import graphs from "@iconify/icons-ic/round-insert-chart";
+import settings from "@iconify/icons-ic/round-settings";
 
-export default () => (
-	<div className={Style.sidebar}>
-		<a href="/" className={Style.item}>
-			<div className="icon">
-				<Icon icon={home} width="100%" height="100%" />
+export default () => {
+	const [location, setLocation] = useState(null);
+
+	useEffect(() => {
+		setLocation(window.location.pathname.split("/")[1]);
+	}, []);
+
+	return (
+		<div className={Style.sidebar}>
+			<div className={`${Style.logo}`}>
+				<Icon>
+					<Logo width="100%" height="100%" />
+				</Icon>
+				<span className={Style.label}>{config.title}</span>
 			</div>
-			<span className={Style.label}>Home</span>
-		</a>
-		<a href="/" className={`${Style.active} ${Style.item}`}>
-			<i className="icon">
-				<Icon icon={tasks} width="100%" height="100%" />
-			</i>
-			<span className={Style.label}>Tasks</span>
-		</a>
-		<a href="/projects" className={Style.item}>
-			<i className="icon">
-				<Icon icon={projects} width="100%" height="100%" />
-			</i>
-			<span className={Style.label}>Projects</span>
-		</a>
-		<a href="/taskGraphs" className={Style.item}>
-			<i className="icon">
-				<Icon icon={graphs} width="100%" height="100%" />
-			</i>
-			<span className={Style.label}>Graphs</span>
-		</a>
-	</div>
-);
+			<a
+				href="/"
+				className={`${Style.item} ${location === "" ? Style.active : ""}`}
+			>
+				<i className="icon">
+					<Iconify icon={tasks} width="100%" height="100%" />
+				</i>
+				<span className={`${Style.label}`}>Tasks</span>
+			</a>
+			<a
+				href="/projects"
+				className={`${Style.item} ${
+					location === "projects" ? Style.active : ""
+				}`}
+			>
+				<i className="icon">
+					<Iconify icon={projects} width="100%" height="100%" />
+				</i>
+				<span className={Style.label}>Projects</span>
+			</a>
+			<a
+				href="/graphs"
+				className={`${Style.item} ${location === "graphs" ? Style.active : ""}`}
+			>
+				<i className="icon">
+					<Iconify icon={graphs} width="100%" height="100%" />
+				</i>
+				<span className={Style.label}>Graphs</span>
+			</a>
+			<a
+				href="/settings"
+				className={`${Style.item} ${Style.settings} ${
+					location === "settings" ? Style.active : ""
+				}`}
+			>
+				<Icon>
+					<Iconify icon={settings} width="100%" height="100%" />
+				</Icon>
+				<span className={Style.label}>Settings</span>
+			</a>
+		</div>
+	);
+};

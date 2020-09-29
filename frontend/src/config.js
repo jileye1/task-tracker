@@ -1,7 +1,21 @@
+// import { siteMetadata } from "../gatsby-config";
+
 module.exports = {
 	apiUrl:
 		process.env.NODE_ENV === "production"
 			? "https://fit2101-api.azurewebsites.net/api"
 			: "http://localhost:7071/api",
 	apiKey: process.env.TIMESHEET_API_KEY || "Set an API key",
+	title: "Timesheet",
+	auth: {
+		tenant: "fit2101mjjj.onmicrosoft.com",
+		flow: "B2C_1_FIT2101_MJJJ",
+		url: "https://fit2101mjjj.b2clogin.com/tfp/fit2101mjjj.onmicrosoft.com/",
+		clientId: "23439821-a19e-463a-933c-1fab0ecd7510",
+		scopes: ["openid", "profile"],
+		redirectUri:
+			process.env.NODE_ENV === "production"
+				? "https://fit2101-dev.azurewebsites.net"
+				: "http://localhost:8000/",
+	},
 };

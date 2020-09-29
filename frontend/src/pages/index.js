@@ -1,43 +1,40 @@
 import React, {useState} from "react";
 
 // Our components
-import Navbar from "../components/layout/navbar";
-import Head from "../components/meta/head";
-import Sidebar from "../components/layout/sidebar";
-import EditTaskDialog from "../components/tasks/editTaskDialog";
+import TasksPage from "../components/layout/tasksPage";
+import Landing from "../components/layout/landing";
+import Loading from "../components/layout/loading";
 
-// task list
-import Board from "../components/tasks/board";
+// get msal
+import * as Msal from "msal";
 
-export default function Home() {
-	const [editDialogOpen, setEditDialogOpen] = useState(false);
-	const [chosenTask, chooseTask] = useState({
-		id: 0,
-		title: "",
-		description: "",
-	});
+// get msal obj to validate login
+import { msalConf, loginRequest, authCallback } from "../auth/provider";
 
-	const showEditDialog = (chosenTask) => {
-		setEditDialogOpen(true);
-		chooseTask(chosenTask);
-	};
+class Home extends React.Component {
+	constructor(props) {
+		super(props);
+		this.state = { content: <Loading /> };
+	}
 
-	const closeEditDialog = () => {
-		setEditDialogOpen(false);
-	};
+	componentDidMount() {
+		const msalObj = new Msal.UserAgentApplication(msalConf);
 
-	return (
-		<>
-			<Head />
-			<EditTaskDialog open={editDialogOpen} task={chosenTask} handleClose={closeEditDialog}></EditTaskDialog>
-			<Navbar></Navbar>
-			<div className="flex">
-				<Sidebar></Sidebar>
-				<div className="body section">
-					<h2 className="title">Tasks</h2>
-					<Board editTaskDialogFunc={showEditDialog}></Board>
-				</div>
-			</div>
-		</>
-	);
-};
+		msalObj.handleRedirectCallback(authCallback);
+
+		this.setState({
+			content:
+				msalObj.getAccount() !== null ? (
+					<TasksPage />
+				) : (
+					<Landing loginFunction={() => msalObj.loginRedirect(loginRequest)} />
+				),
+		});
+	}
+
+	render() {
+		return <>{this.state.content}</>;
+	}
+}
+
+export default Home;
