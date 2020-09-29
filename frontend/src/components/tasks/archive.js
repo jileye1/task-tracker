@@ -1,8 +1,10 @@
 import React from "react";
 
+import { Modal, Media, Content } from "react-bulma-components";
+
 // Creating the archive button to view tasks that have been archived
 export default () => (
-    <div className="modal">
+    /*<div className="modal">
         <div className="modal-background"></div>
         <div className="modal-card">
             <header className="modal-card-head">
@@ -17,5 +19,25 @@ export default () => (
                 <button className="button">Cancel</button>
             </footer>
         </div>
-    </div>
+    </div>*/
+    <>
+        <Modal>
+            <Modal.Card>
+                <Modal.Card.Head>   
+                    <Modal.Card.Title>
+                        Archive
+                    </Modal.Card.Title>
+                </Modal.Card.Head>
+                <Modal.Card.Body>
+                    <Media>
+                        <Media.Item>
+                            <Content>
+                            <p>Archived Tasks (Placeholder)</p>
+                            </Content>
+                        </Media.Item>
+                    </Media>
+                </Modal.Card.Body>
+            </Modal.Card>
+        </Modal>
+    </>
 );
