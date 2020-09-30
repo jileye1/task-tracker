@@ -18,6 +18,8 @@ import Style from "../style/taskPage.module.sass";
 import EditTaskDialog from "../tasks/editTaskDialog";
 
 export default () => {
+
+	const [addDialogOpen, showAddDialog] = React.useState(false);
 	const [editDialogOpen, showEditDialog] = React.useState(false);
 	const [chosenTask, chooseTask] = React.useState(
 		{id: 0,
@@ -31,7 +33,14 @@ export default () => {
 
 	return (
 		<Page className={Style.page}>
-		<EditTaskDialog open={editDialogOpen} task={chosenTask} handleClose={() => showEditDialog(false)}></EditTaskDialog>
+		<EditTaskDialog open={addDialogOpen} task={{id: 0,
+		 title: "",
+	   description: ""}}
+		 handleClose={() => showAddDialog(false)}
+		 isEditting={false}>
+		 </EditTaskDialog>
+		<EditTaskDialog open={editDialogOpen} task={chosenTask} handleClose={() => showEditDialog(false)}
+		isEditting={true}></EditTaskDialog>
 			<Section className="body">
 				<Columns>
 					<Columns.Column>
@@ -41,8 +50,7 @@ export default () => {
 						<Archive />
 					</Columns.Column>
 				</Columns>
-
-				<Board editTaskDialogFunc={popUpEditDialog}></Board>
+				<Board editTaskDialogFunc={popUpEditDialog} addTaskDialogFunc={() => showAddDialog(true)}></Board>
 			</Section>
 		</Page>
 	);

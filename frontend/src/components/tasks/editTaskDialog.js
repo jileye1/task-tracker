@@ -27,7 +27,11 @@ class EditTaskDialog extends React.Component {
 
 	closeDialog(shouldSave) {
 		if (shouldSave) {
-			// Code to update task goes here
+			if (this.props.isEditting){
+				// Code to update task goes here
+		  } else {
+				// Code to add new task goes here
+			}
 		}
 
 		this.props.handleClose();
@@ -48,6 +52,7 @@ class EditTaskDialog extends React.Component {
 				style={{ display: this.props.open ? "block" : "none" }}
 			>
 				<div className={dialogStyle.modalContent}>
+					<h1>{this.props.isEditting ? "Edit Task" : "New Task"}</h1>
 					<div className={dialogStyle.flexContent}>
 						<h2>Title:</h2>
 						<InputField
@@ -65,12 +70,12 @@ class EditTaskDialog extends React.Component {
 						></InputField>
 					</div>
 					<ClickButton
-						text="Save"
+						text={this.props.isEditting ? "Save" : "Add"}
 						icon=""
 						onClick={() => this.closeDialog(true)}
 					></ClickButton>
 					<ClickButton
-						text="Discard"
+						text={this.props.isEditting ? "Discard" : "Cancel"}
 						icon=""
 						onClick={() => this.closeDialog(false)}
 					></ClickButton>

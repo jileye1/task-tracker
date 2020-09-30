@@ -26,7 +26,7 @@ const tasks = [
 	},
 ];
 
-export default ({ editTaskDialogFunc }) => {
+export default ({ editTaskDialogFunc, addTaskDialogFunc }) => {
 	const [apiTasks, updateApiTasks] = useState(0);
 
 	const invariant = true;
@@ -49,10 +49,10 @@ export default ({ editTaskDialogFunc }) => {
 
 	return (
 		<div className={"columns is-mobile " + Style.columns}>
-			<TaskList title="Backlog" tasks={tasks} editTaskFunc={editTaskDialogFunc}></TaskList>
-			<TaskList title="To do" tasks={apiTasks} editTaskFunc={editTaskDialogFunc}></TaskList>
-			<TaskList title="In progress" tasks={tasks} editTaskFunc={editTaskDialogFunc}></TaskList>
-			<TaskList title="Done" tasks={tasks} editTaskFunc={editTaskDialogFunc}></TaskList>
+			<TaskList title="Backlog" tasks={tasks} editTaskFunc={editTaskDialogFunc} addTaskFunc={addTaskDialogFunc}></TaskList>
+			<TaskList title="To do" tasks={apiTasks} editTaskFunc={editTaskDialogFunc} addTaskFunc={addTaskDialogFunc}></TaskList>
+			<TaskList title="In progress" tasks={tasks} editTaskFunc={editTaskDialogFunc} addTaskFunc={addTaskDialogFunc}></TaskList>
+			<TaskList title="Done" tasks={tasks} editTaskFunc={editTaskDialogFunc} addTaskFunc={addTaskDialogFunc}></TaskList>
 		</div>
 	);
 };
