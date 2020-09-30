@@ -35,14 +35,10 @@ class EditTaskDialog extends React.Component {
 
 	setTitle(event) {
 		this.setState({ title: event.target.value });
-		console.log(this.state.title);
-		console.log(this.state.description);
 	}
 
 	setDesc(event) {
 		this.setState({ description: event.target.value });
-		console.log(this.state.title);
-		console.log(this.state.description);
 	}
 
 	render() {
