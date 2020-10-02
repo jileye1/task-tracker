@@ -1,0 +1,25 @@
+{
+	"bindings": [
+		{
+			"authLevel": "anonymous",
+			"type": "httpTrigger",
+			"direction": "in",
+			"name": "req",
+			"methods": ["get"],
+			"route": "test-fetch-tasks"
+		},
+		{
+			"type": "http",
+			"direction": "out",
+			"name": "res"
+		},
+		{
+			"type": "cosmosDB",
+			"direction": "in",
+			"name": "tasks",
+			"ConnectionStringSetting": "fit2101ro",
+			"databaseName": "fit2101",
+			"collectionName": "tasks"
+		}
+	]
+}

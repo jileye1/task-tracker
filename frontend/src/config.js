@@ -12,7 +12,11 @@ module.exports = {
 		flow: "B2C_1_FIT2101_MJJJ",
 		url: "https://fit2101mjjj.b2clogin.com/tfp/fit2101mjjj.onmicrosoft.com/",
 		clientId: "23439821-a19e-463a-933c-1fab0ecd7510",
-		scopes: ["openid", "profile"],
+		scopes: [
+			"openid",
+			"profile",
+			"https://fit2101mjjj.onmicrosoft.com/api/user.api",
+		],
 		redirectUri:
 			process.env.NODE_ENV === "production"
 				? "https://fit2101-dev.azurewebsites.net"

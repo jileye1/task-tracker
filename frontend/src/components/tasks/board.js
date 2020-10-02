@@ -26,33 +26,82 @@ const tasks = [
 	},
 ];
 
-export default ({ editTaskDialogFunc, addTaskDialogFunc }) => {
-	const [apiTasks, updateApiTasks] = useState(0);
+class Board extends React.Component {
+	state = {
+		tasks: [],
+		authToken: "",
+	};
 
-	const invariant = true;
+	componentDidMount() {
+		// get localstorage tasks
+		const storedTasks = localStorage.getItem("tasks");
 
-	useEffect(() => {
+		if (storedTasks) {
+			this.setState({
+				tasks: JSON.parse(storedTasks),
+			});
+		}
+
+		// start task fetch
+		this.fetchTasks();
+	}
+
+	/**
+	 * Fetches tasks from the API
+	 */
+	fetchTasks() {
+		// get auth details
+		const authToken = this.props.authToken;
+
+		const projectId = "951bc569-0981-45af-a10c-a5fc61ab72f7";
+
 		// get data
-		fetch(`${config.apiUrl}/tasks/`, {
-			method: "POST",
+		fetch(`${config.apiUrl}/test-fetch-tasks?projectId=${projectId}`, {
+			method: "GET",
 			credentials: "include",
 			headers: {
-				"x-functions-key": config.apiKey,
+				Authorization: `Bearer ${authToken}`,
 			},
 		})
 			.then((res) => res.json())
 			.then((data) => {
-				updateApiTasks(data);
+				// store to localStorage
+				localStorage.setItem("tasks", JSON.stringify(data));
+
+				// update state
+				this.setState({
+					...this.state,
+					tasks: data,
+				});
 			})
 			.catch((error) => console.error(error));
-	}, []);
+	}
 
-	return (
-		<div className={"columns is-mobile " + Style.columns}>
-			<TaskList title="Backlog" tasks={tasks} editTaskFunc={editTaskDialogFunc} addTaskFunc={addTaskDialogFunc}></TaskList>
-			<TaskList title="To do" tasks={apiTasks} editTaskFunc={editTaskDialogFunc} addTaskFunc={addTaskDialogFunc}></TaskList>
-			<TaskList title="In progress" tasks={tasks} editTaskFunc={editTaskDialogFunc} addTaskFunc={addTaskDialogFunc}></TaskList>
-			<TaskList title="Done" tasks={tasks} editTaskFunc={editTaskDialogFunc} addTaskFunc={addTaskDialogFunc}></TaskList>
-		</div>
-	);
-};
+	/**
+	 * Returns the task list filtered by their status field
+	 *
+	 * @param {String} status value of status field to filter by
+	 */
+	filterByStatus(status) {
+		return this.state.tasks.filter((task) => task["status"] === status);
+	}
+
+	render() {
+		return (
+			<div className={"columns is-mobile " + Style.columns}>
+				<TaskList
+					title="Backlog"
+					tasks={this.filterByStatus("backlog")}
+				></TaskList>
+				<TaskList title="To do" tasks={this.filterByStatus("toDo")}></TaskList>
+				<TaskList
+					title="In progress"
+					tasks={this.filterByStatus("inProgress")}
+				></TaskList>
+				<TaskList title="Done" tasks={this.filterByStatus("done")}></TaskList>
+			</div>
+		);
+	}
+}
+
+export default Board;

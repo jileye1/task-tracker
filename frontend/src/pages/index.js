@@ -25,7 +25,7 @@ class Home extends React.Component {
 		this.setState({
 			content:
 				msalObj.getAccount() !== null ? (
-					<TasksPage />
+					<TasksPage msal={msalObj} />
 				) : (
 					<Landing loginFunction={() => msalObj.loginRedirect(loginRequest)} />
 				),
