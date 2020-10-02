@@ -49,41 +49,37 @@ class Board extends React.Component {
 	/**
 	 * Fetches tasks from the API
 	 */
-	async fetchTasks() {
+	fetchTasks() {
 		// get auth details
-		const authToken = await this.props.msal
+		this.props.msal
 			.acquireTokenSilent({
 				scopes: config.auth.apiScopes,
 			})
-			.catch((error) => {
-				console.log("Silent token acquisition failed.");
-				return this.props.msal.acquireTokenRedirect({
-					scopes: config.auth.apiScopes,
-				});
-			});
+			.then((token) => {
+				const projectId = "951bc569-0981-45af-a10c-a5fc61ab72f7";
 
-		const projectId = "951bc569-0981-45af-a10c-a5fc61ab72f7";
+				// get data
+				fetch(`${config.apiUrl}/test-fetch-tasks?projectId=${projectId}`, {
+					method: "GET",
+					credentials: "include",
+					headers: {
+						Authorization: `Bearer ${token.accessToken}`,
+					},
+				})
+					.then((res) => res.json())
+					.then((data) => {
+						// store to localStorage
+						localStorage.setItem("tasks", JSON.stringify(data));
 
-		// get data
-		fetch(`${config.apiUrl}/test-fetch-tasks?projectId=${projectId}`, {
-			method: "GET",
-			credentials: "include",
-			headers: {
-				Authorization: `Bearer ${authToken.accessToken}`,
-			},
-		})
-			.then((res) => res.json())
-			.then((data) => {
-				// store to localStorage
-				localStorage.setItem("tasks", JSON.stringify(data));
-
-				// update state
-				this.setState({
-					...this.state,
-					tasks: data,
-				});
+						// update state
+						this.setState({
+							...this.state,
+							tasks: data,
+						});
+					})
+					.catch((error) => console.error(error));
 			})
-			.catch((error) => console.error(error));
+			.catch((error) => console.log("Waiting on token acquisition..."));
 	}
 
 	/**

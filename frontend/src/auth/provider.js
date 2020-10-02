@@ -3,7 +3,7 @@ import config from "../config";
 import { msalConf, loginRequest } from "./config";
 
 // callback for redirect authentication
-function authCallback(error, response) {
+const authCallback = (msalObj) => (error, response) => {
 	// handle errors
 	if (error) {
 		console.log(error);
@@ -19,9 +19,20 @@ function authCallback(error, response) {
 			response.tokenType === "id_token" &&
 			response.idToken.claims["tfp"] === config.auth.flow
 		) {
-			console.log("logged in");
+			// go fetch the access token:
+			msalObj
+				.acquireTokenSilent({
+					scopes: config.auth.apiScopes,
+				})
+				.catch((error) => {
+					console.log("Silent token acquisition failed.");
+
+					msalObj.acquireTokenRedirect({
+						scopes: config.auth.apiScopes,
+					});
+				});
 		}
 	}
-}
+};
 
 export { authCallback, msalConf, loginRequest };

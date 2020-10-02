@@ -20,7 +20,7 @@ class Home extends React.Component {
 	componentDidMount() {
 		const msalObj = new Msal.UserAgentApplication(msalConf);
 
-		msalObj.handleRedirectCallback(authCallback);
+		msalObj.handleRedirectCallback(authCallback(msalObj));
 
 		this.setState({
 			content:
