@@ -1,8 +1,31 @@
-module.exports = async function (context, req, tasks) {
-	// get project ID from the query string
-	const projectId = req.query.projectId;
+const jwtDecode = require("jwt-decode");
 
-	context.res = {
-		body: tasks.filter((task) => task.projectId === projectId),
-	};
+module.exports = async function (context, req, tasks) {
+	// get JWT and decode it: Azure validates signatures before this function
+	// can run, so we can just take the payload and decode it
+	const jwt = String(req.headers.authorization).split(" ")[1];
+
+	// decode it
+	const token = jwtDecode(jwt);
+
+	// get userId
+	const userId = token.sub;
+
+	const project = context.bindings.project[0];
+
+	// check if user is in project
+	const userInProject = project.members.find(
+		(member, index) => member.id == userId
+	);
+
+	if (userInProject) {
+		context.res = {
+			body: tasks.filter((task) => task.projectId === project.id),
+		};
+	} else {
+		context.res = {
+			status: 403,
+			body: "You do not have access to this project.",
+		};
+	}
 };

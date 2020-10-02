@@ -49,9 +49,18 @@ class Board extends React.Component {
 	/**
 	 * Fetches tasks from the API
 	 */
-	fetchTasks() {
+	async fetchTasks() {
 		// get auth details
-		const authToken = this.props.authToken;
+		const authToken = await this.props.msal
+			.acquireTokenSilent({
+				scopes: config.auth.apiScopes,
+			})
+			.catch((error) => {
+				console.log("Silent token acquisition failed.");
+				return this.props.msal.acquireTokenRedirect({
+					scopes: config.auth.apiScopes,
+				});
+			});
 
 		const projectId = "951bc569-0981-45af-a10c-a5fc61ab72f7";
 
@@ -60,7 +69,7 @@ class Board extends React.Component {
 			method: "GET",
 			credentials: "include",
 			headers: {
-				Authorization: `Bearer ${authToken}`,
+				Authorization: `Bearer ${authToken.accessToken}`,
 			},
 		})
 			.then((res) => res.json())
