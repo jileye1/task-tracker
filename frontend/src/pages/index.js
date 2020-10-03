@@ -1,7 +1,7 @@
 import React from "react";
 
 // Our components
-import TasksPage from "../components/layout/tasksPage";
+import Tasks from "../components/pages/tasks";
 import Landing from "../components/pages/landing";
 import Loading from "../components/pages/loading";
 
@@ -25,7 +25,7 @@ class Home extends React.Component {
 		this.setState({
 			content:
 				msalObj.getAccount() !== null ? (
-					<TasksPage msal={msalObj} />
+					<Tasks msal={msalObj} />
 				) : (
 					<Landing loginFunction={() => msalObj.loginRedirect(loginRequest)} />
 				),

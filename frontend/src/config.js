@@ -19,4 +19,8 @@ module.exports = {
 				? "https://fit2101-dev.azurewebsites.net"
 				: "http://localhost:8000/",
 	},
+	endpoints: {
+		getAllTasks: "test-fetch-tasks",
+		addTask: "addTask",
+	},
 };
