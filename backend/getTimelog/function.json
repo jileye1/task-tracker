@@ -1,0 +1,26 @@
+{
+	"bindings": [
+		{
+			"authLevel": "function",
+			"type": "httpTrigger",
+			"direction": "in",
+			"name": "req",
+			"methods": ["get"],
+			"route": "tasks"
+		},
+		{
+			"type": "http",
+			"direction": "out",
+			"name": "res"
+		},
+		{
+			"type": "cosmosDB",
+			"name": "getTasks",
+			"databaseName": "fit2101",
+			"collectionName": "tasks",
+			"connectionStringSetting": "fit2101ro",
+			"direction": "in",
+			"sqlQuery": "SELECT c.Estimate, c.timelog from c where c.id = {taskId}"
+		}
+	]
+}
