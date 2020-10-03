@@ -20,7 +20,7 @@
 			"collectionName": "tasks",
 			"connectionStringSetting": "fit2101ro",
 			"direction": "in",
-			"sqlQuery": "SELECT c.Estimate, c.timelog from c where c.id = {taskId}"
+			"sqlQuery": "SELECT c.timelog[0].timeTaken AS timeTaken FROM c where c.id = {taskId}"
 		}
 	]
 }
