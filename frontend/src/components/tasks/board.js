@@ -1,30 +1,9 @@
 import React, { useEffect, useState } from "react";
 import config from "../../config";
-import TimeLog from "./timelog";
 import TaskList from "./taskList";
 import Archive from "./archive";
 
 import Style from "../style/board.module.sass";
-
-let i = 23;
-
-const tasks = [
-	{
-		id: i++,
-		title: `Task ${i}`,
-		description: "Lorem ipsum...",
-	},
-	{
-		id: i++,
-		title: `Task ${i}`,
-		description: "Lorem ipsum...",
-	},
-	{
-		id: i++,
-		title: `Task ${i + 10}`,
-		description: "Lorem ipsum...",
-	},
-];
 
 class Board extends React.Component {
 	state = {
