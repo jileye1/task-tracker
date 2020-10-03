@@ -17,8 +17,11 @@ const url = config.apiUrl;
 const auth = config.auth;
 
 // create MSAL object
-const msal = new Msal.UserAgentApplication(msalConf);
-msal.handleRedirectCallback(authCallback);
+const msal = () => {
+	const obj = new Msal.UserAgentApplication(msalConf);
+	obj.handleRedirectCallback(authCallback);
+	return obj;
+};
 
 /**
  * Fetches all tasks associated with an input project ID.
@@ -86,12 +89,12 @@ async function fetchTasks(projectId) {
 
 	// acquire token silently: i.e. get the token if we have one already
 	// this will fail over to going through a redirect flow if no token is present
-	return msal
+	return msal()
 		.acquireTokenSilent(apiRequest)
 		.then((token) => _get(token))
 		.catch((error) => {
 			// get via redirect
-			return msal.acquireTokenRedirect(apiRequest).then((token) => _get(token));
+			return msal().acquireTokenRedirect(apiRequest);
 		});
 }
 
