@@ -119,7 +119,7 @@ function addTask(data, notifier) {
 	const id = uuidv4();
 
 	// get project ID
-	const project = JSON.parse(localStorage.getItem("user.prefs")).projectId;
+	const projectId = JSON.parse(localStorage.getItem("user.prefs")).projectId;
 
 	// finalise task
 	const task = {
