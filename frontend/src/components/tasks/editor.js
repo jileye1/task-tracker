@@ -1,24 +1,29 @@
 import React from "react";
 
+import {
+	Modal,
+	Field,
+	Control,
+	Label,
+	Input,
+	Textarea,
+} from "react-bulma-components";
+
 import InputField from "../elements/inputField";
 import dialogStyle from "../style/dialog.module.sass";
 import ClickButton from "../elements/clickButton";
 
 class Editor extends React.Component {
 	state = {
-		title: this.props.task.title,
-		description: this.props.task.description,
+		task: this.props.task,
 		show: false,
 	};
 
 	componentWillReceiveProps(nextProps) {
-		if (
-			this.state.title !== nextProps.task.title ||
-			this.state.description !== nextProps.task.description
-		) {
+		if (this.state.task !== nextProps.task) {
 			this.setState({
-				title: nextProps.task.title,
-				description: nextProps.task.description,
+				...this.state,
+				task: nextProps.task,
 			});
 		}
 	}
@@ -35,12 +40,17 @@ class Editor extends React.Component {
 		this.props.handleClose();
 	}
 
-	setTitle(event) {
-		this.setState({ title: event.target.value });
-	}
+	_set(event) {
+		const property = event.target.name;
+		const value = event.target.value;
 
-	setDesc(event) {
-		this.setState({ description: event.target.value });
+		const newTask = {
+			...this.state.task,
+			[property]: value,
+		};
+
+		// modify task state
+		this.setState({ ...this.state, task: newTask });
 	}
 
 	render() {
@@ -53,19 +63,21 @@ class Editor extends React.Component {
 					<h1>{this.props.isEditting ? "Edit Task" : "New Task"}</h1>
 					<div className={dialogStyle.flexContent}>
 						<h2>Title:</h2>
-						<InputField
+						<input
 							type="text"
 							placeholder="Enter title"
-							value={this.state.title}
-							onChange={(e) => this.setTitle(e)}
-						></InputField>
+							value={this.state.task.title}
+							name="title"
+							onChange={(e) => this._set(e)}
+						/>
 						<h2>Description:</h2>
-						<InputField
+						<input
 							type="text"
 							placeholder="Enter description"
-							value={this.state.description}
-							onChange={(e) => this.setDesc(e)}
-						></InputField>
+							value={this.state.task.description}
+							name="description"
+							onChange={(e) => this._set(e)}
+						/>
 					</div>
 					<ClickButton
 						text={this.props.isEditting ? "Save" : "Add"}
