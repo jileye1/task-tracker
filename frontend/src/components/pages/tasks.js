@@ -20,6 +20,9 @@ import Page from "../layout/page";
 // Dialog for editing task
 import Editor from "../tasks/editor";
 
+// dialog for moving
+import MoveModal from "../tasks/move";
+
 // import API
 import { fetchTasks } from "../../api";
 
@@ -34,8 +37,9 @@ class Tasks extends React.Component {
 	state = {
 		tasks: [],
 		showEditor: false,
-		editorTask: null,
+		activeTask: null,
 		editorNewTaskStatus: null,
+		showMove: false,
 	};
 
 	componentDidMount() {
@@ -104,14 +108,18 @@ class Tasks extends React.Component {
 	}
 
 	archiveTask(taskToArchive) {
+		this.moveTask(taskToArchive, "archived");
+	}
+
+	moveTask(taskToMove, destination) {
 		const location = this.state.tasks.findIndex(
-			(task) => task.id === taskToArchive.id
+			(task) => task.id === taskToMove.id
 		);
 
-		// set task as archived
-		const archivedTask = {
-			...taskToArchive,
-			status: "archived",
+		// set task's new status
+		const movedTask = {
+			...taskToMove,
+			status: destination,
 		};
 
 		// update state
@@ -119,7 +127,7 @@ class Tasks extends React.Component {
 			update(this.state, {
 				tasks: {
 					[location]: {
-						$set: archivedTask,
+						$set: movedTask,
 					},
 				},
 			})
@@ -128,11 +136,19 @@ class Tasks extends React.Component {
 
 	hideEditor() {
 		// clear editor's active task and hide
-		this.setState({ showEditor: false, editorTask: null });
+		this.setState({ showEditor: false, activeTask: null });
 	}
 
 	showEditor() {
 		this.setState({ showEditor: true });
+	}
+
+	showMove() {
+		this.setState({ showMove: true });
+	}
+
+	hideMove() {
+		this.setState({ showMove: false, activeTask: null });
 	}
 
 	addTaskButton(category) {
@@ -148,10 +164,19 @@ class Tasks extends React.Component {
 		// update task state
 		this.setState(
 			{
-				editorTask: task,
+				activeTask: task,
 				editorNewTaskStatus: null,
 			},
 			this.showEditor
+		);
+	}
+
+	moveTaskButton(task) {
+		this.setState(
+			{
+				activeTask: task,
+			},
+			this.showMove
 		);
 	}
 
@@ -180,14 +205,21 @@ class Tasks extends React.Component {
 						addTask={this.addTaskButton.bind(this)}
 						editTask={this.editTaskButton.bind(this)}
 						archiveTask={this.archiveTask.bind(this)}
+						moveTask={this.moveTaskButton.bind(this)}
 					/>
 					<Editor
 						show={this.state.showEditor}
-						task={this.state.editorTask}
+						task={this.state.activeTask}
 						newTaskStatus={this.state.editorNewTaskStatus}
 						addTask={this.addTask.bind(this)}
 						editTask={this.editTask.bind(this)}
 						hideEditor={this.hideEditor.bind(this)}
+					/>
+					<MoveModal
+						show={this.state.showMove}
+						task={this.state.activeTask}
+						hide={this.hideMove.bind(this)}
+						move={this.moveTask.bind(this)}
 					/>
 				</Section>
 			</Page>

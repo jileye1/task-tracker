@@ -28,6 +28,7 @@ class Board extends React.Component {
 					editTask={this.props.editTask}
 					addTask={() => this.props.addTask("backlog")}
 					archiveTask={this.props.archiveTask}
+					moveTask={this.props.moveTask}
 				></TaskList>
 				<TaskList
 					title="To do"
@@ -35,6 +36,7 @@ class Board extends React.Component {
 					editTask={this.props.editTask}
 					addTask={() => this.props.addTask("toDo")}
 					archiveTask={this.props.archiveTask}
+					moveTask={this.props.moveTask}
 				></TaskList>
 				<TaskList
 					title="In progress"
@@ -42,6 +44,7 @@ class Board extends React.Component {
 					editTask={this.props.editTask}
 					addTask={() => this.props.addTask("inProgress")}
 					archiveTask={this.props.archiveTask}
+					moveTask={this.props.moveTask}
 				></TaskList>
 				<TaskList
 					title="Done"
@@ -49,6 +52,7 @@ class Board extends React.Component {
 					editTask={this.props.editTask}
 					addTask={() => this.props.addTask("done")}
 					archiveTask={this.props.archiveTask}
+					moveTask={this.props.moveTask}
 				></TaskList>
 			</div>
 		);
