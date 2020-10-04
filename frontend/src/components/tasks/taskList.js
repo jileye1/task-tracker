@@ -19,11 +19,7 @@ export default ({ tasks, title, editTask, addTask }) => {
 				)}
 
 				<div className={Style.list}>
-					<Button
-						color="light"
-						className={Style.button}
-						onClick={() => addTask()}
-					>
+					<Button color="light" className={Style.button} onClick={addTask}>
 						<Icon>
 							<Iconify icon={add} width="100%" height="100%" />
 						</Icon>

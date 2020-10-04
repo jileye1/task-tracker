@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Modal, Form, Button, Card, Icon } from "react-bulma-components";
+import { Modal, Form, Button, Icon } from "react-bulma-components";
 import { Icon as Iconify } from "@iconify/react";
 import cancel from "@iconify/icons-ic/round-delete";
 import save from "@iconify/icons-ic/round-save";
@@ -12,6 +12,7 @@ import ClickButton from "../elements/clickButton";
 class Editor extends React.Component {
 	state = {
 		task: this.props.task,
+		newTaskStatus: this.props.newTaskStatus,
 	};
 
 	componentWillReceiveProps(nextProps) {
@@ -23,22 +24,34 @@ class Editor extends React.Component {
 				task: nextProps.task,
 			});
 		}
+		if (this.state.newTaskStatus !== nextProps.newTaskStatus) {
+			this.setState({
+				...this.state,
+				newTaskStatus: nextProps.newTaskStatus,
+			});
+		}
 	}
 
 	closeDialog(shouldSave) {
 		if (shouldSave) {
-			if (!this.props.new) {
-				// Code to update task goes here
+			// use new task status to determine if add or edit
+			if (!this.state.newTaskStatus) {
+				this.props.editTask(this.state.task);
 			} else {
-				// Code to add new task goes here
+				// add status
+				const status = this.state.newTaskStatus;
+
+				const newTask = {
+					...this.state.task,
+					status: status,
+				};
+
+				this.props.addTask(newTask);
 			}
 		}
 
 		this.props.hideEditor();
 	}
-
-	open = () => this.setState({ ...this.state, show: true });
-	close = () => this.setState({ ...this.state, show: false });
 
 	_set(event) {
 		const property = event.target.name;
@@ -49,8 +62,7 @@ class Editor extends React.Component {
 			[property]: value,
 		};
 
-		// modify task state
-		this.setState({ ...this.state, task: newTask });
+		this.setState({ task: newTask });
 	}
 
 	render() {
@@ -61,6 +73,7 @@ class Editor extends React.Component {
 				closeOnBlur={false}
 				closeOnEsc={false}
 				showClose={false}
+				onClose={() => this.closeDialog(false)}
 			>
 				<Modal.Card>
 					<Modal.Card.Head showClose={false}>
@@ -68,7 +81,7 @@ class Editor extends React.Component {
 							<input
 								type="text"
 								placeholder="Enter title"
-								value={this.state.new ? this.state.task.title : ""}
+								value={this.state.task ? this.state.task.title : ""}
 								name="title"
 								className={Style.title}
 								onChange={(e) => this._set(e)}
@@ -83,7 +96,8 @@ class Editor extends React.Component {
 									<Form.Textarea
 										name="description"
 										placeholder="Enter description"
-										value={this.state.new ? this.state.task.description : ""}
+										value={this.state.task ? this.state.task.description : ""}
+										onChange={(e) => this._set(e)}
 									/>
 								</Form.Control>
 							</Form.Field>
@@ -94,7 +108,7 @@ class Editor extends React.Component {
 							<Icon size="small">
 								<Iconify icon={cancel} width="100%" height="100%" />
 							</Icon>
-							<span>{this.props.new ? "Discard" : "Cancel"}</span>
+							<span>{this.state.newTaskStatus ? "Cancel" : "Discard"}</span>
 						</Button>
 						<Button
 							color="success"
@@ -104,7 +118,7 @@ class Editor extends React.Component {
 							<Icon size="small">
 								<Iconify icon={save} width="100%" height="100%" />
 							</Icon>
-							<span>{this.props.new ? "Save" : "Add"}</span>
+							<span>{this.state.newTaskStatus ? "Add" : "Save"}</span>
 						</Button>
 					</Modal.Card.Foot>
 				</Modal.Card>

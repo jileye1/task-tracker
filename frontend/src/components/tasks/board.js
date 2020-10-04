@@ -26,25 +26,25 @@ class Board extends React.Component {
 					title="Backlog"
 					tasks={this.filterByStatus("backlog")}
 					editTask={this.props.editTask}
-					addTask={this.props.addTask}
+					addTask={() => this.props.addTask("backlog")}
 				></TaskList>
 				<TaskList
 					title="To do"
 					tasks={this.filterByStatus("toDo")}
 					editTask={this.props.editTask}
-					addTask={this.props.addTask}
+					addTask={() => this.props.addTask("toDo")}
 				></TaskList>
 				<TaskList
 					title="In progress"
 					tasks={this.filterByStatus("inProgress")}
 					editTask={this.props.editTask}
-					addTask={this.props.addTask}
+					addTask={() => this.props.addTask("inProgress")}
 				></TaskList>
 				<TaskList
 					title="Done"
 					tasks={this.filterByStatus("done")}
 					editTask={this.props.editTask}
-					addTask={this.props.addTask}
+					addTask={() => this.props.addTask("done")}
 				></TaskList>
 			</div>
 		);

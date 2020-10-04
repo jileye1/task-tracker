@@ -20,15 +20,19 @@ import Editor from "../tasks/editor";
 // import API
 import { fetchTasks } from "../../api";
 
+// import uuid
+import { v4 as uuidv4 } from "uuid";
+
 // import custom style
 import Style from "../style/taskPage.module.sass";
+import config from "../../config";
 
 class Tasks extends React.Component {
 	state = {
 		tasks: [],
 		showEditor: false,
 		editorTask: null,
-		editorNewTask: false,
+		editorNewTaskStatus: null,
 	};
 
 	componentDidMount() {
@@ -52,14 +56,56 @@ class Tasks extends React.Component {
 	fetchAllTasks() {
 		// project id from personal preferences
 		const prefs = JSON.parse(localStorage.getItem("user.preferences"));
-		const projectId =
-			(prefs && prefs.project) || "951bc569-0981-45af-a10c-a5fc61ab72f7";
+		const projectId = (prefs && prefs.project) || config.dummyProjectId;
 
 		fetchTasks(projectId).then((tasks) => {
 			if (typeof tasks === "object") {
-				this.setState({ ...this.state, tasks: tasks });
+				this.setState({ tasks: tasks });
 			}
 		});
+	}
+
+	addTask(newTask) {
+		// get current task state
+		const currentTasks = this.state.tasks;
+
+		// add task and project IDs
+		const newTaskWithID = {
+			...newTask,
+			id: uuidv4(),
+			projectId:
+				localStorage.getItem("user.prefs.projectId") || config.dummyProjectId,
+		};
+
+		// create new task state with new task included
+		const newTasks = this.state.tasks.push(newTaskWithID);
+
+		// update state
+		this.setState({
+			tasks: newTasks,
+		});
+
+		// TODO: make API call to add task in DB
+	}
+
+	editTask(editedTask) {
+		// get current task state
+		const currentTasks = this.state.tasks;
+
+		// get all tasks that aren't the edited one: use IDs
+		const withoutEdited = currentTasks.filter(
+			(task) => task.id !== editedTask.id
+		);
+
+		// create new task state with new task included
+		const newTasks = withoutEdited.push(editedTask);
+
+		// update state
+		this.setState({
+			tasks: newTasks,
+		});
+
+		// TODO: make API call to update the task in DB.
 	}
 
 	hideEditor() {
@@ -71,26 +117,19 @@ class Tasks extends React.Component {
 	}
 
 	addTaskButton(category) {
-		// create a basic task
-		const newTask = {
-			status: category,
-		};
-
-		this.setState({
-			...this.state,
-			editorTask: newTask,
-			editorNewTask: true,
-		});
-
-		this.showEditor();
+		this.setState(
+			{
+				editorNewTaskStatus: category,
+			},
+			this.showEditor
+		);
 	}
 
 	editTaskButton(task) {
 		// update task state
 		this.setState({
-			...this.state,
 			editorTask: task,
-			editorNewTask: false,
+			editorNewTaskStatus: null,
 		});
 
 		this.showEditor();
@@ -124,7 +163,9 @@ class Tasks extends React.Component {
 					<Editor
 						show={this.state.showEditor}
 						task={this.state.editorTask}
-						new={this.state.editorNewTask}
+						newTaskStatus={this.state.editorNewTaskStatus}
+						addTask={this.addTask.bind(this)}
+						editTask={this.editTask.bind(this)}
 						hideEditor={this.hideEditor.bind(this)}
 					/>
 				</Section>
