@@ -9,7 +9,7 @@ import edit from "@iconify/icons-ic/round-edit";
 import archive from "@iconify/icons-ic/round-archive";
 import move from "@iconify/icons-ic/round-swap-horiz";
 
-export default ({ task, editTask }) => (
+export default ({ task, editTask, archiveTask, moveTask }) => (
 	<Card className={Style.task}>
 		<Card.Header>
 			<Card.Header.Title>{task.title}</Card.Header.Title>
@@ -34,12 +34,16 @@ export default ({ task, editTask }) => (
 					</Icon>
 					<span className={Style.label}>Move</span>
 				</Dropdown.Item>
-				<Dropdown.Item className={Style.action} value="archive">
+				<div
+					className={`dropdown-item ${Style.action}`}
+					value="archive"
+					onClick={() => archiveTask(task)}
+				>
 					<Icon size="small" className={Style.icon}>
 						<Iconify icon={archive} width="100%" height="100%" />
 					</Icon>
 					<span className={Style.label}>Archive</span>
-				</Dropdown.Item>
+				</div>
 			</Dropdown>
 		</Card.Header>
 		<Card.Content>{task.description}</Card.Content>

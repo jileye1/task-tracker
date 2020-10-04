@@ -103,6 +103,29 @@ class Tasks extends React.Component {
 		// TODO: make API call to update the task in DB.
 	}
 
+	archiveTask(taskToArchive) {
+		const location = this.state.tasks.findIndex(
+			(task) => task.id === taskToArchive.id
+		);
+
+		// set task as archived
+		const archivedTask = {
+			...taskToArchive,
+			status: "archived",
+		};
+
+		// update state
+		this.setState(
+			update(this.state, {
+				tasks: {
+					[location]: {
+						$set: archivedTask,
+					},
+				},
+			})
+		);
+	}
+
 	hideEditor() {
 		// clear editor's active task and hide
 		this.setState({ showEditor: false, editorTask: null });
@@ -156,6 +179,7 @@ class Tasks extends React.Component {
 						tasks={this.state.tasks || []}
 						addTask={this.addTaskButton.bind(this)}
 						editTask={this.editTaskButton.bind(this)}
+						archiveTask={this.archiveTask.bind(this)}
 					/>
 					<Editor
 						show={this.state.showEditor}
