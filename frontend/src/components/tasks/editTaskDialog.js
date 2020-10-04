@@ -5,13 +5,11 @@ import dialogStyle from "../style/dialog.module.sass";
 import ClickButton from "../elements/clickButton";
 
 class EditTaskDialog extends React.Component {
-	constructor(props) {
-		super(props);
-		this.state = {
-			title: this.props.task.title,
-			description: this.props.task.description,
-		};
-	}
+	state = {
+		title: this.props.task.title,
+		description: this.props.task.description,
+		show: false,
+	};
 
 	componentWillReceiveProps(nextProps) {
 		if (
@@ -27,9 +25,9 @@ class EditTaskDialog extends React.Component {
 
 	closeDialog(shouldSave) {
 		if (shouldSave) {
-			if (this.props.isEditting){
+			if (this.props.isEditting) {
 				// Code to update task goes here
-		  } else {
+			} else {
 				// Code to add new task goes here
 			}
 		}
