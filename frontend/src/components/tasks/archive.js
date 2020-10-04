@@ -17,34 +17,6 @@ import Task from "../tasks/task";
 
 import Style from "../style/archive.module.sass";
 
-const tasks = [
-	{
-		id: 4,
-		title: `Task 4`,
-		description: "Lorem ipsum...",
-	},
-	{
-		id: 7,
-		title: `Task 7`,
-		description: "Lorem ipsum...",
-	},
-	{
-		id: 8,
-		title: `Task 8`,
-		description: "Lorem ipsum...",
-	},
-	{
-		id: 12,
-		title: `Task 12`,
-		description: "Lorem ipsum...",
-	},
-	{
-		id: 23,
-		title: `Task 23`,
-		description: "Lorem ipsum...",
-	},
-];
-
 // Creating the archive button to view tasks that have been archived
 export default class Archive extends React.Component {
 	state = {
