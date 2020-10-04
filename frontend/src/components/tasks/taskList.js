@@ -27,11 +27,7 @@ export default ({ tasks, title, editTask, addTask, archiveTask }) => {
 					</Button>
 					{tasks
 						? tasks.map((task) => (
-								<Task
-									key={task.id}
-									task={task}
-									editTask={() => editTask(task)}
-								></Task>
+								<Task key={task.id} task={task} editTask={editTask}></Task>
 						  ))
 						: null}
 				</div>

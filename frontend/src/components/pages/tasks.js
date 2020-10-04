@@ -1,5 +1,8 @@
 import React from "react";
 
+// required for updating board
+import update from "react-addons-update";
+
 import {
 	Section,
 	Heading,
@@ -74,43 +77,40 @@ class Tasks extends React.Component {
 				localStorage.getItem("user.prefs.projectId") || config.dummyProjectId,
 		};
 
-		// create new task state with new task included
-		const newTasks = this.state.tasks.push(newTaskWithID);
-
 		// update state
 		this.setState({
-			tasks: newTasks,
+			tasks: newTaskWithID,
 		});
 
 		// TODO: make API call to add task in DB
 	}
 
 	editTask(editedTask) {
-		// get current task state
-		const currentTasks = this.state.tasks;
-
-		// get all tasks that aren't the edited one: use IDs
-		const withoutEdited = currentTasks.filter(
-			(task) => task.id !== editedTask.id
+		const location = this.state.tasks.findIndex(
+			(task) => task.id === editedTask.id
 		);
 
-		// create new task state with new task included
-		const newTasks = withoutEdited.push(editedTask);
-
 		// update state
-		this.setState({
-			tasks: newTasks,
-		});
+		this.setState(
+			update(this.state, {
+				tasks: {
+					[location]: {
+						$set: editedTask,
+					},
+				},
+			})
+		);
 
 		// TODO: make API call to update the task in DB.
 	}
 
 	hideEditor() {
-		this.setState({ ...this.state, showEditor: false });
+		// clear editor's active task and hide
+		this.setState({ showEditor: false, editorTask: null });
 	}
 
 	showEditor() {
-		this.setState({ ...this.state, showEditor: true });
+		this.setState({ showEditor: true });
 	}
 
 	addTaskButton(category) {
@@ -124,12 +124,13 @@ class Tasks extends React.Component {
 
 	editTaskButton(task) {
 		// update task state
-		this.setState({
-			editorTask: task,
-			editorNewTaskStatus: null,
-		});
-
-		this.showEditor();
+		this.setState(
+			{
+				editorTask: task,
+				editorNewTaskStatus: null,
+			},
+			this.showEditor
+		);
 	}
 
 	render() {

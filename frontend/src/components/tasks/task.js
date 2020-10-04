@@ -18,8 +18,8 @@ export default ({ task, editTask }) => (
 				right
 				label={<Iconify icon={arrow} />}
 			>
-				<Dropdown.Item
-					className={Style.action}
+				<div
+					className={`dropdown-item ${Style.action}`}
 					value="edit"
 					onClick={() => editTask(task)}
 				>
@@ -27,7 +27,7 @@ export default ({ task, editTask }) => (
 						<Iconify icon={edit} width="100%" height="100%" />
 					</Icon>
 					<span className={Style.label}>Edit</span>
-				</Dropdown.Item>
+				</div>
 				<Dropdown.Item className={Style.action} value="move">
 					<Icon size="small" className={Style.icon}>
 						<Iconify icon={move} width="100%" height="100%" />
