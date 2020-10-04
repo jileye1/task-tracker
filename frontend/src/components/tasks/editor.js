@@ -1,16 +1,12 @@
 import React from "react";
 
-import {
-	Modal,
-	Field,
-	Control,
-	Label,
-	Input,
-	Textarea,
-} from "react-bulma-components";
+import { Modal, Form, Button, Card, Icon } from "react-bulma-components";
+import { Icon as Iconify } from "@iconify/react";
+import cancel from "@iconify/icons-ic/round-delete";
+import save from "@iconify/icons-ic/round-save";
 
 import InputField from "../elements/inputField";
-import dialogStyle from "../style/dialog.module.sass";
+import Style from "../style/dialog.module.sass";
 import ClickButton from "../elements/clickButton";
 
 class Editor extends React.Component {
@@ -20,6 +16,8 @@ class Editor extends React.Component {
 	};
 
 	componentWillReceiveProps(nextProps) {
+		// objects are equal if and only if they are perfect duplicates
+		// i.e. same props and they all match
 		if (this.state.task !== nextProps.task) {
 			this.setState({
 				...this.state,
@@ -30,15 +28,18 @@ class Editor extends React.Component {
 
 	closeDialog(shouldSave) {
 		if (shouldSave) {
-			if (this.props.isEditting) {
+			if (this.props.task) {
 				// Code to update task goes here
 			} else {
 				// Code to add new task goes here
 			}
 		}
 
-		this.props.handleClose();
+		this.close();
 	}
+
+	open = () => this.setState({ ...this.state, show: true });
+	close = () => this.setState({ ...this.state, show: false });
 
 	_set(event) {
 		const property = event.target.name;
@@ -55,42 +56,60 @@ class Editor extends React.Component {
 
 	render() {
 		return (
-			<div
-				className={dialogStyle.modalBackground}
-				style={{ display: this.props.open ? "block" : "none" }}
+			<Modal
+				show={this.state.show}
+				// only allow closing with the buttons on the bottom
+				closeOnBlur={false}
+				closeOnEsc={false}
+				showClose={false}
 			>
-				<div className={dialogStyle.modalContent}>
-					<h1>{this.props.isEditting ? "Edit Task" : "New Task"}</h1>
-					<div className={dialogStyle.flexContent}>
-						<h2>Title:</h2>
-						<input
-							type="text"
-							placeholder="Enter title"
-							value={this.state.task.title}
-							name="title"
-							onChange={(e) => this._set(e)}
-						/>
-						<h2>Description:</h2>
-						<input
-							type="text"
-							placeholder="Enter description"
-							value={this.state.task.description}
-							name="description"
-							onChange={(e) => this._set(e)}
-						/>
-					</div>
-					<ClickButton
-						text={this.props.isEditting ? "Save" : "Add"}
-						icon=""
-						onClick={() => this.closeDialog(true)}
-					></ClickButton>
-					<ClickButton
-						text={this.props.isEditting ? "Discard" : "Cancel"}
-						icon=""
-						onClick={() => this.closeDialog(false)}
-					></ClickButton>
-				</div>
-			</div>
+				<Modal.Card>
+					<Modal.Card.Head showClose={false}>
+						<Modal.Card.Title>
+							<input
+								type="text"
+								placeholder="Enter title"
+								value={this.state.task ? this.state.task.title : ""}
+								name="title"
+								className={Style.title}
+								onChange={(e) => this._set(e)}
+							/>
+						</Modal.Card.Title>
+					</Modal.Card.Head>
+					<Modal.Card.Body>
+						<div>
+							<Form.Field>
+								<Form.Label>Description</Form.Label>
+								<Form.Control>
+									<Form.Textarea
+										name="description"
+										placeholder="Enter description"
+										value={this.state.task ? this.state.task.description : ""}
+									/>
+								</Form.Control>
+							</Form.Field>
+						</div>
+					</Modal.Card.Body>
+					<Modal.Card.Foot>
+						<Button color="danger" onClick={() => this.closeDialog(false)}>
+							<Icon size="small">
+								<Iconify icon={cancel} width="100%" height="100%" />
+							</Icon>
+							<span>{this.props.task ? "Discard" : "Cancel"}</span>
+						</Button>
+						<Button
+							color="success"
+							className={Style.save}
+							onClick={() => this.closeDialog(true)}
+						>
+							<Icon size="small">
+								<Iconify icon={save} width="100%" height="100%" />
+							</Icon>
+							<span>{this.props.task ? "Save" : "Add"}</span>
+						</Button>
+					</Modal.Card.Foot>
+				</Modal.Card>
+			</Modal>
 		);
 	}
 }

@@ -15,7 +15,7 @@ import Archive from "../tasks/archive";
 import Page from "../layout/page";
 
 // Dialog for editing task
-import EditTaskDialog from "../tasks/editor";
+import Editor from "../tasks/editor";
 
 // import API
 import { fetchTasks } from "../../api";
@@ -80,6 +80,7 @@ class Tasks extends React.Component {
 						</Columns.Column>
 					</Columns>
 					<Board tasks={this.state.tasks || []} />
+					<Editor />
 				</Section>
 			</Page>
 		);
