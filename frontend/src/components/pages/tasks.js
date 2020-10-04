@@ -70,9 +70,11 @@ class Tasks extends React.Component {
 						<Columns.Column narrow>
 							<Archive
 								tasks={
-									this.state.tasks.filter(
-										(task) => task.status === "archived"
-									) || []
+									(this.state.tasks &&
+										this.state.tasks.filter(
+											(task) => task.status === "archived"
+										)) ||
+									[]
 								}
 							/>
 						</Columns.Column>
