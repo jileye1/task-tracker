@@ -62,7 +62,11 @@ export default class Archive extends React.Component {
 							</Columns>
 							{this.props.tasks &&
 								this.props.tasks.map((task) => (
-									<Task key={task.id} task={task}></Task>
+									<Task
+										key={task.id}
+										task={task}
+										moveTask={this.props.moveTask}
+									></Task>
 								))}
 						</Section>
 					</Modal.Content>

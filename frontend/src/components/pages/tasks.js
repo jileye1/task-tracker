@@ -197,6 +197,7 @@ class Tasks extends React.Component {
 										)) ||
 									[]
 								}
+								moveTask={this.moveTaskButton.bind(this)}
 							/>
 						</Columns.Column>
 					</Columns>
