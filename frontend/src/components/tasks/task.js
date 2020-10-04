@@ -7,9 +7,17 @@ import { Icon as Iconify } from "@iconify/react";
 import arrow from "@iconify/icons-ic/round-keyboard-arrow-down";
 import edit from "@iconify/icons-ic/round-edit";
 import archive from "@iconify/icons-ic/round-archive";
+import remove from "@iconify/icons-ic/round-delete";
 import move from "@iconify/icons-ic/round-swap-horiz";
 
-export default ({ task, editTask, archiveTask, moveTask }) => (
+export default ({
+	task,
+	editTask,
+	archiveTask,
+	moveTask,
+	deleteTask,
+	archived = false,
+}) => (
 	<Card className={Style.task}>
 		<Card.Header>
 			<Card.Header.Title>{task.title}</Card.Header.Title>
@@ -40,13 +48,17 @@ export default ({ task, editTask, archiveTask, moveTask }) => (
 				</dropdown>
 				<div
 					className={`dropdown-item ${Style.action}`}
-					value="archive"
-					onClick={() => archiveTask(task)}
+					value={archived ? "delete" : "archive"}
+					onClick={archived ? () => deleteTask(task) : () => archiveTask(task)}
 				>
 					<Icon size="small" className={Style.icon}>
-						<Iconify icon={archive} width="100%" height="100%" />
+						<Iconify
+							icon={archived ? remove : archive}
+							width="100%"
+							height="100%"
+						/>
 					</Icon>
-					<span className={Style.label}>Archive</span>
+					<span className={Style.label}>{archived ? "Delete" : "Archive"}</span>
 				</div>
 			</Dropdown>
 		</Card.Header>

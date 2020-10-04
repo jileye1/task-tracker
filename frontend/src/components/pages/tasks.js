@@ -132,6 +132,20 @@ class Tasks extends React.Component {
 				},
 			})
 		);
+
+		// TODO: Update DB, call API helper here
+	}
+
+	deleteTask(taskToDelete) {
+		const without = this.state.tasks.filter(
+			(task) => task.id !== taskToDelete.id
+		);
+
+		this.setState({
+			tasks: without,
+		});
+
+		// TODO: Update DB, call API helper here
 	}
 
 	hideEditor() {
@@ -198,6 +212,7 @@ class Tasks extends React.Component {
 									[]
 								}
 								moveTask={this.moveTaskButton.bind(this)}
+								deleteTask={this.deleteTask.bind(this)}
 							/>
 						</Columns.Column>
 					</Columns>

@@ -66,6 +66,8 @@ export default class Archive extends React.Component {
 										key={task.id}
 										task={task}
 										moveTask={this.props.moveTask}
+										deleteTask={this.props.deleteTask}
+										archived={true}
 									></Task>
 								))}
 						</Section>
