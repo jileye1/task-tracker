@@ -70,7 +70,7 @@ class Tasks extends React.Component {
 		this.setState({ ...this.state, showEditor: true });
 	}
 
-	addTask(category) {
+	addTaskButton(category) {
 		// create a basic task
 		const newTask = {
 			status: category,
@@ -85,7 +85,7 @@ class Tasks extends React.Component {
 		this.showEditor();
 	}
 
-	editTask(task) {
+	editTaskButton(task) {
 		// update task state
 		this.setState({
 			...this.state,
@@ -118,8 +118,8 @@ class Tasks extends React.Component {
 					</Columns>
 					<Board
 						tasks={this.state.tasks || []}
-						addTask={this.addTask.bind(this)}
-						editTask={this.editTask.bind(this)}
+						addTask={this.addTaskButton.bind(this)}
+						editTask={this.editTaskButton.bind(this)}
 					/>
 					<Editor
 						show={this.state.showEditor}
