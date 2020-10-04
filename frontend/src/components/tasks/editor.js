@@ -6,7 +6,7 @@ import cancel from "@iconify/icons-ic/round-delete";
 import save from "@iconify/icons-ic/round-save";
 
 import InputField from "../elements/inputField";
-import Style from "../style/dialog.module.sass";
+import Style from "../style/editor.module.sass";
 import ClickButton from "../elements/clickButton";
 
 class Editor extends React.Component {
