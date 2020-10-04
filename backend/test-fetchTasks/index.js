@@ -1,6 +1,6 @@
 const jwtDecode = require("jwt-decode");
 
-module.exports = async function (context, req, tasks) {
+module.exports = async function (context, req, tasks, projects) {
 	// get JWT and decode it: Azure validates signatures before this function
 	// can run, so we can just take the payload and decode it
 	const jwt = String(req.headers.authorization).split(" ")[1];
@@ -11,7 +11,8 @@ module.exports = async function (context, req, tasks) {
 	// get userId
 	const userId = token.sub;
 
-	const project = context.bindings.project[0];
+	// assume UUIDs are unique, so only one item in projects
+	const project = projects[0];
 
 	// check if user is in project
 	const userInProject = project.members.find(
