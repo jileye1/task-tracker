@@ -1,13 +1,19 @@
+import { CosmosClient } from "@azure/cosmos";
+const config = require("../config");
+
 module.exports = async function (context, req) {
-    context.log('JavaScript HTTP trigger function processed a request.');
+        const client = new CosmosClient(process.env.CONNECTION_STRING);
+    
+        const database = client.database("fit2101");
+        const container = database.container("tasks");
+    
+        const task = req.body;
+        const { id, edited } = task;
+    
+        let { resource } = await container.item(id, edited).replace(task);
+    
+        context.res = {
+          body: resource
+        };
+};
 
-    const name = (req.query.name || (req.body && req.body.name));
-    const responseMessage = name
-        ? "Hello, " + name + ". This HTTP triggered function executed successfully."
-        : "This HTTP triggered function executed successfully. Pass a name in the query string or in the request body for a personalized response.";
-
-    context.res = {
-        // status: 200, /* Defaults to 200 */
-        body: responseMessage
-    };
-}
