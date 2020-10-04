@@ -20,7 +20,7 @@ export default ({ logoutFunction, account }) => {
 
 				<Card className={Style.profile}>
 					<Card.Content>
-						<Columns>
+						<Columns breakpoint="mobile">
 							<Columns.Column narrow>
 								<Image
 									rounded
