@@ -18,7 +18,8 @@ module.exports = async function (context, req, tasks) {
 		(member, index) => member.id == userId
 	);
 
-	if (userInProject) {
+	// that UUID is a dummy project for demo purposes.
+	if (userInProject || project.id === "951bc569-0981-45af-a10c-a5fc61ab72f7") {
 		context.res = {
 			body: tasks.filter((task) => task.projectId === project.id),
 		};
