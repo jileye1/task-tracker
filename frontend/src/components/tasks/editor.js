@@ -12,7 +12,6 @@ import ClickButton from "../elements/clickButton";
 class Editor extends React.Component {
 	state = {
 		task: this.props.task,
-		show: false,
 	};
 
 	componentWillReceiveProps(nextProps) {
@@ -28,14 +27,14 @@ class Editor extends React.Component {
 
 	closeDialog(shouldSave) {
 		if (shouldSave) {
-			if (this.props.task) {
+			if (!this.props.new) {
 				// Code to update task goes here
 			} else {
 				// Code to add new task goes here
 			}
 		}
 
-		this.close();
+		this.props.hideEditor();
 	}
 
 	open = () => this.setState({ ...this.state, show: true });
@@ -57,7 +56,7 @@ class Editor extends React.Component {
 	render() {
 		return (
 			<Modal
-				show={this.state.show}
+				show={this.props.show}
 				// only allow closing with the buttons on the bottom
 				closeOnBlur={false}
 				closeOnEsc={false}
@@ -69,7 +68,7 @@ class Editor extends React.Component {
 							<input
 								type="text"
 								placeholder="Enter title"
-								value={this.state.task ? this.state.task.title : ""}
+								value={this.state.new ? this.state.task.title : ""}
 								name="title"
 								className={Style.title}
 								onChange={(e) => this._set(e)}
@@ -84,7 +83,7 @@ class Editor extends React.Component {
 									<Form.Textarea
 										name="description"
 										placeholder="Enter description"
-										value={this.state.task ? this.state.task.description : ""}
+										value={this.state.new ? this.state.task.description : ""}
 									/>
 								</Form.Control>
 							</Form.Field>
@@ -95,7 +94,7 @@ class Editor extends React.Component {
 							<Icon size="small">
 								<Iconify icon={cancel} width="100%" height="100%" />
 							</Icon>
-							<span>{this.props.task ? "Discard" : "Cancel"}</span>
+							<span>{this.props.new ? "Discard" : "Cancel"}</span>
 						</Button>
 						<Button
 							color="success"
@@ -105,7 +104,7 @@ class Editor extends React.Component {
 							<Icon size="small">
 								<Iconify icon={save} width="100%" height="100%" />
 							</Icon>
-							<span>{this.props.task ? "Save" : "Add"}</span>
+							<span>{this.props.new ? "Save" : "Add"}</span>
 						</Button>
 					</Modal.Card.Foot>
 				</Modal.Card>

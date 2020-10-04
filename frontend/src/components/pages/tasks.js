@@ -26,6 +26,9 @@ import Style from "../style/taskPage.module.sass";
 class Tasks extends React.Component {
 	state = {
 		tasks: [],
+		showEditor: false,
+		editorTask: null,
+		editorNewTask: false,
 	};
 
 	componentDidMount() {
@@ -59,6 +62,40 @@ class Tasks extends React.Component {
 		});
 	}
 
+	hideEditor() {
+		this.setState({ ...this.state, showEditor: false });
+	}
+
+	showEditor() {
+		this.setState({ ...this.state, showEditor: true });
+	}
+
+	addTask(category) {
+		// create a basic task
+		const newTask = {
+			status: category,
+		};
+
+		this.setState({
+			...this.state,
+			editorTask: newTask,
+			editorNewTask: true,
+		});
+
+		this.showEditor();
+	}
+
+	editTask(task) {
+		// update task state
+		this.setState({
+			...this.state,
+			editorTask: task,
+			editorNewTask: false,
+		});
+
+		this.showEditor();
+	}
+
 	render() {
 		return (
 			<Page className={Style.page}>
@@ -79,8 +116,17 @@ class Tasks extends React.Component {
 							/>
 						</Columns.Column>
 					</Columns>
-					<Board tasks={this.state.tasks || []} />
-					<Editor />
+					<Board
+						tasks={this.state.tasks || []}
+						addTask={this.addTask.bind(this)}
+						editTask={this.editTask.bind(this)}
+					/>
+					<Editor
+						show={this.state.showEditor}
+						task={this.state.editorTask}
+						new={this.state.editorNewTask}
+						hideEditor={this.hideEditor.bind(this)}
+					/>
 				</Section>
 			</Page>
 		);
