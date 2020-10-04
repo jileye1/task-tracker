@@ -2,6 +2,7 @@ import { CosmosClient } from "@azure/cosmos";
 const config = require("../config");
 
 module.exports = async function (context, req) {
+    try{
         const client = new CosmosClient(process.env.CONNECTION_STRING);
     
         const database = client.database("fit2101");
@@ -15,5 +16,10 @@ module.exports = async function (context, req) {
         context.res = {
           body: resource
         };
+    } catch (err) {
+            context.res = {
+              status: 404,
+              body: err.message
+            };
+    }
 };
-
