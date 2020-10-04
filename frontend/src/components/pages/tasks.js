@@ -44,7 +44,6 @@ class Tasks extends React.Component {
 
 		if (storedTasks && storedTasks.length > 0) {
 			this.setState({
-				...this.state,
 				tasks: storedTasks,
 			});
 		}
@@ -79,7 +78,7 @@ class Tasks extends React.Component {
 
 		// update state
 		this.setState({
-			tasks: newTaskWithID,
+			tasks: this.state.tasks.concat(newTaskWithID),
 		});
 
 		// TODO: make API call to add task in DB
