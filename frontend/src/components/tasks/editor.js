@@ -4,7 +4,7 @@ import InputField from "../elements/inputField";
 import dialogStyle from "../style/dialog.module.sass";
 import ClickButton from "../elements/clickButton";
 
-class EditTaskDialog extends React.Component {
+class Editor extends React.Component {
 	state = {
 		title: this.props.task.title,
 		description: this.props.task.description,
@@ -83,4 +83,4 @@ class EditTaskDialog extends React.Component {
 	}
 }
 
-export default EditTaskDialog;
+export default Editor;
