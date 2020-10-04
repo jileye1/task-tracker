@@ -68,7 +68,13 @@ class Tasks extends React.Component {
 							<Heading>Tasks</Heading>
 						</Columns.Column>
 						<Columns.Column narrow>
-							<Archive />
+							<Archive
+								tasks={
+									this.state.tasks.filter(
+										(task) => task.status === "archived"
+									) || []
+								}
+							/>
 						</Columns.Column>
 					</Columns>
 					<Board tasks={this.state.tasks || []} />

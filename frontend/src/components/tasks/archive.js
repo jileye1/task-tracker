@@ -57,7 +57,11 @@ export default class Archive extends React.Component {
 	render() {
 		return (
 			<>
-				<Button color="primary" onClick={this.open}>
+				<Button
+					disabled={this.props.tasks.length <= 0}
+					color="primary"
+					onClick={this.open}
+				>
 					<Icon>
 						<Iconify icon={archive} width="100%" height="100%" />
 					</Icon>
@@ -84,8 +88,10 @@ export default class Archive extends React.Component {
 									</Button>
 								</Columns.Column>
 							</Columns>
-							{tasks &&
-								tasks.map((task) => <Task key={task.id} task={task}></Task>)}
+							{this.props.tasks &&
+								this.props.tasks.map((task) => (
+									<Task key={task.id} task={task}></Task>
+								))}
 						</Section>
 					</Modal.Content>
 				</Modal>
