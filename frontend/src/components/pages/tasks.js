@@ -32,7 +32,7 @@ class Tasks extends React.Component {
 		// get localstorage tasks
 		const storedTasks = JSON.parse(localStorage.getItem("tasks"));
 
-		if (typeof storedTasks === "object") {
+		if (storedTasks && storedTasks.length > 0) {
 			this.setState({
 				...this.state,
 				tasks: storedTasks,
@@ -71,7 +71,7 @@ class Tasks extends React.Component {
 							<Archive />
 						</Columns.Column>
 					</Columns>
-					<Board tasks={this.state.tasks} />
+					<Board tasks={this.state.tasks || []} />
 				</Section>
 			</Page>
 		);
