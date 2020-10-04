@@ -66,9 +66,6 @@ class Tasks extends React.Component {
 	}
 
 	addTask(newTask) {
-		// get current task state
-		const currentTasks = this.state.tasks;
-
 		// add task and project IDs
 		const newTaskWithID = {
 			...newTask,
