@@ -63,7 +63,7 @@ class Tasks extends React.Component {
 		return (
 			<Page className={Style.page}>
 				<Section className="body">
-					<Columns>
+					<Columns breakpoint="mobile">
 						<Columns.Column>
 							<Heading>Tasks</Heading>
 						</Columns.Column>
