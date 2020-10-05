@@ -93,18 +93,12 @@ class Tasks extends React.Component {
 
 		// TODO: make API call to add task in DB
 		API.addTask(newTaskWithID).then((status) => {
-			if (status === "success") {
-				// update state
-				this.setState(
-					{
-						tasks: this.state.tasks.concat(newTaskWithID),
-					},
-					() => this.showNotification(status, "add")
-				);
-			} else {
-				console.log(status);
-				this.showNotification(status, "add");
-			}
+			if (status === "success")
+				this.setState({
+					tasks: this.state.tasks.concat(newTaskWithID),
+				});
+
+			this.showNotification(status, "add");
 		});
 	}
 
@@ -113,18 +107,21 @@ class Tasks extends React.Component {
 			(task) => task.id === editedTask.id
 		);
 
-		// update state
-		this.setState(
-			update(this.state, {
-				tasks: {
-					[location]: {
-						$set: editedTask,
-					},
-				},
-			})
-		);
+		// api call
+		API.updateTask(editedTask).then((status) => {
+			if (status === "success")
+				this.setState(
+					update(this.state, {
+						tasks: {
+							[location]: {
+								$set: editedTask,
+							},
+						},
+					})
+				);
 
-		// TODO: make API call to update the task in DB.
+			this.showNotification(status, "edit");
+		});
 	}
 
 	archiveTask(taskToArchive) {
