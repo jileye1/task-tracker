@@ -9,9 +9,9 @@ module.exports = async function (context, req) {
         const container = database.container("tasks");
     
         const task = req.body;
-        const { id, edited } = task;
+        const { id } = task;
     
-        let { resource } = await container.item(id, edited).replace(task);
+        let { resource } = await container.item(id).replace(task);
     
         context.res = {
           body: resource
