@@ -103,9 +103,10 @@ async function fetchTasks(projectId) {
 }
 
 /**
- * Creates a new task and submits it to the API server. Generates the ID.
+ * Creates a new task, fills required forms, and submits it as an update to the
+ * API, which will create a new task in the database.
  *
- * @param {Object} taskToAdd produced from editor dialogue; a full task
+ * @param {Object} taskToAdd produced from editor dialogue; a minimal task
  */
 async function addTask(taskToAdd) {
 	// get project ID
@@ -122,6 +123,12 @@ async function addTask(taskToAdd) {
 	return updateTask(newTask);
 }
 
+/**
+ * Updates a task in the database by sending a PUT request to the updateTask
+ * function in the API. Tasks must be minimally complete (ID, Project ID).
+ *
+ * @param {Object} taskToUpdate a task object to update or add
+ */
 async function updateTask(taskToUpdate) {
 	async function _update(token, task) {
 		// get data
