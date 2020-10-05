@@ -107,8 +107,23 @@ async function fetchTasks(projectId) {
  *
  * @param {Object} taskToAdd produced from editor dialogue; a full task
  */
-function addTask(taskToAdd) {
-	async function _add(token, task) {
+async function addTask(taskToAdd) {
+	// get project ID
+	const prefs = JSON.parse(localStorage.getItem("user.prefs"));
+	const projectId = prefs ? prefs.projectId : config.dummyProjectId;
+
+	// finalise task
+	const newTask = {
+		...taskToAdd,
+		projectId: projectId,
+	};
+
+	// call an update
+	return updateTask(newTask);
+}
+
+async function updateTask(taskToUpdate) {
+	async function _update(token, task) {
 		// get data
 		return fetch(`${config.apiUrl}/${config.endpoints.addTask}`, {
 			method: "PUT",
@@ -136,28 +151,29 @@ function addTask(taskToAdd) {
 			.catch((_) => devOffline());
 	}
 
-	// get project ID
-	const prefs = JSON.parse(localStorage.getItem("user.prefs"));
-	const projectId = prefs ? prefs.projectId : config.dummyProjectId;
+	// storage key
+	const key = `${taskToUpdate.projectId}.tasks`;
 
-	// finalise task
-	const newTask = {
-		...taskToAdd,
-		projectId: projectId,
-	};
+	// find in local storage
+	let storedTasks = JSON.parse(localStorage.getItem(key));
 
-	// store in localStorage
-	const storageKey = `${projectId}.tasks`;
-
-	const storedTasks = JSON.parse(localStorage.getItem(storageKey));
-
+	// if it has contents
 	if (storedTasks) {
-		localStorage.setItem(
-			storageKey,
-			JSON.stringify(storedTasks.concat(newTask))
-		);
+		// remove old task
+		const index = storedTasks.findIndex((task) => task.id === taskToUpdate.id);
+
+		// replace if found
+		if (index > -1) {
+			storedTasks[index] = taskToUpdate;
+		} else {
+			storedTasks.push(taskToUpdate);
+		}
+
+		// store again
+		localStorage.setItem(key, JSON.stringify(storedTasks));
 	} else {
-		localStorage.setItem(storageKey, JSON.stringify(newTask));
+		// empty task store: create a new one
+		localStorage.setItem(key, JSON.stringify(taskToUpdate));
 	}
 
 	// get scopes for accessing API
@@ -170,7 +186,7 @@ function addTask(taskToAdd) {
 	// we can't chain an API action during a redirect as it will be interrupted
 	return msal()
 		.acquireTokenSilent(apiRequest)
-		.then((token) => _add(token, newTask))
+		.then((token) => _update(token, taskToUpdate))
 		.catch((error) => {
 			// get via redirect
 			msal().acquireTokenRedirect(apiRequest);
