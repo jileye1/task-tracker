@@ -18,7 +18,6 @@
 			"type": "cosmosDB",
 			"databaseName": "fit2101",
 			"collectionName": "tasks",
-			"createIfNotExists": true,
 			"connectionStringSetting": "fit2101rw",
 			"direction": "out"
 		}
