@@ -149,38 +149,18 @@ async function updateTask(taskToUpdate) {
 
 					return "error";
 				}
-				if (res.status === 200) return "success";
+				if (res.status === 200) {
+					// store task
+					storeTask(task);
+
+					return "success";
+				}
 				if (res.status === 403 || res.status === 401) return "unauthorised";
 
 				// other cases
 				return "unexpected";
 			})
 			.catch((_) => devOffline());
-	}
-
-	// storage key
-	const key = `${taskToUpdate.projectId}.tasks`;
-
-	// find in local storage
-	let storedTasks = JSON.parse(localStorage.getItem(key));
-
-	// if it has contents
-	if (storedTasks) {
-		// remove old task
-		const index = storedTasks.findIndex((task) => task.id === taskToUpdate.id);
-
-		// replace if found
-		if (index > -1) {
-			storedTasks[index] = taskToUpdate;
-		} else {
-			storedTasks.push(taskToUpdate);
-		}
-
-		// store again
-		localStorage.setItem(key, JSON.stringify(storedTasks));
-	} else {
-		// empty task store: create a new one
-		localStorage.setItem(key, JSON.stringify(taskToUpdate));
 	}
 
 	// get scopes for accessing API
@@ -199,6 +179,35 @@ async function updateTask(taskToUpdate) {
 			msal().acquireTokenRedirect(apiRequest);
 			return null;
 		});
+}
+
+function storeTask(taskToStore) {
+	// storage key
+	const key = `${taskToStore.projectId}.tasks`;
+
+	// find in local storage
+	let storedTasks = JSON.parse(localStorage.getItem(key));
+
+	// if it has contents
+	if (storedTasks) {
+		// remove old task
+		const index = storedTasks.findIndex((task) => task.id === taskToStore.id);
+
+		// replace if found
+		console.log(`Searching: index=${index}`);
+
+		if (index > -1) {
+			storedTasks[index] = taskToStore;
+		} else {
+			storedTasks.push(taskToStore);
+		}
+
+		// store again
+		localStorage.setItem(key, JSON.stringify(storedTasks));
+	} else {
+		// empty task store: create a new one
+		localStorage.setItem(key, JSON.stringify(taskToStore));
+	}
 }
 
 export default { fetchTasks, addTask, updateTask };
