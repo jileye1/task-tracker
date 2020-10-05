@@ -12,6 +12,15 @@
 			"type": "http",
 			"direction": "out",
 			"name": "res"
+		},
+		{
+			"type": "cosmosDB",
+			"direction": "in",
+			"name": "projects",
+			"ConnectionStringSetting": "fit2101ro",
+			"databaseName": "fit2101",
+			"collectionName": "projects",
+			"sqlQuery": "SELECT * FROM c WHERE EXISTS(SELECT VALUE m FROM m IN c.members WHERE m.id = {userId})"
 		}
 	]
 }
