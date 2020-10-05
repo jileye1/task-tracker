@@ -14,13 +14,13 @@
 			"name": "res"
 		},
 		{
-			"name": "taskDocument",
+			"name": "projects",
 			"type": "cosmosDB",
 			"databaseName": "fit2101",
-			"collectionName": "tasks",
-			"createIfNotExists": true,
-			"connectionStringSetting": "fit2101rw",
-			"direction": "out"
+			"collectionName": "projects",
+			"connectionStringSetting": "fit2101ro",
+			"direction": "in",
+			"sqlQuery": "SELECT * FROM c WHERE c.id = {projectId}"
 		}
 	]
 }

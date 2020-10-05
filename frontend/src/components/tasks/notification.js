@@ -8,6 +8,7 @@ export default ({ show, status, action }) => {
 	const actions = {
 		add: "added",
 		edit: "edited",
+		delete: "deleted",
 	};
 
 	const options = {

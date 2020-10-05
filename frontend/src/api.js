@@ -181,6 +181,59 @@ async function updateTask(taskToUpdate) {
 		});
 }
 
+async function removeTask(taskToRemove) {
+	async function _delete(token, task) {
+		return fetch(
+			`${config.apiUrl}/${config.endpoints.addTask}/?id=${task.id}&projectId=${task.projectId}`,
+			{
+				method: "DELETE",
+				credentials: "include",
+				headers: {
+					Authorization: `Bearer ${token.accessToken}`,
+				},
+			}
+		)
+			.then((res) => {
+				// log server failures
+				if (res.status === 500) {
+					console.error(
+						"The API encountered an error: please contact an administrator."
+					);
+
+					return "error";
+				}
+				if (res.status === 200) {
+					// store task
+					removeTaskFromStore(task);
+
+					return "success";
+				}
+				if (res.status === 403 || res.status === 401) return "unauthorised";
+
+				// other cases
+				return "unexpected";
+			})
+			.catch((_) => devOffline());
+	}
+
+	// get scopes for accessing API
+	const apiRequest = {
+		scopes: config.auth.apiScopes,
+	};
+
+	// acquire token silently: i.e. get the token if we have one already
+	// this will fail over to going through a redirect flow if no token is present
+	// we can't chain an API action during a redirect as it will be interrupted
+	return msal()
+		.acquireTokenSilent(apiRequest)
+		.then((token) => _delete(token, taskToRemove))
+		.catch((error) => {
+			// get via redirect
+			msal().acquireTokenRedirect(apiRequest);
+			return null;
+		});
+}
+
 function storeTask(taskToStore) {
 	// storage key
 	const key = `${taskToStore.projectId}.tasks`;
@@ -210,4 +263,21 @@ function storeTask(taskToStore) {
 	}
 }
 
-export default { fetchTasks, addTask, updateTask };
+function removeTaskFromStore(taskToRemove) {
+	// storage key
+	const key = `${taskToRemove.projectId}.tasks`;
+
+	// find in local storage
+	let storedTasks = JSON.parse(localStorage.getItem(key));
+
+	// if it has contents
+	if (storedTasks) {
+		// remove old task
+		const without = storedTasks.filter((task) => task.id !== taskToRemove.id);
+
+		// store without that task
+		localStorage.setItem(key, JSON.stringify(storedTasks));
+	}
+}
+
+export default { fetchTasks, addTask, updateTask, removeTask };

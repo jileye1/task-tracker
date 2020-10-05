@@ -158,11 +158,15 @@ class Tasks extends React.Component {
 			(task) => task.id !== taskToDelete.id
 		);
 
-		this.setState({
-			tasks: without,
-		});
-
 		// TODO: Update DB, call API helper here
+		API.removeTask(taskToDelete).then((status) => {
+			if (status === "success")
+				this.setState({
+					tasks: without,
+				});
+
+			this.showNotification(status, "delete");
+		});
 	}
 
 	hideEditor() {
