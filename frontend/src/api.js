@@ -201,4 +201,4 @@ async function updateTask(taskToUpdate) {
 		});
 }
 
-export default { fetchTasks, addTask };
+export default { fetchTasks, addTask, updateTask };
