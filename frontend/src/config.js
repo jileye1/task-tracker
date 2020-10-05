@@ -29,7 +29,8 @@ module.exports = {
 	},
 	endpoints: {
 		getAllTasks: "tasks",
-		addTask: "task",
+		tasks: "task",
+		getProjects: "projects",
 	},
 	dummyProjectId: "951bc569-0981-45af-a10c-a5fc61ab72f7",
 };

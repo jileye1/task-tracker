@@ -7,14 +7,12 @@ import config from "./config";
 
 // set up authentication
 import * as Msal from "msal";
-import { authCallback, msalConf, loginRequest } from "./auth/provider";
-
-// UUID support
-import { v4 as uuidv4 } from "uuid";
+import { authCallback, msalConf } from "./auth/provider";
 
 // set api constants
-const url = config.apiUrl;
-const auth = config.auth;
+const apiRequest = {
+	scopes: config.auth.apiScopes,
+};
 
 // create MSAL object
 const msal = () => {
@@ -85,11 +83,6 @@ async function fetchTasks(projectId) {
 			.catch((error) => devOffline());
 	}
 
-	// get scopes for accessing API
-	const apiRequest = {
-		scopes: config.auth.apiScopes,
-	};
-
 	// acquire token silently: i.e. get the token if we have one already
 	// this will fail over to going through a redirect flow if no token is present
 	// we can't chain an API action during a redirect as it will be interrupted
@@ -132,7 +125,7 @@ async function addTask(taskToAdd) {
 async function updateTask(taskToUpdate) {
 	async function _update(token, task) {
 		// get data
-		return fetch(`${config.apiUrl}/${config.endpoints.addTask}`, {
+		return fetch(`${config.apiUrl}/${config.endpoints.tasks}`, {
 			method: "PUT",
 			credentials: "include",
 			body: JSON.stringify(task),
@@ -163,11 +156,6 @@ async function updateTask(taskToUpdate) {
 			.catch((_) => devOffline());
 	}
 
-	// get scopes for accessing API
-	const apiRequest = {
-		scopes: config.auth.apiScopes,
-	};
-
 	// acquire token silently: i.e. get the token if we have one already
 	// this will fail over to going through a redirect flow if no token is present
 	// we can't chain an API action during a redirect as it will be interrupted
@@ -184,7 +172,7 @@ async function updateTask(taskToUpdate) {
 async function removeTask(taskToRemove) {
 	async function _delete(token, task) {
 		return fetch(
-			`${config.apiUrl}/${config.endpoints.addTask}/?id=${task.id}&projectId=${task.projectId}`,
+			`${config.apiUrl}/${config.endpoints.tasks}/?id=${task.id}&projectId=${task.projectId}`,
 			{
 				method: "DELETE",
 				credentials: "include",
@@ -215,11 +203,6 @@ async function removeTask(taskToRemove) {
 			})
 			.catch((_) => devOffline());
 	}
-
-	// get scopes for accessing API
-	const apiRequest = {
-		scopes: config.auth.apiScopes,
-	};
 
 	// acquire token silently: i.e. get the token if we have one already
 	// this will fail over to going through a redirect flow if no token is present
@@ -280,4 +263,52 @@ function removeTaskFromStore(taskToRemove) {
 	}
 }
 
-export default { fetchTasks, addTask, updateTask, removeTask };
+// projects
+async function fetchProjects() {
+	// gets actual tasks
+	async function _get(token, userId) {
+		return fetch(
+			`${config.apiUrl}/${config.endpoints.getProjects}?userId=${userId}`,
+			{
+				method: "GET",
+				credentials: "include",
+				headers: {
+					Authorization: `Bearer ${token.accessToken}`,
+				},
+			}
+		)
+			.then((res) => {
+				if (res.status === 200) {
+					return res.json();
+				}
+				if (res.status === 500) {
+					console.error(
+						"API encountered an error: please ask the developers to check their logs."
+					);
+				}
+
+				return null;
+			})
+			.then((projects) => {
+				// store to localStorage
+				localStorage.setItem(`projects`, JSON.stringify(projects));
+
+				// give back data
+				return projects;
+			})
+			.catch((error) => devOffline());
+	}
+
+	// get user info
+	const userId = msal().getAccount().accountIdentifier;
+
+	return msal()
+		.acquireTokenSilent(apiRequest)
+		.then((token) => _get(token, userId))
+		.catch((error) => {
+			msal().acquireTokenRedirect(apiRequest);
+			return null;
+		});
+}
+
+export default { fetchTasks, addTask, updateTask, removeTask, fetchProjects };

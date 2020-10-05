@@ -18,7 +18,7 @@ module.exports = async function (context, req, projects) {
 		}
 	} catch (err) {
 		context.res = {
-			status: 404,
+			status: 500,
 			body: err.message,
 		};
 	}

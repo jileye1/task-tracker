@@ -1,15 +1,9 @@
-import React, { useEffect, useState } from "react";
-import config from "../../config";
+import React from "react";
 import TaskList from "./taskList";
-import Archive from "./archive";
 
 import Style from "../style/board.module.sass";
 
 class Board extends React.Component {
-	constructor(props) {
-		super(props);
-	}
-
 	/**
 	 * Returns the task list filtered by their status field
 	 *

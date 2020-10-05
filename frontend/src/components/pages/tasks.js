@@ -3,13 +3,7 @@ import React from "react";
 // required for updating board
 import update from "react-addons-update";
 
-import {
-	Section,
-	Heading,
-	Columns,
-	Button,
-	Notification,
-} from "react-bulma-components";
+import { Section, Heading, Columns } from "react-bulma-components";
 
 import Board from "../tasks/board";
 import Archive from "../tasks/archive";
