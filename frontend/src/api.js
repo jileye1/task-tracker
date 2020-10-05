@@ -111,7 +111,7 @@ function addTask(taskToAdd) {
 	async function _add(token, task) {
 		// get data
 		return fetch(`${config.apiUrl}/${config.endpoints.addTask}`, {
-			method: "POST",
+			method: "PUT",
 			credentials: "include",
 			body: JSON.stringify(task),
 			headers: {

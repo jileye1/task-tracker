@@ -1,19 +1,26 @@
 {
-  "bindings": [
-    {
-      "authLevel": "function",
-      "type": "httpTrigger",
-      "direction": "in",
-      "name": "req",
-      "methods": [
-        "put"
-      ],
-      "route": "task"
-    },
-    {
-      "type": "http",
-      "direction": "out",
-      "name": "res"
-    }
-  ]
+	"bindings": [
+		{
+			"authLevel": "function",
+			"type": "httpTrigger",
+			"direction": "in",
+			"name": "req",
+			"methods": ["PUT"],
+			"route": "task"
+		},
+		{
+			"type": "http",
+			"direction": "out",
+			"name": "res"
+		},
+		{
+			"name": "taskDocument",
+			"type": "cosmosDB",
+			"databaseName": "fit2101",
+			"collectionName": "tasks",
+			"createIfNotExists": true,
+			"connectionStringSetting": "fit2101rw",
+			"direction": "out"
+		}
+	]
 }
