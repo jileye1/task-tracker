@@ -1,12 +1,12 @@
-const { validate: validateUUID } = require("uuid");
+const { validate: validateUUID, version } = require("uuid");
 
-const httpTrigger = async function (context, req, projects) {
+module.exports = async function (context, req, projects) {
 	try {
 		// get user id
 		const userId = String(req.query.userId);
 
 		// validate user ID
-		if (validateUUID(userId) === 4) {
+		if (validateUUID(userId) && version(userId) === 4) {
 			context.res = {
 				body: projects,
 			};
@@ -23,5 +23,3 @@ const httpTrigger = async function (context, req, projects) {
 		};
 	}
 };
-
-export default httpTrigger;
