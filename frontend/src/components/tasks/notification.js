@@ -17,7 +17,7 @@ export default ({ show, status, action }) => {
 		},
 		error: {
 			colour: "danger",
-			message: `The API encountered an error. Please contact the developers.`,
+			message: `The API encountered an error. It may have received bad data.`,
 		},
 		unauthorised: {
 			colour: "warning",
