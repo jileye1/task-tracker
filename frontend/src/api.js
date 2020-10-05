@@ -101,12 +101,12 @@ async function fetchTasks(projectId) {
 /**
  * Creates a new task and submits it to the API server. Generates the ID.
  *
- * @param {Object} data produced from editor dialogue, just the fields
+ * @param {Object} taskToAdd produced from editor dialogue; a full task
  * @param {Function} notifier a function that, when called, triggers a GUI
  * notification that informs the user of success or failure.
  */
-function addTask(data, notifier) {
-	function _add(token, task) {
+function addTask(taskToAdd, notifier) {
+	async function _add(token, task) {
 		// get data
 		return fetch(`${config.apiUrl}/${config.endpoints.addTask}`, {
 			method: "POST",
@@ -118,16 +118,13 @@ function addTask(data, notifier) {
 		});
 	}
 
-	// create ID
-	const id = uuidv4();
-
 	// get project ID
-	const projectId = JSON.parse(localStorage.getItem("user.prefs")).projectId;
+	const prefs = JSON.parse(localStorage.getItem("user.prefs"));
+	const projectId = prefs ? prefs.projectId : config.dummyProjectId;
 
 	// finalise task
-	const task = {
-		...data,
-		id: id,
+	const newTask = {
+		...taskToAdd,
 		projectId: projectId,
 	};
 }
