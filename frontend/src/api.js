@@ -276,7 +276,7 @@ function removeTaskFromStore(taskToRemove) {
 		const without = storedTasks.filter((task) => task.id !== taskToRemove.id);
 
 		// store without that task
-		localStorage.setItem(key, JSON.stringify(storedTasks));
+		localStorage.setItem(key, JSON.stringify(without));
 	}
 }
 
