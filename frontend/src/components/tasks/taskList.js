@@ -8,7 +8,7 @@ import { Columns, Button, Icon, Heading } from "react-bulma-components";
 import { Icon as Iconify } from "@iconify/react";
 import add from "@iconify/icons-ic/round-add";
 
-export default ({ tasks, title, editTask, addTask }) => {
+export default ({ tasks, title, editTask, addTask, archiveTask, moveTask }) => {
 	return (
 		<Columns.Column>
 			<div className={Style.column}>
@@ -30,7 +30,9 @@ export default ({ tasks, title, editTask, addTask }) => {
 								<Task
 									key={task.id}
 									task={task}
-									editTask={(task) => editTask(task)}
+									editTask={editTask}
+									archiveTask={archiveTask}
+									moveTask={moveTask}
 								></Task>
 						  ))
 						: null}
