@@ -146,6 +146,20 @@ function addTask(taskToAdd) {
 		projectId: projectId,
 	};
 
+	// store in localStorage
+	const storageKey = `${projectId}.tasks`;
+
+	const storedTasks = JSON.parse(localStorage.getItem(storageKey));
+
+	if (storedTasks) {
+		localStorage.setItem(
+			storageKey,
+			JSON.stringify(storedTasks.concat(newTask))
+		);
+	} else {
+		localStorage.setItem(storageKey, JSON.stringify(newTask));
+	}
+
 	// get scopes for accessing API
 	const apiRequest = {
 		scopes: config.auth.apiScopes,
