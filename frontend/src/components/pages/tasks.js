@@ -23,8 +23,11 @@ import Editor from "../tasks/editor";
 // dialog for moving
 import MoveModal from "../tasks/move";
 
+// notification for adding/editing
+import TaskNotification from "../tasks/notification";
+
 // import API
-import { fetchTasks } from "../../api";
+import API from "../../api";
 
 // import uuid
 import { v4 as uuidv4 } from "uuid";
@@ -40,6 +43,9 @@ class Tasks extends React.Component {
 		activeTask: null,
 		editorNewTaskStatus: null,
 		showMove: false,
+		showNotify: false,
+		notifyStatus: "unauthorised",
+		notifyAction: "add",
 	};
 
 	componentDidMount() {
@@ -64,7 +70,7 @@ class Tasks extends React.Component {
 		const prefs = JSON.parse(localStorage.getItem("user.preferences"));
 		const projectId = (prefs && prefs.project) || config.dummyProjectId;
 
-		fetchTasks(projectId).then((tasks) => {
+		API.fetchTasks(projectId).then((tasks) => {
 			if (typeof tasks === "object") {
 				this.setState({ tasks: tasks });
 			}
@@ -73,19 +79,30 @@ class Tasks extends React.Component {
 
 	addTask(newTask) {
 		// add task and project IDs
+		const prefs = JSON.parse(localStorage.getItem("user.prefs"));
+		const projectId = prefs ? prefs.project : config.dummyProjectId;
+
 		const newTaskWithID = {
 			...newTask,
 			id: uuidv4(),
-			projectId:
-				localStorage.getItem("user.prefs.projectId") || config.dummyProjectId,
+			projectId: projectId,
 		};
 
-		// update state
-		this.setState({
-			tasks: this.state.tasks.concat(newTaskWithID),
-		});
-
 		// TODO: make API call to add task in DB
+		API.addTask(newTaskWithID).then((status) => {
+			if (status === "success") {
+				// update state
+				this.setState(
+					{
+						tasks: this.state.tasks.concat(newTaskWithID),
+					},
+					() => this.showNotification(status, "add")
+				);
+			} else {
+				console.log(status);
+				this.showNotification(status, "add");
+			}
+		});
 	}
 
 	editTask(editedTask) {
@@ -165,6 +182,22 @@ class Tasks extends React.Component {
 		this.setState({ showMove: false, activeTask: null });
 	}
 
+	showNotification(status, action) {
+		this.setState({
+			showNotify: true,
+			notifyAction: action,
+			notifyStatus: status,
+		});
+
+		const timer = setInterval(() => {
+			this.setState({
+				showNotify: false,
+			});
+
+			clearInterval(timer);
+		}, 2000);
+	}
+
 	addTaskButton(category) {
 		this.setState(
 			{
@@ -236,6 +269,11 @@ class Tasks extends React.Component {
 						task={this.state.activeTask}
 						hide={this.hideMove.bind(this)}
 						move={this.moveTask.bind(this)}
+					/>
+					<TaskNotification
+						status={this.state.notifyStatus}
+						action={this.state.notifyAction}
+						show={this.state.showNotify}
 					/>
 				</Section>
 			</Page>

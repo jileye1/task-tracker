@@ -23,6 +23,17 @@ const msal = () => {
 	return obj;
 };
 
+// handles when the development API is inactive
+function devOffline() {
+	const message =
+		process.env.NODE_ENV === "production"
+			? "API request was blocked: it may be temporarily unavailable"
+			: "Azure Functions isn't running, so API requests will fail with CORS errors.";
+
+	console.error(message);
+	return "blocked";
+}
+
 /**
  * Fetches all tasks associated with an input project ID.
  *
@@ -49,9 +60,6 @@ async function fetchTasks(projectId) {
 			}
 		)
 			.then((res) => {
-				// check status
-				console.log("API HTTP STATUS: " + String(res.status));
-
 				if (res.status === 403 || res.status === 401) {
 					// unauthorised: give blank tasks
 					return [];
@@ -74,12 +82,7 @@ async function fetchTasks(projectId) {
 				// give back data
 				return data;
 			})
-			.catch((error) => {
-				console.error(
-					"API request was blocked: it may be temporarily unavailable. If viewing from localhost, please start an API development instance and refresh."
-				);
-				return "blocked";
-			});
+			.catch((error) => devOffline());
 	}
 
 	// get scopes for accessing API
@@ -89,6 +92,7 @@ async function fetchTasks(projectId) {
 
 	// acquire token silently: i.e. get the token if we have one already
 	// this will fail over to going through a redirect flow if no token is present
+	// we can't chain an API action during a redirect as it will be interrupted
 	return msal()
 		.acquireTokenSilent(apiRequest)
 		.then((token) => _get(token))
@@ -102,10 +106,8 @@ async function fetchTasks(projectId) {
  * Creates a new task and submits it to the API server. Generates the ID.
  *
  * @param {Object} taskToAdd produced from editor dialogue; a full task
- * @param {Function} notifier a function that, when called, triggers a GUI
- * notification that informs the user of success or failure.
  */
-function addTask(taskToAdd, notifier) {
+function addTask(taskToAdd) {
 	async function _add(token, task) {
 		// get data
 		return fetch(`${config.apiUrl}/${config.endpoints.addTask}`, {
@@ -115,7 +117,23 @@ function addTask(taskToAdd, notifier) {
 			headers: {
 				Authorization: `Bearer ${token.accessToken}`,
 			},
-		});
+		})
+			.then((res) => {
+				// log server failures
+				if (res.status === 500) {
+					console.error(
+						"The API encountered an error: please contact an administrator."
+					);
+
+					return "error";
+				}
+				if (res.status === 200) return "success";
+				if (res.status === 403 || res.status === 401) return "unauthorised";
+
+				// other cases
+				return "unexpected";
+			})
+			.catch((_) => devOffline());
 	}
 
 	// get project ID
@@ -127,6 +145,23 @@ function addTask(taskToAdd, notifier) {
 		...taskToAdd,
 		projectId: projectId,
 	};
+
+	// get scopes for accessing API
+	const apiRequest = {
+		scopes: config.auth.apiScopes,
+	};
+
+	// acquire token silently: i.e. get the token if we have one already
+	// this will fail over to going through a redirect flow if no token is present
+	// we can't chain an API action during a redirect as it will be interrupted
+	return msal()
+		.acquireTokenSilent(apiRequest)
+		.then((token) => _add(token, newTask))
+		.catch((error) => {
+			// get via redirect
+			msal().acquireTokenRedirect(apiRequest);
+			return null;
+		});
 }
 
-export { fetchTasks };
+export default { fetchTasks, addTask };

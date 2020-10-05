@@ -36,7 +36,7 @@ export default ({
 					</Icon>
 					<span className={Style.label}>Edit</span>
 				</div>
-				<dropdown
+				<div
 					className={`dropdown-item ${Style.action}`}
 					value="move"
 					onClick={() => moveTask(task)}
@@ -45,7 +45,7 @@ export default ({
 						<Iconify icon={move} width="100%" height="100%" />
 					</Icon>
 					<span className={Style.label}>Move</span>
-				</dropdown>
+				</div>
 				<div
 					className={`dropdown-item ${Style.action}`}
 					value={archived ? "delete" : "archive"}

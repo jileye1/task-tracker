@@ -1,31 +1,28 @@
-import { CosmosClient } from "@azure/cosmos";
+const Cosmos = require("@azure/cosmos");
 const config = require("../config");
 
-const httpTrigger = async function(context, req) {
-  try {
-    const { endpoint, key, databaseId, containerId } = config;
+const httpTrigger = async function (context, req) {
+	try {
+		const { endpoint, key, databaseId, containerId } = config;
 
-    const client = new CosmosClient({ endpoint, key });
+		const client = new Cosmos.CosmosClient({ endpoint, key });
 
-    const database = client.database(databaseId);
-    const container = database.container(containerId);
+		const database = client.database(databaseId);
+		const container = database.container(containerId);
 
-    const newTask = req.body;
+		const newTask = req.body;
 
-    let { resource } = await container.items.create(newTask);
+		let { resource } = await container.items.create(newTask);
 
-    context.res = {
-
-      body: resource
-
-    };
-
-  } catch (err) {
-    context.res = {
-      status: 404,
-      body: err.message
-    };
-  }
+		context.res = {
+			body: resource,
+		};
+	} catch (err) {
+		context.res = {
+			status: 404,
+			body: err.message,
+		};
+	}
 };
 
-export default httpTrigger;
+module.exports = httpTrigger;

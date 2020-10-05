@@ -29,7 +29,7 @@ module.exports = {
 	},
 	endpoints: {
 		getAllTasks: "test-fetch-tasks",
-		addTask: "addTask",
+		addTask: "task",
 	},
 	dummyProjectId: "951bc569-0981-45af-a10c-a5fc61ab72f7",
 };
