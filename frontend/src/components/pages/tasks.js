@@ -50,7 +50,10 @@ class Tasks extends React.Component {
 
 	componentDidMount() {
 		// get localstorage tasks
-		const storedTasks = JSON.parse(localStorage.getItem("tasks"));
+		const prefs = JSON.parse(localStorage.getItem("user.prefs"));
+		const projectId = (prefs && prefs.project) || config.dummyProjectId;
+
+		const storedTasks = JSON.parse(localStorage.getItem(`${projectId}.tasks`));
 
 		if (storedTasks && storedTasks.length > 0) {
 			this.setState({
@@ -67,7 +70,7 @@ class Tasks extends React.Component {
 	 */
 	fetchAllTasks() {
 		// project id from personal preferences
-		const prefs = JSON.parse(localStorage.getItem("user.preferences"));
+		const prefs = JSON.parse(localStorage.getItem("user.prefs"));
 		const projectId = (prefs && prefs.project) || config.dummyProjectId;
 
 		API.fetchTasks(projectId).then((tasks) => {
