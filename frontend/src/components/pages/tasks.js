@@ -139,18 +139,21 @@ class Tasks extends React.Component {
 			status: destination,
 		};
 
-		// update state
-		this.setState(
-			update(this.state, {
-				tasks: {
-					[location]: {
-						$set: movedTask,
-					},
-				},
-			})
-		);
+		// api call
+		API.updateTask(movedTask).then((status) => {
+			if (status === "success")
+				this.setState(
+					update(this.state, {
+						tasks: {
+							[location]: {
+								$set: movedTask,
+							},
+						},
+					})
+				);
 
-		// TODO: Update DB, call API helper here
+			this.showNotification(status, "move");
+		});
 	}
 
 	deleteTask(taskToDelete) {
@@ -158,7 +161,6 @@ class Tasks extends React.Component {
 			(task) => task.id !== taskToDelete.id
 		);
 
-		// TODO: Update DB, call API helper here
 		API.removeTask(taskToDelete).then((status) => {
 			if (status === "success")
 				this.setState({
