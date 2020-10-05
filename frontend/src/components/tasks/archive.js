@@ -40,7 +40,10 @@ export default class Archive extends React.Component {
 					<span>Archive</span>
 				</Button>
 				<Modal
-					show={this.state.show}
+					// auto-hide if empty
+					show={
+						this.state.show && this.props.tasks && this.props.tasks.length > 0
+					}
 					closeOnBlur
 					showClose={false}
 					closeOnEsc
