@@ -1,4 +1,5 @@
 import config from "../config";
+import * as Msal from "msal";
 
 import { msalConf, loginRequest } from "./config";
 
@@ -35,4 +36,16 @@ const authCallback = (msalObj) => (error, response) => {
 	}
 };
 
-export { authCallback, msalConf, loginRequest };
+// set api constants
+const apiRequest = {
+	scopes: config.auth.apiScopes,
+};
+
+// creates an MSAL object
+const msal = () => {
+	const obj = new Msal.UserAgentApplication(msalConf);
+	obj.handleRedirectCallback(authCallback);
+	return obj;
+};
+
+export { msal, authCallback, msalConf, loginRequest, apiRequest };
