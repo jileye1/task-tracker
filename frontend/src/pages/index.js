@@ -7,11 +7,8 @@ import Loading from "../components/pages/loading";
 import ChooseProjectPrompt from "../components/projects/choosePrompt";
 import NewProjectPrompt from "../components/projects/newPrompt";
 
-// get msal
-import * as Msal from "msal";
-
 // get msal obj to validate login
-import { msalConf, loginRequest, authCallback } from "../auth/provider";
+import { msal, loginRequest } from "../auth/provider";
 import config from "../config";
 
 class Home extends React.Component {
@@ -21,9 +18,7 @@ class Home extends React.Component {
 	}
 
 	componentDidMount() {
-		const msalObj = new Msal.UserAgentApplication(msalConf);
-
-		msalObj.handleRedirectCallback(authCallback(msalObj));
+		const msalObj = msal();
 
 		let pageContent = (
 			<Landing loginFunction={() => msalObj.loginRedirect(loginRequest)} />

@@ -3,11 +3,8 @@ import React from "react";
 import GraphsPage from "../components/pages/graphs";
 import Loading from "../components/pages/loading";
 
-// get msal
-import * as Msal from "msal";
-
 // get msal obj to validate login
-import { msalConf } from "../auth/provider";
+import { msal } from "../auth/provider";
 
 class Graphs extends React.Component {
 	constructor(props) {
@@ -16,7 +13,7 @@ class Graphs extends React.Component {
 	}
 
 	componentDidMount() {
-		const msalObj = new Msal.UserAgentApplication(msalConf);
+		const msalObj = msal();
 
 		if (msalObj.getAccount() !== null)
 			this.setState({

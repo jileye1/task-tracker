@@ -3,11 +3,8 @@ import React from "react";
 import ProjectsPage from "../components/pages/projects";
 import Loading from "../components/pages/loading";
 
-// get msal
-import * as Msal from "msal";
-
 // get msal obj to validate login
-import { msalConf } from "../auth/provider";
+import { msal } from "../auth/provider";
 
 class Projects extends React.Component {
 	constructor(props) {
@@ -16,7 +13,7 @@ class Projects extends React.Component {
 	}
 
 	componentDidMount() {
-		const msalObj = new Msal.UserAgentApplication(msalConf);
+		const msalObj = msal();
 
 		if (msalObj.getAccount() !== null)
 			this.setState({

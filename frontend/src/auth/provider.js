@@ -26,8 +26,6 @@ const authCallback = (msalObj) => (error, response) => {
 					scopes: config.auth.apiScopes,
 				})
 				.catch((error) => {
-					console.log("Silent token acquisition failed.");
-
 					msalObj.acquireTokenRedirect({
 						scopes: config.auth.apiScopes,
 					});
@@ -48,4 +46,4 @@ const msal = () => {
 	return obj;
 };
 
-export { msal, authCallback, msalConf, loginRequest, apiRequest };
+export { msal, loginRequest, apiRequest };
