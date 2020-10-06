@@ -30,6 +30,7 @@ export default class Archive extends React.Component {
 		return (
 			<>
 				<Button
+					className={Style.button}
 					disabled={this.props.tasks.length <= 0}
 					color="primary"
 					onClick={this.open}

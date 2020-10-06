@@ -231,9 +231,9 @@ class Tasks extends React.Component {
 		return (
 			<Page className={Style.page}>
 				<Section className="body">
-					<Columns breakpoint="mobile">
+					<Columns breakpoint="mobile" className={Style.header}>
 						<Columns.Column>
-							<Heading>Tasks</Heading>
+							<Heading className={Style.title}>Tasks</Heading>
 						</Columns.Column>
 						<Columns.Column narrow>
 							<Archive
