@@ -7,7 +7,7 @@ export async function updateUser(user, accessToken) {
 			method: "PUT",
 			credentials: "include",
 			headers: {
-				Authorization: `Bearer ${token.accessToken}`,
+				Authorization: `Bearer ${token}`,
 			},
 			body: JSON.stringify(user),
 		})
