@@ -1,16 +1,5 @@
 // import { siteMetadata } from "../gatsby-config";
 
-let redirectUri;
-
-if (process.env.NODE_ENV === "production") {
-	// check the target env variable
-	if (process.env.TARGET_BRANCH === "release")
-		redirectUri = "https://fit2101.azurewebsites.net";
-	else redirectUri = "https://fit2101-dev.azurewebsites.net";
-} else {
-	redirectUri = "http://localhost:8000/";
-}
-
 module.exports = {
 	apiUrl:
 		process.env.NODE_ENV === "production"
@@ -25,7 +14,12 @@ module.exports = {
 		clientId: "23439821-a19e-463a-933c-1fab0ecd7510",
 		scopes: ["openid", "profile"],
 		apiScopes: ["https://fit2101mjjj.onmicrosoft.com/api/user.api"],
-		redirectUri: redirectUri,
+		redirectUri:
+			process.env.NODE_ENV === "production"
+				? process.env.TARGET_BRANCH == "release"
+					? "https://fit2101.azurewebsites.net"
+					: "https://fit2101-dev.azurewebsites.net"
+				: "http://localhost:8000/",
 	},
 	endpoints: {
 		getAllTasks: "tasks",
