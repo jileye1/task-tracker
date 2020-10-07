@@ -19,8 +19,7 @@
 			"name": "tasks",
 			"ConnectionStringSetting": "fit2101ro",
 			"databaseName": "fit2101",
-			"collectionName": "tasks",
-			"sqlQuery": "SELECT * FROM c WHERE c.projectId = {projectId}"
+			"collectionName": "tasks"
 		},
 		{
 			"type": "cosmosDB",
