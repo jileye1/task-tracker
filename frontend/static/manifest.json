@@ -2,7 +2,7 @@
 	"name": "Timesheet",
 	"short_name": "Timesheet",
 	"start_url": "/",
-	"background_color": "#b4a",
+	"background_color": "transparent",
 	"theme_color": "#b4a",
 	"display": "standalone",
 	"cacheDigest": "6845a5c9b2440f8fdda54fa06e3db2b5",
