@@ -1,6 +1,3 @@
-const CosmosClient = require("@azure/cosmos").CosmosClient;
-const dbConfig = require("../.config/db");
-
 module.exports = async function (context, req, items) {
 	context.log("Request for items.");
 
