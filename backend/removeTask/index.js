@@ -7,7 +7,11 @@ module.exports = async function (context, req, projects) {
 
 	const { endpoint, databaseId } = config;
 
-	const client = new CosmosClient(process.env["ConnectionStrings:fit2101rw"]);
+	const connectionString =
+		process.env.CUSTOMCONNSTR_FIT2101RW ||
+		process.env["ConnectionStrings:fit2101rw"];
+
+	const client = new CosmosClient(connectionString);
 
 	const database = client.database(databaseId);
 	const container = database.container("tasks");
