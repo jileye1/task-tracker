@@ -1,0 +1,284 @@
+import React from "react";
+
+// required for updating board
+import update from "react-addons-update";
+
+import { Section, Heading, Columns } from "react-bulma-components";
+
+import Board from "../tasks/board";
+import Archive from "../tasks/archive";
+
+// import layout
+import Page from "../layout/page";
+
+// Dialog for editing task
+import Editor from "../tasks/editor";
+
+// dialog for moving
+import MoveModal from "../tasks/move";
+
+// notification for adding/editing
+import TaskNotification from "../tasks/notification";
+
+// import API
+import API from "../../api";
+
+// import uuid
+import { v4 as uuidv4 } from "uuid";
+
+// import custom style
+import Style from "../style/taskPage.module.sass";
+import config from "../../config";
+
+class Tasks extends React.Component {
+	state = {
+		tasks: [],
+		showEditor: false,
+		activeTask: null,
+		editorNewTaskStatus: null,
+		showMove: false,
+		showNotify: false,
+		notifyStatus: "unauthorised",
+		notifyAction: "add",
+	};
+
+	componentDidMount() {
+		// get localstorage tasks
+		const prefs = JSON.parse(localStorage.getItem("user.prefs"));
+		const projectId = (prefs && prefs.project) || config.dummyProjectId;
+
+		const storedTasks = JSON.parse(localStorage.getItem(`${projectId}.tasks`));
+
+		if (storedTasks && storedTasks.length > 0) {
+			this.setState({
+				tasks: storedTasks,
+			});
+		}
+
+		// start task fetch
+		this.fetchAllTasks();
+	}
+
+	/**
+	 * Performs the fetch
+	 */
+	fetchAllTasks() {
+		// project id from personal preferences
+		const prefs = JSON.parse(localStorage.getItem("user.prefs"));
+		const projectId = (prefs && prefs.project) || config.dummyProjectId;
+
+		API.fetchTasks(projectId).then((tasks) => {
+			if (typeof tasks === "object") {
+				this.setState({ tasks: tasks });
+			}
+		});
+	}
+
+	addTask(newTask) {
+		// add task and project IDs
+		const prefs = JSON.parse(localStorage.getItem("user.prefs"));
+		const projectId = prefs ? prefs.project : config.dummyProjectId;
+
+		const newTaskWithID = {
+			...newTask,
+			id: uuidv4(),
+			projectId: projectId,
+		};
+
+		// TODO: make API call to add task in DB
+		API.addTask(newTaskWithID).then((status) => {
+			if (status === "success")
+				this.setState({
+					tasks: this.state.tasks.concat(newTaskWithID),
+				});
+
+			this.showNotification(status, "add");
+		});
+	}
+
+	editTask(editedTask) {
+		const location = this.state.tasks.findIndex(
+			(task) => task.id === editedTask.id
+		);
+
+		// api call
+		API.updateTask(editedTask).then((status) => {
+			if (status === "success")
+				this.setState(
+					update(this.state, {
+						tasks: {
+							[location]: {
+								$set: editedTask,
+							},
+						},
+					})
+				);
+
+			this.showNotification(status, "edit");
+		});
+	}
+
+	archiveTask(taskToArchive) {
+		this.moveTask(taskToArchive, "archived");
+	}
+
+	moveTask(taskToMove, destination) {
+		const location = this.state.tasks.findIndex(
+			(task) => task.id === taskToMove.id
+		);
+
+		// set task's new status
+		const movedTask = {
+			...taskToMove,
+			status: destination,
+		};
+
+		// api call
+		API.updateTask(movedTask).then((status) => {
+			if (status === "success")
+				this.setState(
+					update(this.state, {
+						tasks: {
+							[location]: {
+								$set: movedTask,
+							},
+						},
+					})
+				);
+
+			this.showNotification(status, "move");
+		});
+	}
+
+	deleteTask(taskToDelete) {
+		const without = this.state.tasks.filter(
+			(task) => task.id !== taskToDelete.id
+		);
+
+		API.removeTask(taskToDelete).then((status) => {
+			if (status === "success")
+				this.setState({
+					tasks: without,
+				});
+
+			this.showNotification(status, "delete");
+		});
+	}
+
+	hideEditor() {
+		// clear editor's active task and hide
+		this.setState({ showEditor: false, activeTask: null });
+	}
+
+	showEditor() {
+		this.setState({ showEditor: true });
+	}
+
+	showMove() {
+		this.setState({ showMove: true });
+	}
+
+	hideMove() {
+		this.setState({ showMove: false, activeTask: null });
+	}
+
+	showNotification(status, action) {
+		this.setState({
+			showNotify: true,
+			notifyAction: action,
+			notifyStatus: status,
+		});
+
+		const timer = setInterval(() => {
+			this.setState({
+				showNotify: false,
+			});
+
+			clearInterval(timer);
+		}, 2000);
+	}
+
+	addTaskButton(category) {
+		this.setState(
+			{
+				editorNewTaskStatus: category,
+			},
+			this.showEditor
+		);
+	}
+
+	editTaskButton(task) {
+		// update task state
+		this.setState(
+			{
+				activeTask: task,
+				editorNewTaskStatus: null,
+			},
+			this.showEditor
+		);
+	}
+
+	moveTaskButton(task) {
+		this.setState(
+			{
+				activeTask: task,
+			},
+			this.showMove
+		);
+	}
+
+	render() {
+		return (
+			<Page className={Style.page}>
+				<Section className="body">
+					<Columns breakpoint="mobile" className={Style.header}>
+						<Columns.Column>
+							<Heading className={Style.title}>Tasks</Heading>
+						</Columns.Column>
+						<Columns.Column narrow>
+							<Archive
+								tasks={
+									(this.state.tasks &&
+										this.state.tasks.filter(
+											(task) => task.status === "archived"
+										)) ||
+									[]
+								}
+								moveTask={this.moveTaskButton.bind(this)}
+								deleteTask={this.deleteTask.bind(this)}
+							/>
+						</Columns.Column>
+					</Columns>
+					<Board
+						tasks={this.state.tasks || []}
+						addTask={this.addTaskButton.bind(this)}
+						editTask={this.editTaskButton.bind(this)}
+						archiveTask={this.archiveTask.bind(this)}
+						moveTask={this.moveTaskButton.bind(this)}
+					/>
+					<Editor
+						show={this.state.showEditor}
+						task={this.state.activeTask}
+						newTaskStatus={this.state.editorNewTaskStatus}
+						addTask={this.addTask.bind(this)}
+						editTask={this.editTask.bind(this)}
+						hideEditor={this.hideEditor.bind(this)}
+					/>
+					<MoveModal
+						show={this.state.showMove}
+						task={this.state.activeTask}
+						hide={this.hideMove.bind(this)}
+						move={this.moveTask.bind(this)}
+					/>
+					<TaskNotification
+						status={this.state.notifyStatus}
+						action={this.state.notifyAction}
+						show={this.state.showNotify}
+					/>
+				</Section>
+			</Page>
+		);
+	}
+}
+
+export default Tasks;

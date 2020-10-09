@@ -1,9 +1,12 @@
 import config from "../config";
+import * as Msal from "msal";
 
 import { msalConf, loginRequest } from "./config";
 
+import API from "../api";
+
 // callback for redirect authentication
-function authCallback(error, response) {
+const authCallback = (msalObj) => (error, response) => {
 	// handle errors
 	if (error) {
 		console.log(error);
@@ -19,9 +22,55 @@ function authCallback(error, response) {
 			response.tokenType === "id_token" &&
 			response.idToken.claims["tfp"] === config.auth.flow
 		) {
-			console.log("logged in");
+			// mark user data for updating
+			localStorage.setItem("user.info.update", "true");
+
+			// go fetch the access token:
+			msalObj
+				.acquireTokenSilent({
+					scopes: config.auth.apiScopes,
+				})
+				.catch((error) => {
+					msalObj.acquireTokenRedirect({
+						scopes: config.auth.apiScopes,
+					});
+				});
+		} else if (response.tokenType === "access_token") {
+			// get access token
+			const token = response.accessToken;
+
+			// check if we need to update
+			const mustUpdate = JSON.parse(localStorage.getItem("user.info.update"));
+
+			if (mustUpdate && token) {
+				// get user data from MSAL
+				const user = {
+					id: msalObj.getAccount().accountIdentifier,
+					name: msalObj.getAccount().name,
+					email: msalObj.getAccount().idToken.emails[0],
+				};
+
+				// call API
+				API.updateUser(user, token).then((res) => {
+					if (res === "success") {
+						localStorage.setItem("user.info.update", "false");
+					}
+				});
+			}
 		}
 	}
-}
+};
 
-export { authCallback, msalConf, loginRequest };
+// set api constants
+const apiRequest = {
+	scopes: config.auth.apiScopes,
+};
+
+// creates an MSAL object
+const msal = () => {
+	const obj = new Msal.UserAgentApplication(msalConf);
+	obj.handleRedirectCallback(authCallback(obj));
+	return obj;
+};
+
+export { msal, loginRequest, apiRequest };

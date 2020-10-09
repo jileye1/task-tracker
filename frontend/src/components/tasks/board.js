@@ -1,60 +1,56 @@
-import React, { useEffect, useState } from "react";
-import config from "../../config";
-import TimeLog from "./timelog"
+import React from "react";
 import TaskList from "./taskList";
 
 import Style from "../style/board.module.sass";
 
-let i = 23;
+class Board extends React.Component {
+	/**
+	 * Returns the task list filtered by their status field
+	 *
+	 * @param {String} status value of status field to filter by
+	 */
+	filterByStatus(status) {
+		return this.props.tasks.filter((task) => task["status"] === status);
+	}
 
-const tasks = [
-	{
-		id: i++,
-		title: `Task ${i}`,
-		description: "Lorem ipsum...",
-	},
-	{
-		id: i++,
-		title: `Task ${i}`,
-		description: "Lorem ipsum...",
-	},
-	{
-		id: i++,
-		title: `Task ${i + 10}`,
-		description: "Lorem ipsum...",
-	},
-];
-
-export default ({editTaskDialogFunc}) => {
-	const [apiTasks, updateApiTasks] = useState(0);
-
-	const invariant = true;
-
-	useEffect(() => {
-		// get data
-		fetch(`${config.apiUrl}/tasks/`, {
-			method: "POST",
-			credentials: "include",
-			headers: {
-				"x-functions-key": config.apiKey,
-			},
-		})
-			.then((res) => res.json())
-			.then((data) => {
-				updateApiTasks(data);
-			})
-			.catch((error) => console.error(error));
-	}, [invariant]);
-
-	return (
-		<div className={"columns is-mobile " + Style.columns}>
-			<TaskList title="Backlog" tasks={tasks}></TaskList>
-			<TaskList title="To do" tasks={apiTasks}></TaskList>
-			<TaskList title="In progress" tasks={tasks}></TaskList>
-			<TaskList title="Done" tasks={tasks}></TaskList>
-			<div>
-				<TimeLog></TimeLog>
+	render() {
+		return (
+			<div className={"columns is-mobile " + Style.columns}>
+				<TaskList
+					title="Backlog"
+					tasks={this.filterByStatus("backlog")}
+					editTask={this.props.editTask}
+					addTask={() => this.props.addTask("backlog")}
+					archiveTask={this.props.archiveTask}
+					moveTask={this.props.moveTask}
+				></TaskList>
+				<TaskList
+					title="To do"
+					tasks={this.filterByStatus("toDo")}
+					editTask={this.props.editTask}
+					addTask={() => this.props.addTask("toDo")}
+					archiveTask={this.props.archiveTask}
+					moveTask={this.props.moveTask}
+				></TaskList>
+				<TaskList
+					title="In progress"
+					tasks={this.filterByStatus("inProgress")}
+					editTask={this.props.editTask}
+					addTask={() => this.props.addTask("inProgress")}
+					archiveTask={this.props.archiveTask}
+					moveTask={this.props.moveTask}
+				></TaskList>
+				<TaskList
+					title="Done"
+					tasks={this.filterByStatus("done")}
+					editTask={this.props.editTask}
+					addTask={() => this.props.addTask("done")}
+					archiveTask={this.props.archiveTask}
+					moveTask={this.props.moveTask}
+				></TaskList>
 			</div>
-		</div>
-	);
-};
+		);
+	}
+}
+
+export default Board;

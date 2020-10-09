@@ -5,7 +5,7 @@ const msalConf = {
 		clientId: config.auth.clientId,
 		authority: config.auth.url + config.auth.flow,
 		validateAuthority: false,
-		postLogoutRedirectUri: config.redirectUri,
+		postLogoutRedirectUri: config.auth.redirectUri,
 	},
 	cache: {
 		cacheLocation: "localStorage",
