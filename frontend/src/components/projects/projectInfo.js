@@ -59,7 +59,7 @@ export default ({ project }) => (
 			<Icon>
 				<Iconify icon={settings} width="100%" height="100%" />
 			</Icon>
-			<span>Settings</span>
+			<span className={Style.label}>Settings</span>
 			<Icon className={Style.arrow}>
 				<Iconify icon={arrow} width="100%" height="100%" />
 			</Icon>
