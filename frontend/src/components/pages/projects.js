@@ -23,7 +23,7 @@ export default class Projects extends React.Component {
 		// get projects from storage
 		const storedProjects = JSON.parse(localStorage.getItem("projects"));
 
-		if (typeof storedProjects === "object") {
+		if (storedProjects) {
 			this.setState({
 				projects: storedProjects,
 			});
@@ -32,11 +32,11 @@ export default class Projects extends React.Component {
 		}
 
 		// get projects from API
-		// API.fetchProjects().then((projects) =>
-		// 	this.setState({
-		// 		projects: projects ? projects : null,
-		// 	})
-		// );
+		API.fetchProjects().then((projects) =>
+			this.setState({
+				projects: projects ? projects : null,
+			})
+		);
 	}
 
 	render() {

@@ -4,14 +4,12 @@ import { Box, Button, Heading, Icon, Level } from "react-bulma-components";
 
 import { Icon as Iconify } from "@iconify/react";
 import active from "@iconify/icons-ic/round-check";
-import tasks from "@iconify/icons-ic/round-dashboard";
-import graphs from "@iconify/icons-ic/round-insert-chart";
 import settings from "@iconify/icons-ic/round-settings";
+import arrow from "@iconify/icons-ic/round-arrow-forward";
 
 import Style from "../style/project.module.sass";
 
 import Avatars from "../people/avatars";
-import BlockButton from "./blockButton";
 import Summary from "./taskSummary";
 
 function isActive(projectId) {
@@ -54,14 +52,17 @@ export default ({ project }) => (
 			</Level.Side>
 		</Level>
 		<Avatars people={people} />
-		<BlockButton icon={tasks} title="Tasks">
-			<Summary
-				tasks={
-					JSON.parse(localStorage.getItem(`${dummyProjectId}.tasks`)) || []
-				}
-			/>
-		</BlockButton>
-		<BlockButton icon={graphs} title="Graphs" />
-		<BlockButton icon={settings} title="Settings" />
+		<Summary
+			tasks={JSON.parse(localStorage.getItem(`${project.id}.tasks`)) || []}
+		/>
+		<Button color="light" fullwidth style={{ justifyContent: "left" }}>
+			<Icon>
+				<Iconify icon={settings} width="100%" height="100%" />
+			</Icon>
+			<span>Settings</span>
+			<Icon className={Style.arrow}>
+				<Iconify icon={arrow} width="100%" height="100%" />
+			</Icon>
+		</Button>
 	</Box>
 );
