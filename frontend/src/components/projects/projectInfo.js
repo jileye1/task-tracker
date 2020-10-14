@@ -38,7 +38,7 @@ export default ({ project }) => (
 					</Heading>
 				</Level.Item>
 			</Level.Side>
-			<Level.Side align="right">
+			<Level.Side className={Style.right} align="right">
 				<Level.Item>
 					{isActive(project.id) ? (
 						<Button renderAs="div" color="info">
@@ -56,9 +56,12 @@ export default ({ project }) => (
 		<Avatars people={people} />
 		<BlockButton icon={tasks} title="Tasks">
 			<Summary
-				tasks={JSON.parse(localStorage.getItem(`${dummyProjectId}.tasks`))}
+				tasks={
+					JSON.parse(localStorage.getItem(`${dummyProjectId}.tasks`)) || []
+				}
 			/>
 		</BlockButton>
 		<BlockButton icon={graphs} title="Graphs" />
+		<BlockButton icon={settings} title="Settings" />
 	</Box>
 );

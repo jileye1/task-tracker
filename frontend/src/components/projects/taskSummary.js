@@ -10,27 +10,33 @@ import done from "@iconify/icons-ic/round-check";
 import Style from "../style/taskSummary.module.sass";
 
 export default ({ tasks }) => (
-	<>
+	<div className={Style.container}>
 		<div className={Style.item}>
-			<Icon className={Style.container}>
+			<Icon className={Style.iconContainer}>
 				<Iconify icon={todo} className={Style.icon} />
 			</Icon>
-			<span>{tasks.filter((task) => task.status === "toDo").length}</span>
+			<span className={Style.number}>
+				{tasks.filter((task) => task.status === "toDo").length}
+			</span>
 			<span className={Style.desc}>to do</span>
 		</div>
 		<div className={Style.item}>
-			<Icon className={Style.container}>
+			<Icon className={Style.iconContainer}>
 				<Iconify icon={doing} className={Style.icon} />
 			</Icon>
-			<span>{tasks.filter((task) => task.status === "inProgress").length}</span>
+			<span className={Style.number}>
+				{tasks.filter((task) => task.status === "inProgress").length}
+			</span>
 			<span className={Style.desc}>in progress</span>
 		</div>
 		<div className={Style.item}>
-			<Icon className={Style.container}>
+			<Icon className={Style.iconContainer}>
 				<Iconify icon={done} className={Style.icon} />
 			</Icon>
-			<span>{tasks.filter((task) => task.status === "done").length}</span>
+			<span className={Style.number}>
+				{tasks.filter((task) => task.status === "done").length}
+			</span>
 			<span className={Style.desc}>done</span>
 		</div>
-	</>
+	</div>
 );

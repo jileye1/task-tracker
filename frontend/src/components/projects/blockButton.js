@@ -8,7 +8,7 @@ import Style from "../style/blockButton.module.sass";
 
 export default ({ icon, title, children }) => (
 	<Button color="light" className={Style.button}>
-		<Level className="is-mobile">
+		<Level className={`is-mobile ${Style.level}`}>
 			<Level.Side align="left">
 				<Level.Item className={Style.iconLevel}>
 					<Icon className={Style.icon}>
