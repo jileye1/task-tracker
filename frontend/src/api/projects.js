@@ -33,7 +33,10 @@ export async function fetchProjects() {
 				// give back data
 				return projects;
 			})
-			.catch((error) => devOffline());
+			.catch((error) => {
+				devOffline();
+				return null;
+			});
 	}
 
 	// get user info
