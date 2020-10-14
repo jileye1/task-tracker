@@ -28,8 +28,6 @@ const people = [
 	{ email: "jiley1@student.monash.edu" },
 ];
 
-const testtasks = JSON.parse(localStorage.getItem(`${dummyProjectId}.tasks`));
-
 export default ({ project }) => (
 	<Box className={Style.project}>
 		<Level>
@@ -57,7 +55,9 @@ export default ({ project }) => (
 		</Level>
 		<Avatars people={people} />
 		<BlockButton icon={tasks} title="Tasks">
-			<Summary tasks={testtasks} />
+			<Summary
+				tasks={JSON.parse(localStorage.getItem(`${dummyProjectId}.tasks`))}
+			/>
 		</BlockButton>
 		<BlockButton icon={graphs} title="Graphs" />
 	</Box>
