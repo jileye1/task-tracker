@@ -8,7 +8,7 @@ import todo from "@iconify/icons-ic/round-hourglass-empty";
 import doing from "@iconify/icons-ic/round-autorenew";
 import done from "@iconify/icons-ic/round-check";
 
-import Style from "../style/taskSummary.module.sass";
+import Style from "./style/taskSummary.module.sass";
 
 export default ({ tasks }) => (
 	<div className={Style.block}>

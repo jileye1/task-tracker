@@ -7,6 +7,7 @@ import * as psl from "psl";
 
 // import libs
 import API from "../../api";
+import { getActive } from "../../projects";
 
 // import layout and style
 import Page from "../layout/page";
@@ -20,12 +21,20 @@ import ProjectCreator from "../projects/createModal";
 export default class Projects extends React.Component {
 	state = {
 		projects: [],
+		active: "",
 		showCreate: false,
 	};
 
 	componentDidMount() {
 		// get projects from storage
 		const storedProjects = JSON.parse(localStorage.getItem("projects"));
+
+		// set active project
+		const active = getActive();
+
+		this.setState({
+			active: active ? active.id : "",
+		});
 
 		if (storedProjects) {
 			this.setState({
@@ -91,6 +100,23 @@ export default class Projects extends React.Component {
 		return;
 	}
 
+	setActiveProject(projectToSetActive) {
+		this.setState(
+			{
+				active: projectToSetActive.id,
+			},
+			() => {
+				// get localStorage
+				const prefs = JSON.parse(localStorage.getItem("user.prefs"));
+				const newPrefs = {
+					...prefs,
+					project: projectToSetActive.id,
+				};
+				localStorage.setItem("user.prefs", JSON.stringify(newPrefs));
+			}
+		);
+	}
+
 	render() {
 		return (
 			<Page>
@@ -100,8 +126,12 @@ export default class Projects extends React.Component {
 					<Columns multiline>
 						{this.state.projects &&
 							this.state.projects.map((project) => (
-								<Columns.Column narrow>
-									<Project project={project} key={project.id} />
+								<Columns.Column narrow key={project.id}>
+									<Project
+										project={project}
+										setActive={this.setActiveProject.bind(this)}
+										activeProject={this.state.active}
+									/>
 								</Columns.Column>
 							))}
 					</Columns>

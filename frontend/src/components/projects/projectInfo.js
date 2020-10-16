@@ -11,7 +11,7 @@ import arrow from "@iconify/icons-ic/round-arrow-forward";
 import API from "../../api";
 import { getActive } from "../../projects";
 
-import Style from "../style/project.module.sass";
+import Style from "./style/project.module.sass";
 
 import Avatars from "../people/avatars";
 import Summary from "./taskSummary";
@@ -29,7 +29,7 @@ const people = [
 	{ id: 2, email: "jiley1@student.monash.edu" },
 ];
 
-export default ({ project }) => (
+export default ({ project, setActive, activeProject }) => (
 	<Box className={Style.project}>
 		<Level>
 			<Level.Side align="left">
@@ -41,15 +41,17 @@ export default ({ project }) => (
 			</Level.Side>
 			<Level.Side className={Style.right} align="right">
 				<Level.Item>
-					{isActive(project.id) ? (
-						<Button renderAs="div" color="info">
+					{project.id === activeProject ? (
+						<Button color="info">
 							<Icon size="small">
 								<Iconify icon={active} width="100%" height="100%" />
 							</Icon>
 							<span>Active</span>
 						</Button>
 					) : (
-						<Button color="light">Set as active</Button>
+						<Button color="light" onClick={() => setActive(project)}>
+							Set as active
+						</Button>
 					)}
 				</Level.Item>
 			</Level.Side>
