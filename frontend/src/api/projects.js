@@ -50,3 +50,7 @@ export async function fetchProjects() {
 			return null;
 		});
 }
+
+export async function createProject(newProject) {
+	// create new project
+}

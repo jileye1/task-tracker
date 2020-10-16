@@ -8,7 +8,7 @@ import Style from "./style/onboard.module.sass";
 
 import Create from "./createButton";
 
-export default () => (
+export default ({ projectTrigger }) => (
 	<Page>
 		<Section>
 			<Heading>Welcome</Heading>

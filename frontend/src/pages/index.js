@@ -35,15 +35,17 @@ const Content = ({ msalObj }) => (
 			logoutFunction={() => msalObj.logout()}
 			account={msalObj.getAccount()}
 		/>
-		<Lazy path="projects" Component={Projects} />
+		<Lazy path="projects" Component={Projects} msal={msalObj} />
 		<Lazy path="graphs" Component={Graphs} />
 	</Router>
 );
 
 class Home extends React.Component {
-	constructor(props) {
-		super(props);
-		this.state = { content: <Loading /> };
+	state = { content: <Loading /> };
+
+	// trigger to update content if a project is created for the first time
+	projectCreated() {
+		this.setState({ content: <Content msalObj={msal()} /> });
 	}
 
 	componentDidMount() {
@@ -69,7 +71,11 @@ class Home extends React.Component {
 						this.setState({ content: <Content msalObj={msalObj} /> });
 					} else {
 						// we got nothing, so show new project prompt
-						this.setState({ content: <Onboard /> });
+						this.setState({
+							content: (
+								<Onboard projectTrigger={this.projectCreated.bind(this)} />
+							),
+						});
 					}
 				});
 			} else {
