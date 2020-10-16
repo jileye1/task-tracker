@@ -1,5 +1,8 @@
 import React from "react";
 
+// libs
+import { getActive } from "../projects";
+
 // Our components
 import Tasks from "../components/pages/tasks";
 import Landing from "../components/pages/landing";
@@ -9,7 +12,7 @@ import NewProjectPrompt from "../components/projects/newPrompt";
 
 // get msal obj to validate login
 import { msal, loginRequest } from "../auth/provider";
-import config from "../config";
+import { dummyProjectId } from "../config";
 
 class Home extends React.Component {
 	constructor(props) {
@@ -25,18 +28,13 @@ class Home extends React.Component {
 		);
 
 		if (msalObj.getAccount() !== null) {
-			// get user projects, active project from localstorage
-			const projects = JSON.parse(localStorage.getItem("user.projects"));
-			const prefs = JSON.parse(localStorage.getItem("user.prefs"));
-			const activeProject = prefs ? prefs.project : config.dummyProjectId;
+			// get active project
+			const activeProject = getActive();
 
-			// currently forcing this to true until project management is implemented
-			if (projects || true) {
-				if (activeProject) {
-					pageContent = <Tasks msal={msalObj} />;
-				} else {
-					pageContent = <ChooseProjectPrompt />;
-				}
+			const activeProjectId = activeProject ? activeProject.id : dummyProjectId;
+
+			if (activeProjectId) {
+				pageContent = <Tasks msal={msalObj} />;
 			} else {
 				pageContent = <NewProjectPrompt />;
 			}
