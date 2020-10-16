@@ -97,6 +97,8 @@ export default class Projects extends React.Component {
 			projects: this.state.projects.concat(project),
 		});
 
+		// TODO Call API
+
 		return;
 	}
 

@@ -26,6 +26,7 @@ module.exports = {
 		tasks: "task",
 		getProjects: "projects",
 		user: "user",
+		project: "project",
 	},
 	dummyProjectId: "951bc569-0981-45af-a10c-a5fc61ab72f7",
 	dummyProjectData: {
