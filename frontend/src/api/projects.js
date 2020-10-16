@@ -59,7 +59,7 @@ export async function updateProject(projectToUpdate) {
 	async function _update(token) {
 		// get data
 		return fetch(
-			`${config.apiUrl}/${config.endpoints.project}/${projectToUpdate.id}`,
+			`${config.apiUrl}/${config.endpoints.project}/${projectToUpdate.id}?id=${projectToUpdate.id}`,
 			{
 				method: "PUT",
 				credentials: "include",
