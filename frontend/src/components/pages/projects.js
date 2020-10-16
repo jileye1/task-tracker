@@ -16,7 +16,6 @@ import Style from "../style/projects.module.sass";
 import Project from "../projects/projectInfo";
 import Create from "../projects/createButton";
 import ProjectCreator from "../projects/createModal";
-import { msal } from "../../api/lib";
 
 export default class Projects extends React.Component {
 	state = {

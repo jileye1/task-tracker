@@ -8,6 +8,7 @@ import active from "@iconify/icons-ic/round-check";
 import settings from "@iconify/icons-ic/round-settings";
 import arrow from "@iconify/icons-ic/round-arrow-forward";
 
+import API from "../../api";
 import { getActive } from "../../projects";
 
 import Style from "../style/project.module.sass";

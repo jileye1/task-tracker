@@ -16,7 +16,7 @@ module.exports = {
 		apiScopes: ["https://fit2101mjjj.onmicrosoft.com/api/user.api"],
 		redirectUri:
 			process.env.NODE_ENV === "production"
-				? process.env.TARGET_BRANCH == "release"
+				? process.env.TARGET_BRANCH === "release"
 					? "https://fit2101.azurewebsites.net"
 					: "https://fit2101-dev.azurewebsites.net"
 				: "http://localhost:8000/",
