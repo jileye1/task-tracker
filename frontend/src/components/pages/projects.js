@@ -139,7 +139,7 @@ export default class Projects extends React.Component {
 			});
 
 			clearInterval(timer);
-		}, 2000);
+		}, 4000);
 	}
 
 	render() {
