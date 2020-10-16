@@ -17,14 +17,6 @@ import Style from "./style/project.module.sass";
 import Avatars from "../people/avatars";
 import Summary from "./taskSummary";
 
-function isActive(projectId) {
-	const active = getActive();
-	const activeId = active ? active.id : dummyProjectId;
-
-	if (projectId === activeId) return true;
-	else return false;
-}
-
 const people = [
 	{ id: 1, email: "mcro0014@student.monash.edu" },
 	{ id: 2, email: "jiley1@student.monash.edu" },
