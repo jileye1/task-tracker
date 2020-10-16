@@ -42,6 +42,8 @@ async function fetchTasks(projectId) {
 				return res.json();
 			})
 			.then((data) => {
+				if (data === null) return null;
+
 				// store to localStorage
 				localStorage.setItem(`${projectId}.tasks`, JSON.stringify(data));
 
