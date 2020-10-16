@@ -24,6 +24,7 @@ module.exports = {
 	endpoints: {
 		getAllTasks: "tasks",
 		tasks: "task",
+		task: "task",
 		getProjects: "projects",
 		user: "user",
 		project: "project",

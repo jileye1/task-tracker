@@ -142,7 +142,7 @@ async function updateTask(taskToUpdate) {
 async function removeTask(taskToRemove) {
 	async function _delete(token, task) {
 		return fetch(
-			`${config.apiUrl}/${config.endpoints.tasks}?id=${task.id}&projectId=${task.projectId}`,
+			`${config.apiUrl}/${config.endpoints.task}/${task.id}?projectId=${task.projectId}`,
 			{
 				method: "DELETE",
 				credentials: "include",
