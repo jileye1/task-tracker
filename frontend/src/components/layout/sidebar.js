@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "@reach/router";
 import Style from "../style/sidebar.module.sass";
 import config from "../../config";
 
@@ -29,17 +30,17 @@ export default () => {
 				</Icon>
 				<span className={Style.label}>{config.title}</span>
 			</div>
-			<a
-				href="/"
+			<Link
+				to="/"
 				className={`${Style.item} ${location === "" ? Style.active : ""}`}
 			>
 				<i className="icon">
 					<Iconify icon={tasks} width="100%" height="100%" />
 				</i>
 				<span className={`${Style.label}`}>Tasks</span>
-			</a>
-			<a
-				href="/projects"
+			</Link>
+			<Link
+				to="/projects"
 				className={`${Style.item} ${
 					location === "projects" ? Style.active : ""
 				}`}
@@ -48,18 +49,18 @@ export default () => {
 					<Iconify icon={projects} width="100%" height="100%" />
 				</i>
 				<span className={Style.label}>Projects</span>
-			</a>
-			<a
-				href="/graphs"
+			</Link>
+			<Link
+				to="/graphs"
 				className={`${Style.item} ${location === "graphs" ? Style.active : ""}`}
 			>
 				<i className="icon">
 					<Iconify icon={graphs} width="100%" height="100%" />
 				</i>
 				<span className={Style.label}>Graphs</span>
-			</a>
-			<a
-				href="/settings"
+			</Link>
+			<Link
+				to="/settings"
 				className={`${Style.item} ${Style.settings} ${
 					location === "settings" ? Style.active : ""
 				}`}
@@ -68,7 +69,7 @@ export default () => {
 					<Iconify icon={settings} width="100%" height="100%" />
 				</Icon>
 				<span className={Style.label}>Settings</span>
-			</a>
+			</Link>
 		</div>
 	);
 };
