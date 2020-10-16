@@ -13,7 +13,6 @@ import NewProjectPrompt from "../components/projects/newPrompt";
 
 // get msal obj to validate login
 import { msal, loginRequest } from "../auth/provider";
-import { dummyProjectId } from "../config";
 
 // set up lazy components
 const Settings = React.lazy(() => import("../components/pages/settings"));
