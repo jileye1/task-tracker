@@ -61,7 +61,7 @@ export default ({ empty }) => {
 						destination={"/projects"}
 					/>
 					<Item
-						icon={tasks}
+						icon={graphs}
 						label="Graphs"
 						path={"graphs"}
 						location={location}
