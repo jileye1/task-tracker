@@ -1,4 +1,5 @@
 import { msal, apiRequest, devOffline, config } from "./lib";
+import { getActive } from "../projects";
 
 /**
  * Fetches all tasks associated with an input project ID.
@@ -73,8 +74,7 @@ async function fetchTasks(projectId) {
  */
 async function addTask(taskToAdd) {
 	// get project ID
-	const prefs = JSON.parse(localStorage.getItem("user.prefs"));
-	const projectId = prefs ? prefs.projectId : config.dummyProjectId;
+	const projectId = getActive();
 
 	// finalise task
 	const newTask = {
@@ -94,9 +94,8 @@ async function addTask(taskToAdd) {
  */
 async function updateTask(taskToUpdate) {
 	async function _update(token, task) {
-		// get data
 		return fetch(
-			`${config.apiUrl}/${config.endpoints.task}/${task.id}?projectId=${task.projectId}`,
+			`${config.apiUrl}/${config.endpoints.task}/${task.id}?projectId=${taskToUpdate.projectId}`,
 			{
 				method: "PUT",
 				credentials: "include",
