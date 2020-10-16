@@ -84,7 +84,7 @@ export default class Project extends React.Component {
 					fullwidth
 					style={{ justifyContent: "left" }}
 					renderAs={Link}
-					to="/settings"
+					to="/settings#project"
 					onClick={() => {
 						sessionStorage.setItem("settings.project", this.props.project.id);
 					}}

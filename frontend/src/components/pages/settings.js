@@ -25,6 +25,18 @@ export default class Settings extends React.Component {
 		selectedProject: "",
 	};
 
+	componentDidMount() {
+		// get pre-emptive session storage project
+		const referred = sessionStorage.getItem("settings.project");
+
+		if (referred) {
+			this.setState(
+				{ selectedProject: referred },
+				sessionStorage.removeItem("settings.project")
+			);
+		}
+	}
+
 	onProjectChange(selectedProject) {
 		this.setState({ selectedProject });
 	}
@@ -80,7 +92,7 @@ export default class Settings extends React.Component {
 					</Card>
 				</Section>
 				{projects && (
-					<Section>
+					<Section id="project">
 						<Heading size={4}>Project</Heading>
 						<Dropdown
 							className={Style.dropdown}
