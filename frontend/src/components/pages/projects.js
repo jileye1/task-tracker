@@ -17,12 +17,16 @@ import Style from "../style/projects.module.sass";
 import Project from "../projects/projectInfo";
 import Create from "../projects/createButton";
 import ProjectCreator from "../projects/createModal";
+import ProjectNotification from "../projects/notification";
 
 export default class Projects extends React.Component {
 	state = {
 		projects: [],
 		active: "",
 		showCreate: false,
+		showNotify: false,
+		notifyAction: "add",
+		notifyStatus: "unauthorised",
 	};
 
 	componentDidMount() {
@@ -92,12 +96,15 @@ export default class Projects extends React.Component {
 
 		console.log(project);
 
-		// add to state
-		this.setState({
-			projects: this.state.projects.concat(project),
-		});
+		API.createProject(project).then((status) => {
+			if (status === "success") {
+				this.setState({
+					projects: this.state.projects.concat(project),
+				});
+			}
 
-		// TODO Call API
+			this.showNotification(status, "create");
+		});
 
 		return;
 	}
@@ -117,6 +124,22 @@ export default class Projects extends React.Component {
 				localStorage.setItem("user.prefs", JSON.stringify(newPrefs));
 			}
 		);
+	}
+
+	showNotification(status, action) {
+		this.setState({
+			showNotify: true,
+			notifyAction: action,
+			notifyStatus: status,
+		});
+
+		const timer = setInterval(() => {
+			this.setState({
+				showNotify: false,
+			});
+
+			clearInterval(timer);
+		}, 2000);
 	}
 
 	render() {
@@ -142,6 +165,11 @@ export default class Projects extends React.Component {
 					show={this.state.showCreate}
 					hideModal={this.hideCreate.bind(this)}
 					addProject={this.addProject.bind(this)}
+				/>
+				<ProjectNotification
+					status={this.state.notifyStatus}
+					action={this.state.notifyAction}
+					show={this.state.showNotify}
 				/>
 			</Page>
 		);

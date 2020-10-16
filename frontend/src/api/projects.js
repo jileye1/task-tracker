@@ -80,6 +80,7 @@ export async function updateProject(projectToUpdate) {
 				}
 				if (res.status === 200) {
 					// store project
+					storeProject(projectToUpdate);
 
 					return "success";
 				}
