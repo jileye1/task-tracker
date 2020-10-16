@@ -51,6 +51,8 @@ export default ({ logoutFunction, account }) => {
 						</Card.Footer.Item>
 					</Card.Footer>
 				</Card>
+
+				<Heading size={4}>Project</Heading>
 			</Section>
 		</Page>
 	);
