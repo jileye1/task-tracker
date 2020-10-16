@@ -1,3 +1,5 @@
+const jwtDecode = require("jwt-decode");
+
 module.exports = async function (context, req, projects) {
 	try {
 		const newProject = req.body;

@@ -95,14 +95,17 @@ async function addTask(taskToAdd) {
 async function updateTask(taskToUpdate) {
 	async function _update(token, task) {
 		// get data
-		return fetch(`${config.apiUrl}/${config.endpoints.task}/${task.id}`, {
-			method: "PUT",
-			credentials: "include",
-			body: JSON.stringify(task),
-			headers: {
-				Authorization: `Bearer ${token.accessToken}`,
-			},
-		})
+		return fetch(
+			`${config.apiUrl}/${config.endpoints.task}/${task.id}?projectId=${task.projectId}`,
+			{
+				method: "PUT",
+				credentials: "include",
+				body: JSON.stringify(task),
+				headers: {
+					Authorization: `Bearer ${token.accessToken}`,
+				},
+			}
+		)
 			.then((res) => {
 				// log server failures
 				if (res.status === 500) {
