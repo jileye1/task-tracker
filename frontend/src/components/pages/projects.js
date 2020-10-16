@@ -1,18 +1,18 @@
 import React from "react";
 
 import { Heading, Section, Button, Icon } from "react-bulma-components";
+import { Icon as Iconify } from "@iconify/react";
+import add from "@iconify/icons-ic/round-add";
 
+// import libs
 import API from "../../api";
 
-// import layout
+// import layout and style
 import Page from "../layout/page";
-
 import Style from "../style/projects.module.sass";
 
 // components
 import Project from "../projects/projectInfo";
-import { Icon as Iconify } from "@iconify/react";
-import add from "@iconify/icons-ic/round-add";
 
 export default class Projects extends React.Component {
 	state = {
@@ -34,7 +34,7 @@ export default class Projects extends React.Component {
 		// get projects from API
 		API.fetchProjects().then((projects) =>
 			this.setState({
-				projects: projects ? projects : null,
+				projects: projects ? projects : this.state.projects,
 			})
 		);
 	}

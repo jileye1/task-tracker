@@ -1,5 +1,6 @@
 import React from "react";
 import { dummyProjectId } from "../../config";
+
 import { Box, Button, Heading, Icon, Level } from "react-bulma-components";
 
 import { Icon as Iconify } from "@iconify/react";
@@ -7,23 +8,24 @@ import active from "@iconify/icons-ic/round-check";
 import settings from "@iconify/icons-ic/round-settings";
 import arrow from "@iconify/icons-ic/round-arrow-forward";
 
+import { getActive } from "../../projects";
+
 import Style from "../style/project.module.sass";
 
 import Avatars from "../people/avatars";
 import Summary from "./taskSummary";
 
 function isActive(projectId) {
-	// get prefs
-	const prefs = JSON.parse(localStorage.getItem("user.prefs"));
-	const active = prefs ? prefs.project : "2";
+	const active = getActive();
+	const activeId = active ? active.id : dummyProjectId;
 
-	if (projectId === active) return true;
+	if (projectId === activeId) return true;
 	else return false;
 }
 
 const people = [
-	{ email: "mcro0014@student.monash.edu" },
-	{ email: "jiley1@student.monash.edu" },
+	{ id: 1, email: "mcro0014@student.monash.edu" },
+	{ id: 2, email: "jiley1@student.monash.edu" },
 ];
 
 export default ({ project }) => (
@@ -55,7 +57,13 @@ export default ({ project }) => (
 		<Summary
 			tasks={JSON.parse(localStorage.getItem(`${project.id}.tasks`)) || []}
 		/>
-		<Button color="light" fullwidth style={{ justifyContent: "left" }}>
+		<Button
+			color="light"
+			fullwidth
+			style={{ justifyContent: "left" }}
+			renderAs="a"
+			href="/settings"
+		>
 			<Icon>
 				<Iconify icon={settings} width="100%" height="100%" />
 			</Icon>

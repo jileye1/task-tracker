@@ -28,4 +28,14 @@ module.exports = {
 		user: "user",
 	},
 	dummyProjectId: "951bc569-0981-45af-a10c-a5fc61ab72f7",
+	dummyProjectData: {
+		org: "monash.edu",
+		members: [
+			{
+				id: "486818a4-2e2c-44f5-835c-ed6e8ed983ef",
+				role: "student",
+				admin: true,
+			},
+		],
+	},
 };
