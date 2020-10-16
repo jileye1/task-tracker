@@ -74,7 +74,7 @@ async function fetchTasks(projectId) {
  */
 async function addTask(taskToAdd) {
 	// get project ID
-	const projectId = getActive();
+	const projectId = getActive().id;
 
 	// finalise task
 	const newTask = {
