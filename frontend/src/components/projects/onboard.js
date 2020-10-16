@@ -9,7 +9,7 @@ import Style from "./style/onboard.module.sass";
 import Create from "./createButton";
 
 export default ({ projectTrigger }) => (
-	<Page>
+	<Page sidebarEmpty={true}>
 		<Section>
 			<Heading>Welcome</Heading>
 			<Heading size={5}>Get started by making or joining a project.</Heading>

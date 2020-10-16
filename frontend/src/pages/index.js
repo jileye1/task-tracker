@@ -81,7 +81,7 @@ class Home extends React.Component {
 			} else {
 				// if we have projects, we must have an active project
 				this.setState({
-					content: <Content msalObj={msalObj} />,
+					content: <Onboard projectTrigger={this.projectCreated.bind(this)} />,
 				});
 			}
 		} else {
