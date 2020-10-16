@@ -13,6 +13,7 @@ import Style from "../style/projects.module.sass";
 
 // components
 import Project from "../projects/projectInfo";
+import Create from "../projects/createButton";
 
 export default class Projects extends React.Component {
 	state = {
@@ -44,12 +45,7 @@ export default class Projects extends React.Component {
 			<Page>
 				<Section>
 					<Heading>Projects</Heading>
-					<Button className={Style.newProject} size="medium" color="light">
-						<Icon>
-							<Iconify icon={add} className={Style.newIcon} />
-						</Icon>
-						<span>Create project</span>
-					</Button>
+					<Create trigger={() => console.log("create project")} />
 					{this.state.projects &&
 						this.state.projects.map((project) => (
 							<Project project={project} key={project.id} />

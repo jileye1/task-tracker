@@ -9,7 +9,7 @@ import API from "../api";
 import Tasks from "../components/pages/tasks";
 import Landing from "../components/pages/landing";
 import Loading from "../components/pages/loading";
-import NewProjectPrompt from "../components/projects/newPrompt";
+import Onboard from "../components/projects/onboard";
 
 // get msal obj to validate login
 import { msal, loginRequest } from "../auth/provider";
@@ -69,7 +69,7 @@ class Home extends React.Component {
 						this.setState({ content: <Content msalObj={msalObj} /> });
 					} else {
 						// we got nothing, so show new project prompt
-						this.setState({ content: <NewProjectPrompt /> });
+						this.setState({ content: <Onboard /> });
 					}
 				});
 			} else {
