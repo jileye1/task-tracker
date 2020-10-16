@@ -2,10 +2,10 @@ module.exports = async function (context, req, users) {
 	try {
 		// check if users returned anything
 		if (users) {
-			// return list of users with that email
+			// return user with that email
 			context.res = {
 				status: 200,
-				body: users,
+				body: users[0],
 			};
 		} else {
 			context.res = {
