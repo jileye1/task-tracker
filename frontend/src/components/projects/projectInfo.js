@@ -93,6 +93,9 @@ export default class Project extends React.Component {
 					style={{ justifyContent: "left" }}
 					renderAs={Link}
 					to="/settings"
+					onClick={() => {
+						sessionStorage.setItem("settings.project", this.props.project.id);
+					}}
 				>
 					<Icon>
 						<Iconify icon={settings} width="100%" height="100%" />
