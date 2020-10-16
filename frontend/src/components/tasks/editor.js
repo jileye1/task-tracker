@@ -11,6 +11,7 @@ class Editor extends React.Component {
 	state = {
 		task: this.props.task,
 		newTaskStatus: this.props.newTaskStatus,
+		members: this.props.members
 	};
 
 	componentWillReceiveProps(nextProps) {
@@ -26,6 +27,12 @@ class Editor extends React.Component {
 			this.setState({
 				...this.state,
 				newTaskStatus: nextProps.newTaskStatus,
+			});
+		}
+		if (this.state.members !== nextProps.members) {
+			this.setState({
+				...this.state,
+				members: nextProps.members,
 			});
 		}
 	}
@@ -98,6 +105,23 @@ class Editor extends React.Component {
 										onChange={(e) => this._set(e)}
 									/>
 								</Form.Control>
+							</Form.Field>
+						</div>
+						<div>
+							<Form.Field>
+								<Form.Label>Assignee</Form.Label>
+									<Form.Control>
+										<Form.Select name="assignee" onChange={(e) => this._set(e)}>
+												{this.state.members.length > 0
+													? this.state.members.map((member) => (
+														<option
+														key={member.id}
+														value={member.id}>
+														{member.id}</option>
+													))
+													: null}
+										</Form.Select>
+									</Form.Control>
 							</Form.Field>
 						</div>
 					</Modal.Card.Body>

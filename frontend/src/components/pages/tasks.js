@@ -36,6 +36,7 @@ class Tasks extends React.Component {
 		showEditor: false,
 		activeTask: null,
 		editorNewTaskStatus: null,
+		members: [],
 		showMove: false,
 		showNotify: false,
 		notifyStatus: "unauthorised",
@@ -55,6 +56,19 @@ class Tasks extends React.Component {
 			});
 		}
 
+		// We try to get the active project to access its members for task assignment.
+		let projects = JSON.parse(localStorage.getItem("projects"));
+
+		if (projects){
+			const activeProjIndex = projects.findIndex((project) => project.id === projectId);
+			if (activeProjIndex > -1){
+				if (projects[activeProjIndex].members && projects[activeProjIndex].members.length > 0) {
+					this.setState({
+						members: projects[activeProjIndex].members,
+					});
+				}
+			}
+		}
 		// start task fetch
 		this.fetchAllTasks();
 	}
@@ -260,6 +274,7 @@ class Tasks extends React.Component {
 						show={this.state.showEditor}
 						task={this.state.activeTask}
 						newTaskStatus={this.state.editorNewTaskStatus}
+						members={this.state.members}
 						addTask={this.addTask.bind(this)}
 						editTask={this.editTask.bind(this)}
 						hideEditor={this.hideEditor.bind(this)}
