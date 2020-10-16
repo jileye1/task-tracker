@@ -95,7 +95,7 @@ async function addTask(taskToAdd) {
 async function updateTask(taskToUpdate) {
 	async function _update(token, task) {
 		// get data
-		return fetch(`${config.apiUrl}/${config.endpoints.tasks}`, {
+		return fetch(`${config.apiUrl}/${config.endpoints.task}/${task.id}`, {
 			method: "PUT",
 			credentials: "include",
 			body: JSON.stringify(task),
