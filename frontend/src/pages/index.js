@@ -28,7 +28,7 @@ const Lazy = ({ Component, ...props }) => (
 
 // set up router
 const Content = ({ msalObj }) => (
-	<Router>
+	<Router style={{ height: "100%" }}>
 		<Tasks path="/" msal={msalObj} />
 		<Lazy
 			path="settings"
