@@ -5,7 +5,7 @@ module.exports = async function (context, req, projects) {
 		const newProject = req.body;
 
 		// get old project if it exists
-		if (projects) {
+		if (projects.length > 0) {
 			// if there is a project, get the first one
 			const project = projects[0];
 
