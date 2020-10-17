@@ -100,6 +100,23 @@ class Editor extends React.Component {
 								</Form.Control>
 							</Form.Field>
 						</div>
+						<div>
+							<Form.Field>
+								<Form.Label>Assignee</Form.Label>
+									<Form.Control>
+										<Form.Select name="assignee" onChange={(e) => this._set(e)}>
+												{this.state.members.length > 0
+													? this.state.members.map((member) => (
+														<option
+														key={member.id}
+														value={member.id}>
+														{member.id}</option>
+													))
+													: null}
+										</Form.Select>
+									</Form.Control>
+							</Form.Field>
+						</div>
 					</Modal.Card.Body>
 					<Modal.Card.Foot>
 						<Button color="danger" onClick={() => this.closeDialog(false)}>
