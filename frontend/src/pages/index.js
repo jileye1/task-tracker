@@ -26,9 +26,9 @@ const Lazy = ({ Component, ...props }) => (
 );
 
 // set up router
-const Content = ({ msalObj }) => (
+const Content = ({ msalObj, projectDeleted }) => (
 	<Router style={{ height: "100%" }}>
-		<Tasks path="/" msal={msalObj} />
+		<Tasks path="/" msal={msalObj} projectDeleted={projectDeleted} />
 		<Lazy
 			path="settings"
 			Component={Settings}
@@ -45,7 +45,40 @@ class Home extends React.Component {
 
 	// trigger to update content if a project is created for the first time
 	projectCreated() {
-		this.setState({ content: <Content msalObj={msal()} /> });
+		this.setState({
+			content: (
+				<Content
+					msalObj={msal()}
+					projectDeleted={this.projectDeleted.bind(this)}
+				/>
+			),
+		});
+	}
+
+	// if project is somehow deleted
+	projectDeleted() {
+		// get active project
+		const newProject = getActive();
+
+		if (newProject) {
+			this.setState({
+				content: (
+					<Content
+						msalObj={msal()}
+						projectDeleted={this.projectDeleted.bind(this)}
+					/>
+				),
+			});
+		} else {
+			this.setState({
+				content: (
+					<Onboard
+						msal={msal()}
+						projectTrigger={this.projectCreated.bind(this)}
+					/>
+				),
+			});
+		}
 	}
 
 	componentDidMount() {
@@ -61,7 +94,12 @@ class Home extends React.Component {
 			if (projects && projects.length > 0) {
 				// if we have projects, we must have an active project
 				this.setState({
-					content: <Content msalObj={msalObj} />,
+					content: (
+						<Content
+							msalObj={msalObj}
+							projectDeleted={this.projectDeleted.bind(this)}
+						/>
+					),
 				});
 			} else {
 				// if no projects in storage

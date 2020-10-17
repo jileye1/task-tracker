@@ -1,2 +1,3 @@
-export { getActive } from "./active";
+export { getActive, setActive } from "./active";
 export { makeProject } from "./make";
+export { clearProjectStores } from "./store";

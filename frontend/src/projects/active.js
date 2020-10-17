@@ -24,6 +24,28 @@ export function getActive() {
 	// select first project in projects store
 	if (projects && projects.length > 0) {
 		const project = projects[0];
+
+		// set user preference
+		setActive();
+
+		// return project
+		return project;
+	}
+
+	// otherwise return undefined
+	return;
+}
+
+/**
+ * Sets an active project if possible.
+ */
+export function setActive() {
+	const prefs = JSON.parse(localStorage.getItem("user.prefs"));
+	const projects = JSON.parse(localStorage.getItem("projects"));
+
+	// select first project in projects store
+	if (projects && projects.length > 0) {
+		const project = projects[0];
 		let newPrefs;
 
 		// set user preference
@@ -34,11 +56,5 @@ export function getActive() {
 		}
 
 		localStorage.setItem("user.prefs", newPrefs);
-
-		// return project
-		return project;
 	}
-
-	// otherwise return undefined
-	return;
 }

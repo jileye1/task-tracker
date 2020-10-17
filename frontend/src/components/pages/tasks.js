@@ -85,8 +85,18 @@ class Tasks extends React.Component {
 		const projectId = getActive().id;
 
 		API.fetchTasks(projectId).then((tasks) => {
-			if (typeof tasks === "object") {
+			if (typeof tasks === "object" && tasks.length >= 0) {
 				this.setState({ tasks: tasks });
+			} else if (tasks === "deleted") {
+				// clear tasks
+				this.setState({ tasks: [] });
+
+				// set new active project if possible
+				getActive();
+				console.log("deleted project");
+
+				// request redirect to onboarding
+				this.props.projectDeleted();
 			}
 		});
 	}

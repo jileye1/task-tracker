@@ -1,5 +1,5 @@
 import { msal, apiRequest, devOffline, config } from "./lib";
-import { getActive } from "../projects";
+import { getActive, clearProjectStores } from "../projects";
 
 /**
  * Fetches all tasks associated with an input project ID.
@@ -39,11 +39,19 @@ async function fetchTasks(projectId) {
 					// return nothing
 					return null;
 				}
+				if (res.status === 404) {
+					// deleted project - clear storage
+					clearProjectStores(projectId);
+
+					// pass notifier
+					return "deleted";
+				}
 
 				return res.json();
 			})
 			.then((data) => {
 				if (data === null) return null;
+				if (data === "deleted") return "deleted";
 
 				// store to localStorage
 				localStorage.setItem(`${projectId}.tasks`, JSON.stringify(data));
