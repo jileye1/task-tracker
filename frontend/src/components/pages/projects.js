@@ -2,12 +2,9 @@ import React from "react";
 
 import { Heading, Section, Columns } from "react-bulma-components";
 
-import { v4 as uuidv4 } from "uuid";
-import * as psl from "psl";
-
 // import libs
 import API from "../../api";
-import { getActive } from "../../projects";
+import { getActive, makeProject } from "../../projects";
 
 // import layout and style
 import Page from "../layout/page";
@@ -65,34 +62,7 @@ export default class Projects extends React.Component {
 	}
 
 	addProject(projectToCreate) {
-		// give project an ID
-		const id = uuidv4();
-
-		// get account details
-		const user = {
-			id: this.props.msal.getAccount().idToken.sub,
-			email: this.props.msal.getAccount().idToken.emails[0],
-		};
-
-		// get project domain from user email
-		const domain = psl.parse(user.email.split("@")[1]).domain;
-
-		// set initial membership
-		const members = [
-			{
-				id: user.id,
-				role: "student",
-				admin: true,
-			},
-		];
-
-		// create project
-		const project = {
-			id: id,
-			title: projectToCreate.title,
-			domain: domain,
-			members: members,
-		};
+		const project = makeProject(projectToCreate, this.props.msal);
 
 		console.log(project);
 
