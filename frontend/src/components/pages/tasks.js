@@ -46,7 +46,7 @@ class Tasks extends React.Component {
 
 	componentDidMount() {
 		// get localstorage tasks
-		const projectId = getActive();
+		const projectId = getActive().id;
 
 		const storedTasks = JSON.parse(localStorage.getItem(`${projectId}.tasks`));
 
@@ -82,7 +82,7 @@ class Tasks extends React.Component {
 	 * Performs the fetch
 	 */
 	fetchAllTasks() {
-		const projectId = getActive();
+		const projectId = getActive().id;
 
 		API.fetchTasks(projectId).then((tasks) => {
 			if (typeof tasks === "object") {
