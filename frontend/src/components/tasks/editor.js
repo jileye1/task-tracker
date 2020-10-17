@@ -11,6 +11,7 @@ class Editor extends React.Component {
 	state = {
 		task: this.props.task,
 		newTaskStatus: this.props.newTaskStatus,
+		members: this.props.members
 	};
 
 	componentWillReceiveProps(nextProps) {
@@ -26,6 +27,12 @@ class Editor extends React.Component {
 			this.setState({
 				...this.state,
 				newTaskStatus: nextProps.newTaskStatus,
+			});
+		}
+		if (this.state.members !== nextProps.members) {
+			this.setState({
+				...this.state,
+				members: nextProps.members,
 			});
 		}
 	}
