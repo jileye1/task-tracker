@@ -58,8 +58,13 @@ class Home extends React.Component {
 			// get projects list
 			const projects = JSON.parse(localStorage.getItem("projects"));
 
-			// if no projects in storage
-			if (!projects) {
+			if (projects && projects.length > 0) {
+				// if we have projects, we must have an active project
+				this.setState({
+					content: <Content msalObj={msalObj} />,
+				});
+			} else {
+				// if no projects in storage
 				// fetch from API (may require redirect)
 				API.fetchProjects().then((project) => {
 					if (project) {
@@ -80,11 +85,6 @@ class Home extends React.Component {
 							),
 						});
 					}
-				});
-			} else {
-				// if we have projects, we must have an active project
-				this.setState({
-					content: <Content msalObj={msalObj} />,
 				});
 			}
 		} else {

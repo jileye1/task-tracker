@@ -94,7 +94,7 @@ export default class Settings extends React.Component {
 						</Card.Footer>
 					</Card>
 				</Section>
-				{projects && <ProjectSettings />}
+				{projects && projects.length > 0 && <ProjectSettings />}
 			</Page>
 		);
 	}
