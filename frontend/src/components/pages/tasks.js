@@ -22,6 +22,7 @@ import TaskNotification from "../tasks/notification";
 
 // import API
 import API from "../../api";
+import { getActive } from "../../projects";
 
 // import uuid
 import { v4 as uuidv4 } from "uuid";
@@ -45,8 +46,7 @@ class Tasks extends React.Component {
 
 	componentDidMount() {
 		// get localstorage tasks
-		const prefs = JSON.parse(localStorage.getItem("user.prefs"));
-		const projectId = (prefs && prefs.project) || config.dummyProjectId;
+		const projectId = getActive();
 
 		const storedTasks = JSON.parse(localStorage.getItem(`${projectId}.tasks`));
 
@@ -59,10 +59,15 @@ class Tasks extends React.Component {
 		// We try to get the active project to access its members for task assignment.
 		let projects = JSON.parse(localStorage.getItem("projects"));
 
-		if (projects){
-			const activeProjIndex = projects.findIndex((project) => project.id === projectId);
-			if (activeProjIndex > -1){
-				if (projects[activeProjIndex].members && projects[activeProjIndex].members.length > 0) {
+		if (projects) {
+			const activeProjIndex = projects.findIndex(
+				(project) => project.id === projectId
+			);
+			if (activeProjIndex > -1) {
+				if (
+					projects[activeProjIndex].members &&
+					projects[activeProjIndex].members.length > 0
+				) {
 					this.setState({
 						members: projects[activeProjIndex].members,
 					});
@@ -77,9 +82,7 @@ class Tasks extends React.Component {
 	 * Performs the fetch
 	 */
 	fetchAllTasks() {
-		// project id from personal preferences
-		const prefs = JSON.parse(localStorage.getItem("user.prefs"));
-		const projectId = (prefs && prefs.project) || config.dummyProjectId;
+		const projectId = getActive();
 
 		API.fetchTasks(projectId).then((tasks) => {
 			if (typeof tasks === "object") {
