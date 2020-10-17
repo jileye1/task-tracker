@@ -106,18 +106,22 @@ function storeProject(projectToStore) {
 	// get projects
 	const projects = JSON.parse(localStorage.getItem("projects"));
 
-	// find and replace
-	const index = projects.findIndex(
-		(project) => projectToStore.id === project.id
-	);
-
-	if (index > -1) {
-		projects[index] = projectToStore;
-		localStorage.setItem("projects", JSON.stringify(projects));
-	} else {
-		localStorage.setItem(
-			"projects",
-			JSON.stringify(projects.concat(projectToStore))
+	if (projects && projects.length > 0) {
+		// find and replace
+		const index = projects.findIndex(
+			(project) => projectToStore.id === project.id
 		);
+
+		if (index > -1) {
+			projects[index] = projectToStore;
+			localStorage.setItem("projects", JSON.stringify(projects));
+		} else {
+			localStorage.setItem(
+				"projects",
+				JSON.stringify(projects.concat(projectToStore))
+			);
+		}
+	} else {
+		localStorage.setItem("projects", JSON.stringify([projectToStore]));
 	}
 }
