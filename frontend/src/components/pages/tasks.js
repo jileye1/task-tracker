@@ -46,7 +46,8 @@ class Tasks extends React.Component {
 
 	componentDidMount() {
 		// get localstorage tasks
-		const projectId = getActive().id;
+		activeProj = getActive();
+		const projectId = activeProj.id;
 
 		const storedTasks = JSON.parse(localStorage.getItem(`${projectId}.tasks`));
 
@@ -57,23 +58,12 @@ class Tasks extends React.Component {
 		}
 
 		// We try to get the active project to access its members for task assignment.
-		let projects = JSON.parse(localStorage.getItem("projects"));
-
-		if (projects) {
-			const activeProjIndex = projects.findIndex(
-				(project) => project.id === projectId
-			);
-			if (activeProjIndex > -1) {
-				if (
-					projects[activeProjIndex].members &&
-					projects[activeProjIndex].members.length > 0
-				) {
-					this.setState({
-						members: projects[activeProjIndex].members,
-					});
-				}
-			}
+		if (activeProj.members && activeProj.members.length > 0) {
+			this.setState({
+				members: activeProj.members,
+			});
 		}
+		
 		// start task fetch
 		this.fetchAllTasks();
 	}
