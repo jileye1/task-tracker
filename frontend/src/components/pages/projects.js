@@ -64,8 +64,6 @@ export default class Projects extends React.Component {
 	addProject(projectToCreate) {
 		const project = makeProject(projectToCreate, this.props.msal);
 
-		console.log(project);
-
 		API.createProject(project).then((status) => {
 			if (status === "success") {
 				this.setState({
