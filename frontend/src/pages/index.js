@@ -73,7 +73,10 @@ class Home extends React.Component {
 						// we got nothing, so show new project prompt
 						this.setState({
 							content: (
-								<Onboard projectTrigger={this.projectCreated.bind(this)} />
+								<Onboard
+									msal={msalObj}
+									projectTrigger={this.projectCreated.bind(this)}
+								/>
 							),
 						});
 					}
