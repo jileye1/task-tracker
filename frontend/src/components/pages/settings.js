@@ -20,6 +20,9 @@ import Page from "../layout/page";
 // style
 import Style from "../style/settings.module.sass";
 
+// components
+import ProjectSettings from "../projects/settings";
+
 export default class Settings extends React.Component {
 	state = {
 		selectedProject: "",
@@ -91,22 +94,7 @@ export default class Settings extends React.Component {
 						</Card.Footer>
 					</Card>
 				</Section>
-				{projects && (
-					<Section id="project">
-						<Heading size={4}>Project</Heading>
-						<Dropdown
-							className={Style.dropdown}
-							value={this.state.selectedProject}
-							onChange={this.onProjectChange.bind(this)}
-						>
-							{projects.map((project) => (
-								<Dropdown.Item renderAs="a" value={project.id} key={project.id}>
-									{project.title || "Untitled Project"}
-								</Dropdown.Item>
-							))}
-						</Dropdown>
-					</Section>
-				)}
+				{projects && <ProjectSettings />}
 			</Page>
 		);
 	}
