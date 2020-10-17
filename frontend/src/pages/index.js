@@ -66,8 +66,8 @@ class Home extends React.Component {
 			} else {
 				// if no projects in storage
 				// fetch from API (may require redirect)
-				API.fetchProjects().then((project) => {
-					if (project) {
+				API.fetchProjects().then((projects) => {
+					if (projects && projects.length > 0) {
 						// we got a project back
 						// set an active project
 						getActive();
