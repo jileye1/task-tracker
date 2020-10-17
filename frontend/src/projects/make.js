@@ -27,7 +27,7 @@ export function makeProject(projectToCreate, msal) {
 	const project = {
 		...projectToCreate,
 		title: projectToCreate.title,
-		domain: domain,
+		org: domain,
 		members: members,
 	};
 
