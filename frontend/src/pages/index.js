@@ -1,50 +1,96 @@
 import React from "react";
+import { Router } from "@reach/router";
+
+// libs
+import { getActive } from "../projects";
+import API from "../api";
 
 // Our components
 import Tasks from "../components/pages/tasks";
 import Landing from "../components/pages/landing";
 import Loading from "../components/pages/loading";
-import ChooseProjectPrompt from "../components/projects/choosePrompt";
-import NewProjectPrompt from "../components/projects/newPrompt";
+import Onboard from "../components/projects/onboard";
 
 // get msal obj to validate login
 import { msal, loginRequest } from "../auth/provider";
-import config from "../config";
+
+// set up lazy components
+const Settings = React.lazy(() => import("../components/pages/settings"));
+const Projects = React.lazy(() => import("../components/pages/projects"));
+const Graphs = React.lazy(() => import("../components/pages/graphs"));
+
+const Lazy = ({ Component, ...props }) => (
+	<React.Suspense fallback={<Loading />}>
+		<Component {...props} />
+	</React.Suspense>
+);
+
+// set up router
+const Content = ({ msalObj }) => (
+	<Router style={{ height: "100%" }}>
+		<Tasks path="/" msal={msalObj} />
+		<Lazy
+			path="settings"
+			Component={Settings}
+			logoutFunction={() => msalObj.logout()}
+			account={msalObj.getAccount()}
+		/>
+		<Lazy path="projects" Component={Projects} msal={msalObj} />
+		<Lazy path="graphs" Component={Graphs} />
+	</Router>
+);
 
 class Home extends React.Component {
-	constructor(props) {
-		super(props);
-		this.state = { content: <Loading /> };
+	state = { content: <Loading /> };
+
+	// trigger to update content if a project is created for the first time
+	projectCreated() {
+		this.setState({ content: <Content msalObj={msal()} /> });
 	}
 
 	componentDidMount() {
 		const msalObj = msal();
 
-		let pageContent = (
-			<Landing loginFunction={() => msalObj.loginRedirect(loginRequest)} />
-		);
-
 		if (msalObj.getAccount() !== null) {
-			// get user projects, active project from localstorage
-			const projects = JSON.parse(localStorage.getItem("user.projects"));
-			const prefs = JSON.parse(localStorage.getItem("user.prefs"));
-			const activeProject = prefs ? prefs.project : config.dummyProjectId;
+			// set active project
+			getActive();
 
-			// currently forcing this to true until project management is implemented
-			if (projects || true) {
-				if (activeProject) {
-					pageContent = <Tasks msal={msalObj} />;
-				} else {
-					pageContent = <ChooseProjectPrompt />;
-				}
+			// get projects list
+			const projects = JSON.parse(localStorage.getItem("projects"));
+
+			// if no projects in storage
+			if (!projects) {
+				// fetch from API (may require redirect)
+				API.fetchProjects().then((project) => {
+					if (project) {
+						// we got a project back
+						// set an active project
+						getActive();
+
+						// set page to show router
+						this.setState({ content: <Content msalObj={msalObj} /> });
+					} else {
+						// we got nothing, so show new project prompt
+						this.setState({
+							content: (
+								<Onboard projectTrigger={this.projectCreated.bind(this)} />
+							),
+						});
+					}
+				});
 			} else {
-				pageContent = <NewProjectPrompt />;
+				// if we have projects, we must have an active project
+				this.setState({
+					content: <Content msalObj={msalObj} />,
+				});
 			}
+		} else {
+			this.setState({
+				content: (
+					<Landing loginFunction={() => msalObj.loginRedirect(loginRequest)} />
+				),
+			});
 		}
-
-		this.setState({
-			content: pageContent,
-		});
 	}
 
 	render() {

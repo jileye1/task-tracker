@@ -50,3 +50,74 @@ export async function fetchProjects() {
 			return null;
 		});
 }
+
+export async function createProject(projectToCreate) {
+	return updateProject(projectToCreate);
+}
+
+export async function updateProject(projectToUpdate) {
+	async function _update(token) {
+		// get data
+		return fetch(
+			`${config.apiUrl}/${config.endpoints.project}/${projectToUpdate.id}?id=${projectToUpdate.id}`,
+			{
+				method: "PUT",
+				credentials: "include",
+				body: JSON.stringify(projectToUpdate),
+				headers: {
+					Authorization: `Bearer ${token.accessToken}`,
+				},
+			}
+		)
+			.then((res) => {
+				// log server failures
+				if (res.status === 500) {
+					console.error(
+						"The API encountered an error: please contact an administrator."
+					);
+
+					return "error";
+				}
+				if (res.status === 200) {
+					// store project
+					storeProject(projectToUpdate);
+
+					return "success";
+				}
+				if (res.status === 403 || res.status === 401) return "unauthorised";
+
+				// other cases
+				return "unexpected";
+			})
+			.catch((_) => devOffline());
+	}
+
+	return msal()
+		.acquireTokenSilent(apiRequest)
+		.then((token) => _update(token))
+		.catch((error) => {
+			// get via redirect
+			msal().acquireTokenRedirect(apiRequest);
+			return null;
+		});
+}
+
+function storeProject(projectToStore) {
+	// get projects
+	const projects = JSON.parse(localStorage.getItem("projects"));
+
+	// find and replace
+	const index = projects.findIndex(
+		(project) => projectToStore.id === project.id
+	);
+
+	if (index > -1) {
+		projects[index] = projectToStore;
+		localStorage.setItem("projects", JSON.stringify(projects));
+	} else {
+		localStorage.setItem(
+			"projects",
+			JSON.stringify(projects.concat(projectToStore))
+		);
+	}
+}

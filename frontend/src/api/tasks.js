@@ -1,4 +1,5 @@
 import { msal, apiRequest, devOffline, config } from "./lib";
+import { getActive } from "../projects";
 
 /**
  * Fetches all tasks associated with an input project ID.
@@ -42,6 +43,8 @@ async function fetchTasks(projectId) {
 				return res.json();
 			})
 			.then((data) => {
+				if (data === null) return null;
+
 				// store to localStorage
 				localStorage.setItem(`${projectId}.tasks`, JSON.stringify(data));
 
@@ -71,8 +74,7 @@ async function fetchTasks(projectId) {
  */
 async function addTask(taskToAdd) {
 	// get project ID
-	const prefs = JSON.parse(localStorage.getItem("user.prefs"));
-	const projectId = prefs ? prefs.projectId : config.dummyProjectId;
+	const projectId = getActive().id;
 
 	// finalise task
 	const newTask = {
@@ -92,15 +94,17 @@ async function addTask(taskToAdd) {
  */
 async function updateTask(taskToUpdate) {
 	async function _update(token, task) {
-		// get data
-		return fetch(`${config.apiUrl}/${config.endpoints.tasks}`, {
-			method: "PUT",
-			credentials: "include",
-			body: JSON.stringify(task),
-			headers: {
-				Authorization: `Bearer ${token.accessToken}`,
-			},
-		})
+		return fetch(
+			`${config.apiUrl}/${config.endpoints.task}/${task.id}?projectId=${taskToUpdate.projectId}`,
+			{
+				method: "PUT",
+				credentials: "include",
+				body: JSON.stringify(task),
+				headers: {
+					Authorization: `Bearer ${token.accessToken}`,
+				},
+			}
+		)
 			.then((res) => {
 				// log server failures
 				if (res.status === 500) {
@@ -140,7 +144,7 @@ async function updateTask(taskToUpdate) {
 async function removeTask(taskToRemove) {
 	async function _delete(token, task) {
 		return fetch(
-			`${config.apiUrl}/${config.endpoints.tasks}?id=${task.id}&projectId=${task.projectId}`,
+			`${config.apiUrl}/${config.endpoints.task}/${task.id}?projectId=${task.projectId}`,
 			{
 				method: "DELETE",
 				credentials: "include",

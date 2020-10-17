@@ -6,7 +6,7 @@
 			"direction": "in",
 			"name": "req",
 			"methods": ["delete"],
-			"route": "task"
+			"route": "task/{id}"
 		},
 		{
 			"type": "http",

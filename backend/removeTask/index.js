@@ -16,7 +16,7 @@ module.exports = async function (context, req, projects) {
 	const database = client.database(databaseId);
 	const container = database.container("tasks");
 
-	const id = req.query.id;
+	const id = req.params.id;
 
 	// get JWT
 	const jwt = String(req.headers.authorization).split(" ")[1];

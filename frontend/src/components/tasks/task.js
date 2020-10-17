@@ -26,7 +26,7 @@ export default ({
 				right
 				label={<Iconify icon={arrow} />}
 			>
-				<div
+				<button
 					className={`dropdown-item ${Style.action}`}
 					value="edit"
 					onClick={() => editTask(task)}
@@ -35,8 +35,8 @@ export default ({
 						<Iconify icon={edit} width="100%" height="100%" />
 					</Icon>
 					<span className={Style.label}>Edit</span>
-				</div>
-				<div
+				</button>
+				<button
 					className={`dropdown-item ${Style.action}`}
 					value="move"
 					onClick={() => moveTask(task)}
@@ -45,8 +45,8 @@ export default ({
 						<Iconify icon={move} width="100%" height="100%" />
 					</Icon>
 					<span className={Style.label}>Move</span>
-				</div>
-				<div
+				</button>
+				<button
 					className={`dropdown-item ${Style.action}`}
 					value={archived ? "delete" : "archive"}
 					onClick={archived ? () => deleteTask(task) : () => archiveTask(task)}
@@ -59,7 +59,7 @@ export default ({
 						/>
 					</Icon>
 					<span className={Style.label}>{archived ? "Delete" : "Archive"}</span>
-				</div>
+				</button>
 			</Dropdown>
 		</Card.Header>
 		<Card.Content>{task.description}</Card.Content>

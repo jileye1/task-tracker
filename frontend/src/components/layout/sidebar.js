@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "@reach/router";
 import Style from "../style/sidebar.module.sass";
 import config from "../../config";
 
@@ -13,8 +14,22 @@ import tasks from "@iconify/icons-ic/round-dashboard";
 import projects from "@iconify/icons-ic/round-group-work";
 import graphs from "@iconify/icons-ic/round-insert-chart";
 import settings from "@iconify/icons-ic/round-settings";
+import onboarding from "@iconify/icons-ic/round-pending";
 
-export default () => {
+// local component
+const Item = ({ icon, label, path, location, destination }) => (
+	<Link
+		to={destination}
+		className={`${Style.item} ${path === location ? Style.active : ""}`}
+	>
+		<i className="icon">
+			<Iconify icon={icon} width="100%" height="100%" />
+		</i>
+		<span className={`${Style.label}`}>{label}</span>
+	</Link>
+);
+
+export default ({ empty }) => {
 	const [location, setLocation] = useState(null);
 
 	useEffect(() => {
@@ -29,37 +44,44 @@ export default () => {
 				</Icon>
 				<span className={Style.label}>{config.title}</span>
 			</div>
-			<a
-				href="/"
-				className={`${Style.item} ${location === "" ? Style.active : ""}`}
-			>
-				<i className="icon">
-					<Iconify icon={tasks} width="100%" height="100%" />
-				</i>
-				<span className={`${Style.label}`}>Tasks</span>
-			</a>
-			<a
-				href="/projects"
-				className={`${Style.item} ${
-					location === "projects" ? Style.active : ""
-				}`}
-			>
-				<i className="icon">
-					<Iconify icon={projects} width="100%" height="100%" />
-				</i>
-				<span className={Style.label}>Projects</span>
-			</a>
-			<a
-				href="/graphs"
-				className={`${Style.item} ${location === "graphs" ? Style.active : ""}`}
-			>
-				<i className="icon">
-					<Iconify icon={graphs} width="100%" height="100%" />
-				</i>
-				<span className={Style.label}>Graphs</span>
-			</a>
-			<a
-				href="/settings"
+			{!empty && (
+				<>
+					<Item
+						icon={tasks}
+						label="Tasks"
+						path={""}
+						location={location}
+						destination={"/"}
+					/>
+					<Item
+						icon={projects}
+						label="Projects"
+						path={"projects"}
+						location={location}
+						destination={"/projects"}
+					/>
+					<Item
+						icon={graphs}
+						label="Graphs"
+						path={"graphs"}
+						location={location}
+						destination={"/graphs"}
+					/>
+				</>
+			)}
+
+			{empty && (
+				<Item
+					icon={onboarding}
+					label="Set-up"
+					path={""}
+					location={location}
+					destination={"/"}
+				/>
+			)}
+
+			<Link
+				to="/settings"
 				className={`${Style.item} ${Style.settings} ${
 					location === "settings" ? Style.active : ""
 				}`}
@@ -68,7 +90,7 @@ export default () => {
 					<Iconify icon={settings} width="100%" height="100%" />
 				</Icon>
 				<span className={Style.label}>Settings</span>
-			</a>
+			</Link>
 		</div>
 	);
 };

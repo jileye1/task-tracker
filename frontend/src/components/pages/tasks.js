@@ -209,7 +209,7 @@ class Tasks extends React.Component {
 			});
 
 			clearInterval(timer);
-		}, 2000);
+		}, 4000);
 	}
 
 	addTaskButton(category) {

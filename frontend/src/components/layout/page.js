@@ -5,11 +5,11 @@ import Sidebar from "../layout/sidebar";
 
 import Style from "../style/page.module.sass";
 
-export default ({ children, className }) => {
+export default ({ children, className, sidebarEmpty }) => {
 	return (
 		<div className={`${className} ${Style.page}`}>
 			<Head />
-			<Sidebar></Sidebar>
+			<Sidebar empty={sidebarEmpty}></Sidebar>
 			{children}
 		</div>
 	);
