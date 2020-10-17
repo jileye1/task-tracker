@@ -22,7 +22,7 @@ export function getActive() {
 	}
 
 	// select first project in projects store
-	if (projects) {
+	if (projects && projects.length > 0) {
 		const project = projects[0];
 		let newPrefs;
 
