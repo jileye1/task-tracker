@@ -46,7 +46,7 @@ class Tasks extends React.Component {
 
 	componentDidMount() {
 		// get localstorage tasks
-		activeProj = getActive();
+		const activeProj = getActive();
 		const projectId = activeProj.id;
 
 		const storedTasks = JSON.parse(localStorage.getItem(`${projectId}.tasks`));
