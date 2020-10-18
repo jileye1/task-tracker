@@ -20,7 +20,7 @@ const Projects = React.lazy(() => import("../components/pages/projects"));
 const Graphs = React.lazy(() => import("../components/pages/graphs"));
 
 const Lazy = ({ Component, ...props }) => (
-	<React.Suspense fallback={<Loading />}>
+	<React.Suspense fallback={<Loading sidebar />}>
 		<Component {...props} />
 	</React.Suspense>
 );
