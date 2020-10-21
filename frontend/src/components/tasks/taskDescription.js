@@ -30,8 +30,9 @@ export default class TaskDescription extends React.Component {
 		return (
 			<>
 				<Button
+					fullwidth
 					className={Style.button}
-					color="primary"
+					color="white"
 					onClick={this.open}
 				>
 				<span>More Info...</span>
@@ -59,7 +60,7 @@ export default class TaskDescription extends React.Component {
 									</Button>
 								</Columns.Column>
 							</Columns>
-							{/* {this.props.tasks &&
+							{this.props.tasks &&
 								this.props.tasks.map((task) => (
 									<Task
 										key={task.id}
@@ -67,7 +68,8 @@ export default class TaskDescription extends React.Component {
 										timelog={task.timelog}
 										assignee={task.userid}
 									></Task>
-								))} */}
+								))}
+						<p>Lorem Ipsum...</p>
 						</Section>
 					</Modal.Content>
 				</Modal>
