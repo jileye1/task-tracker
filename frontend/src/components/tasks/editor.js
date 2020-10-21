@@ -109,6 +109,19 @@ class Editor extends React.Component {
 						</div>
 						<div>
 							<Form.Field>
+								<Form.Label>Time Estimate</Form.Label>
+								<Form.Control>
+									<Form.Textarea
+										name="estimate"
+										placeholder="How long will this task take to do?"
+										value={this.state.task ? this.state.task.estimate : ""}
+										onChange={(e) => this._set(e)}
+									/>
+								</Form.Control>
+							</Form.Field>
+						</div>
+						<div>
+							<Form.Field>
 								<Form.Label>Assignee</Form.Label>
 									<Form.Control>
 										<Form.Select name="assignee" onChange={(e) => this._set(e)}>
