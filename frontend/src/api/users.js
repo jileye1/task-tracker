@@ -35,7 +35,7 @@ export async function updateUser(user, accessToken) {
 	}
 }
 
-export async function getUser(id, accessToken) {
+export async function getUser(id) {
 	async function _get(token) {
 		return fetch(`${config.apiUrl}/${config.endpoints.user}/${id}`, {
 			method: "GET",
@@ -79,19 +79,15 @@ export async function getUser(id, accessToken) {
 	const msalObj = msal();
 
 	// check if token
-	if (accessToken) {
-		return _get(accessToken);
-	} else {
-		return msalObj
-			.acquireTokenSilent(apiRequest)
-			.then((token) => _get(token))
-			.catch((error) => {
-				msalObj.acquireTokenRedirect(apiRequest);
-			});
-	}
+	return msalObj
+		.acquireTokenSilent(apiRequest)
+		.then((token) => _get(token))
+		.catch((error) => {
+			msalObj.acquireTokenRedirect(apiRequest);
+		});
 }
 
-export async function getUserId(email, accessToken) {
+export async function getUserId(email) {
 	async function _get(token) {
 		return fetch(`${config.apiUrl}/${config.endpoints.user}?email=${email}`, {
 			method: "GET",
@@ -135,14 +131,10 @@ export async function getUserId(email, accessToken) {
 	const msalObj = msal();
 
 	// check if token
-	if (accessToken) {
-		return _get(accessToken);
-	} else {
-		return msalObj
-			.acquireTokenSilent(apiRequest)
-			.then((token) => _get(token))
-			.catch((error) => {
-				msalObj.acquireTokenRedirect(apiRequest);
-			});
-	}
+	return msalObj
+		.acquireTokenSilent(apiRequest)
+		.then((token) => _get(token))
+		.catch((error) => {
+			msalObj.acquireTokenRedirect(apiRequest);
+		});
 }
