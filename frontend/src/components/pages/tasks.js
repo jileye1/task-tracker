@@ -59,11 +59,25 @@ class Tasks extends React.Component {
 
 		// We try to get the active project to access its members for task assignment.
 		if (activeProj.members && activeProj.members.length > 0) {
+
+			// Access user info for each member to get their name and email as well.
+			let usersInProject = []
+			for (let i = 0; i < activeProj.members.length; i++){
+					API.getUser(activeProj.members[i].id).then((user) => {
+						usersInProject.push({
+							id: activeProj.members[i].id,
+							role: activeProj.members[i].role,
+							admin: activeProj.members[i].admin,
+							name: user.name,
+							email: user.email,
+						});
+					});
+			}
 			this.setState({
-				members: activeProj.members,
+				members: usersInProject,
 			});
 		}
-		
+
 		// start task fetch
 		this.fetchAllTasks();
 	}

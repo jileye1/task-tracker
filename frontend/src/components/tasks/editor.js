@@ -130,7 +130,7 @@ class Editor extends React.Component {
 														<option
 														key={member.id}
 														value={member.id}>
-														{member.id}</option>
+														{member.name}</option>
 													))
 													: null}
 										</Form.Select>
