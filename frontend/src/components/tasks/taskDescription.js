@@ -19,6 +19,10 @@ import Style from "../style/taskdescription.module.sass";
 // Creating button to view tasks information
 export default class TaskDescription extends React.Component {
 
+	state = {
+		show: false,
+	};
+
 	open = () => this.setState({ show: true });
 	close = () => this.setState({ show: false });
 
@@ -33,6 +37,9 @@ export default class TaskDescription extends React.Component {
 				<span>More Info...</span>
 				</Button>
 				<Modal
+					show={
+						this.state.show
+					}
 					closeOnBlur
 					showClose={false}
 					closeOnEsc
@@ -52,7 +59,7 @@ export default class TaskDescription extends React.Component {
 									</Button>
 								</Columns.Column>
 							</Columns>
-							{this.props.tasks &&
+							{/* {this.props.tasks &&
 								this.props.tasks.map((task) => (
 									<Task
 										key={task.id}
@@ -60,7 +67,7 @@ export default class TaskDescription extends React.Component {
 										timelog={task.timelog}
 										assignee={task.userid}
 									></Task>
-								))}
+								))} */}
 						</Section>
 					</Modal.Content>
 				</Modal>
