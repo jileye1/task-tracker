@@ -1,5 +1,11 @@
 import { msal, apiRequest, devOffline, config } from "./lib";
 
+/**
+ * Updates user's info in the user database.
+ *
+ * @param {Object} user a user's information as gathered from MSAL
+ * @param {Object} accessToken MSAL access token - can be undefined if not in an MSAL context
+ */
 export async function updateUser(user, accessToken) {
 	async function _update(user, token) {
 		return fetch(`${config.apiUrl}/${config.endpoints.user}/${user.id}`, {
@@ -35,6 +41,12 @@ export async function updateUser(user, accessToken) {
 	}
 }
 
+/**
+ * Gets user info using their ID. Also stores info to localStorage.
+ *
+ * @param {*} id UUIDv4 which points to a user
+ * @returns undefined if error or no user, user object if a user is found
+ */
 export async function getUser(id) {
 	async function _get(token) {
 		return fetch(`${config.apiUrl}/${config.endpoints.user}/${id}`, {
@@ -78,7 +90,6 @@ export async function getUser(id) {
 	// call API
 	const msalObj = msal();
 
-	// check if token
 	return msalObj
 		.acquireTokenSilent(apiRequest)
 		.then((token) => _get(token))
@@ -87,6 +98,12 @@ export async function getUser(id) {
 		});
 }
 
+/**
+ * Returns a user's UUID given their email address.
+ *
+ * @param {String} email a **single** email for a registed user
+ * @returns undefined if not found, a UUID if found
+ */
 export async function getUserId(email) {
 	async function _get(token) {
 		return fetch(`${config.apiUrl}/${config.endpoints.user}?email=${email}`, {
@@ -130,7 +147,6 @@ export async function getUserId(email) {
 	// call API
 	const msalObj = msal();
 
-	// check if token
 	return msalObj
 		.acquireTokenSilent(apiRequest)
 		.then((token) => _get(token))
