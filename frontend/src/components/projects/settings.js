@@ -486,6 +486,7 @@ export default class ProjectSettings extends React.Component {
 					promote={this.makeAdmin.bind(this)}
 					demote={this.removeAdmin.bind(this)}
 					changeRole={this.switchRole.bind(this)}
+					currentAccount={this.props.currentAccount}
 				/>
 
 				<Button

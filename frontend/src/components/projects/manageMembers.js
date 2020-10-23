@@ -28,13 +28,20 @@ function isLastAdmin(members) {
 
 export default class Members extends React.Component {
 	render() {
+		// get this user's ID
+		const userId = this.props.currentAccount.accountIdentifier;
+		const currentMember = this.props.people.find(
+			(person) => person.id === userId
+		);
+		const userIsAdmin = currentMember ? currentMember.admin : false;
+
 		return (
 			<Table className={Style.table}>
 				<thead>
 					<tr>
 						<th>Member</th>
 						<th>Role</th>
-						<th>Actions</th>
+						{userIsAdmin && <th>Actions</th>}
 					</tr>
 				</thead>
 				<tbody>
@@ -67,64 +74,70 @@ export default class Members extends React.Component {
 												person.role.slice(1)}
 									</p>
 								</td>
-								<td>
-									<Dropdown
-										className={Style.dropdown}
-										right
-										label={<Iconify icon={memberActions} />}
-									>
-										<>
-											<button
-												className={`dropdown-item ${Style.action}`}
-												value="changeRole"
-												onClick={() => this.props.changeRole(person)}
-											>
-												<Icon className={Style.icon}>
-													<Iconify
-														icon={changeRole}
-														width="100%"
-														height="100%"
-													/>
-												</Icon>
-												<span className={Style.label}>Switch role</span>
-											</button>
-											{!person.admin && isLastAdmin(this.props.people) && (
+								{userIsAdmin && (
+									<td>
+										<Dropdown
+											className={Style.dropdown}
+											right
+											label={<Iconify icon={memberActions} />}
+										>
+											<>
 												<button
 													className={`dropdown-item ${Style.action}`}
-													value={person.admin ? "demote" : "promote"}
-													onClick={
-														person.admin
-															? () => this.props.demote(person)
-															: () => this.props.promote(person)
-													}
+													value="changeRole"
+													onClick={() => this.props.changeRole(person)}
 												>
 													<Icon className={Style.icon}>
 														<Iconify
-															icon={person.admin ? demote : makeAdmin}
+															icon={changeRole}
 															width="100%"
 															height="100%"
 														/>
 													</Icon>
-													<span className={Style.label}>
-														{person.admin ? "Demote admin" : "Make admin"}
-													</span>
+													<span className={Style.label}>Switch role</span>
 												</button>
-											)}
-											{!person.admin && (
-												<button
-													className={`dropdown-item ${Style.action}`}
-													value={"remove"}
-													onClick={() => this.props.remove(person)}
-												>
-													<Icon className={Style.icon}>
-														<Iconify icon={remove} width="100%" height="100%" />
-													</Icon>
-													<span className={Style.label}>Remove</span>
-												</button>
-											)}
-										</>
-									</Dropdown>
-								</td>
+												{!person.admin && isLastAdmin(this.props.people) && (
+													<button
+														className={`dropdown-item ${Style.action}`}
+														value={person.admin ? "demote" : "promote"}
+														onClick={
+															person.admin
+																? () => this.props.demote(person)
+																: () => this.props.promote(person)
+														}
+													>
+														<Icon className={Style.icon}>
+															<Iconify
+																icon={person.admin ? demote : makeAdmin}
+																width="100%"
+																height="100%"
+															/>
+														</Icon>
+														<span className={Style.label}>
+															{person.admin ? "Demote admin" : "Make admin"}
+														</span>
+													</button>
+												)}
+												{!person.admin && (
+													<button
+														className={`dropdown-item ${Style.action}`}
+														value={"remove"}
+														onClick={() => this.props.remove(person)}
+													>
+														<Icon className={Style.icon}>
+															<Iconify
+																icon={remove}
+																width="100%"
+																height="100%"
+															/>
+														</Icon>
+														<span className={Style.label}>Remove</span>
+													</button>
+												)}
+											</>
+										</Dropdown>
+									</td>
+								)}
 							</tr>
 						))}
 				</tbody>
