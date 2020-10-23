@@ -52,9 +52,13 @@ export default class ProjectSettings extends React.Component {
 		const referred = sessionStorage.getItem("settings.project");
 
 		if (referred) {
+			const referredProject = getById(referred);
 			this.setState(
-				{ activeId: referred, active: getById(referred) },
-				sessionStorage.removeItem("settings.project")
+				{ activeId: referred, active: referredProject, members: [] },
+				() => {
+					sessionStorage.removeItem("settings.project");
+					this.getMembers();
+				}
 			);
 		}
 
