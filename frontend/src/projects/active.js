@@ -13,10 +13,6 @@ export function getActive() {
 	const projects = JSON.parse(localStorage.getItem("projects"));
 
 	if (prefs && prefs.project) {
-		// use dummy project if string matches the demo project
-		if (prefs.project === config.dummyProjectId)
-			return { ...config.dummyProjectData, id: config.dummyProjectId };
-
 		// get project
 		return projects.find((project) => project.id === prefs.project);
 	}

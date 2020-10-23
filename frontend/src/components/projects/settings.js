@@ -30,6 +30,7 @@ export default class ProjectSettings extends React.Component {
 		activeId: getActive().id,
 		active: getActive(),
 		projects: [],
+		members: [],
 		showEditor: false,
 		showConfirm: false,
 		showAdd: false,
@@ -56,6 +57,59 @@ export default class ProjectSettings extends React.Component {
 				sessionStorage.removeItem("settings.project")
 			);
 		}
+
+		this.getMembers();
+	}
+
+	getMembers() {
+		// get user from localStorage
+		const peopleStore = JSON.parse(localStorage.getItem("people"));
+
+		// get current user
+		const currentUser = JSON.parse(localStorage.getItem("user.info"));
+
+		this.state.active.members.forEach((person) => {
+			if (person.id === currentUser.Id) {
+				this._addPerson({
+					...currentUser,
+					admin: person.admin,
+					role: person.role,
+				});
+			} else {
+				const stored = peopleStore.find((inStore) => inStore.id === person.id);
+
+				if (stored) {
+					this._addPerson({
+						...stored,
+						admin: person.admin,
+						role: person.role,
+					});
+				} else {
+					API.getUser(person.id).then((data) => {
+						if (data)
+							this._addPerson({
+								...data,
+								admin: person.admin,
+								role: person.role,
+							});
+					});
+				}
+			}
+		});
+	}
+
+	_addPerson(newMember) {
+		const members = this.state.members;
+
+		const index = members.findIndex((member) => member.id === newMember.id);
+
+		if (index > -1) {
+			members[index] = newMember;
+		} else {
+			members.push(newMember);
+		}
+
+		this.setState({ members: members });
 	}
 
 	showEditor() {
@@ -83,10 +137,14 @@ export default class ProjectSettings extends React.Component {
 	}
 
 	onProjectChange(selectedProject) {
-		this.setState({
-			activeId: selectedProject,
-			active: getById(selectedProject),
-		});
+		this.setState(
+			{
+				activeId: selectedProject,
+				active: getById(selectedProject),
+				members: [],
+			},
+			this.getMembers
+		);
 	}
 
 	updateProject(projectToUpdate) {
@@ -105,6 +163,7 @@ export default class ProjectSettings extends React.Component {
 
 					this.setState({
 						projects: newProjects,
+						active: projectToUpdate,
 					});
 				}
 			}
@@ -181,6 +240,7 @@ export default class ProjectSettings extends React.Component {
 
 								this.setState({
 									projects: newProjects,
+									active: newProject,
 									addStatus: false,
 									showAdd: false,
 								});
@@ -264,14 +324,18 @@ export default class ProjectSettings extends React.Component {
 
 				<Heading size={5}>Members</Heading>
 
-				<Button color="light" onClick={this.showAdd.bind(this)}>
+				<Members people={this.state.members} />
+
+				<Button
+					color="light"
+					className={Style.addButton}
+					onClick={this.showAdd.bind(this)}
+				>
 					<Icon>
 						<Iconify icon={addMember} width="100%" height="100%" />
 					</Icon>
 					<span>Add member</span>
 				</Button>
-
-				<Members people={this.state.active.members} />
 
 				<Editor
 					show={this.state.showEditor}
