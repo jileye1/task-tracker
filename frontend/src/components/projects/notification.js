@@ -33,6 +33,10 @@ export default ({ show, status, action }) => {
 			message:
 				"Your request was sent, but your Azure Functions development instance isn't running.",
 		},
+		lastAdmin: {
+			colour: "warning",
+			message: "You must have at least one admin.",
+		},
 	};
 
 	return (

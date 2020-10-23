@@ -161,14 +161,19 @@ export default class ProjectSettings extends React.Component {
 						.concat(projectToUpdate)
 						.concat(this.state.projects.slice(index + 1));
 
-					this.setState({
-						projects: newProjects,
-						active: projectToUpdate,
-					});
+					this.setState(
+						{
+							projects: newProjects,
+							activeId: projectToUpdate.id,
+							active: projectToUpdate,
+							members: [],
+						},
+						this.getMembers
+					);
 				}
 			}
 
-			this.showNotification(status, "create");
+			this.showNotification(status, "update");
 		});
 	}
 
@@ -182,9 +187,15 @@ export default class ProjectSettings extends React.Component {
 					(project) => project.id !== projectToDelete.id
 				);
 
-				this.setState({
-					projects: newProjects,
-				});
+				this.setState(
+					{
+						projects: newProjects,
+						activeId: getActive().id,
+						active: getActive(),
+						members: [],
+					},
+					this.getMembers
+				);
 			}
 
 			this.showNotification(status, "delete");
@@ -238,12 +249,16 @@ export default class ProjectSettings extends React.Component {
 									.concat(newProject)
 									.concat(this.state.projects.slice(index + 1));
 
-								this.setState({
-									projects: newProjects,
-									active: newProject,
-									addStatus: false,
-									showAdd: false,
-								});
+								this.setState(
+									{
+										projects: newProjects,
+										active: newProject,
+										addStatus: false,
+										showAdd: false,
+										members: [],
+									},
+									this.getMembers
+								);
 							}
 						} else {
 							this.setState({
@@ -251,7 +266,7 @@ export default class ProjectSettings extends React.Component {
 							});
 						}
 
-						this.showNotification(status, "create");
+						this.showNotification(status, "update");
 					});
 				}
 			} else if (typeof user === "string") {
@@ -261,6 +276,147 @@ export default class ProjectSettings extends React.Component {
 				});
 			}
 		});
+	}
+
+	/**
+	 * Switches between student and staff.
+	 * @param {Object} member project member object
+	 */
+	switchRole(member) {
+		// get project members
+		const active = this.state.active;
+		const members = active.members;
+
+		// edit this member
+		const isStudent = member.role === "student";
+		const newMember = {
+			id: member.id,
+			// flip roles
+			role: isStudent ? "staff" : "student",
+			// if making staff: make admin
+			admin: isStudent ? true : member.admin,
+		};
+
+		const index = members.findIndex(
+			(otherMember) => otherMember.id === member.id
+		);
+
+		members[index] = newMember;
+
+		// new project object
+		const newProject = {
+			...active,
+			members: members,
+		};
+
+		// post update
+		this.updateProject(newProject);
+	}
+
+	/**
+	 * Make this member an admin.
+	 */
+	makeAdmin(member) {
+		// get project members
+		const active = this.state.active;
+		const members = active.members;
+
+		// edit this member
+		const newMember = {
+			id: member.id,
+			role: member.role,
+			admin: true,
+		};
+
+		const index = members.findIndex(
+			(otherMember) => otherMember.id === member.id
+		);
+
+		members[index] = newMember;
+
+		// new project object
+		const newProject = {
+			...active,
+			members: members,
+		};
+
+		// post update
+		this.updateProject(newProject);
+	}
+
+	/**
+	 * Demote this member from admin status: do nothing if they're the only admin
+	 */
+	removeAdmin(member) {
+		// get project members
+		const active = this.state.active;
+		const members = active.members;
+
+		// count admins
+		const admins = members.reduce(
+			(acc, member) => (member.admin ? acc + 1 : acc),
+			0
+		);
+
+		if (admins > 1) {
+			// edit this member
+			const newMember = {
+				id: member.id,
+				role: member.role,
+				admin: false,
+			};
+
+			const index = members.findIndex(
+				(otherMember) => otherMember.id === member.id
+			);
+
+			members[index] = newMember;
+
+			// new project object
+			const newProject = {
+				...active,
+				members: members,
+			};
+
+			// post update
+			this.updateProject(newProject);
+		} else {
+			this.showNotification("lastAdmin");
+		}
+	}
+
+	removeMember(member) {
+		// get project members
+		const active = this.state.active;
+		const members = active.members;
+
+		// check if admin
+		if (member.admin) {
+			// count admins
+			const admins = members.reduce(
+				(acc, member) => (member.admin ? acc + 1 : acc),
+				0
+			);
+
+			if (admins <= 1) {
+				this.showNotification("lastAdmin");
+				return;
+			}
+		}
+
+		// remove this member
+		const newMembers = members.filter(
+			(otherMember) => otherMember.id !== member.id
+		);
+
+		// new project object
+		const newProject = {
+			...active,
+			members: newMembers,
+		};
+
+		// post update
+		this.updateProject(newProject);
 	}
 
 	showNotification(status, action) {
@@ -324,7 +480,13 @@ export default class ProjectSettings extends React.Component {
 
 				<Heading size={5}>Members</Heading>
 
-				<Members people={this.state.members} />
+				<Members
+					people={this.state.members}
+					remove={this.removeMember.bind(this)}
+					promote={this.makeAdmin.bind(this)}
+					demote={this.removeAdmin.bind(this)}
+					changeRole={this.switchRole.bind(this)}
+				/>
 
 				<Button
 					color="light"
