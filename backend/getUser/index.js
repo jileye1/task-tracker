@@ -1,7 +1,7 @@
 module.exports = async function (context, req, users) {
 	try {
 		// check if users returned anything
-		if (users) {
+		if (users && users.length > 0) {
 			context.res = {
 				status: 200,
 				body: users[0],
