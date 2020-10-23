@@ -21,6 +21,7 @@ import API from "../../api";
 import Editor from "./projectEditor";
 import ProjectNotification from "./notification";
 import ConfirmDelete from "./confirmDelete";
+import Members from "./manageMembers";
 
 export default class ProjectSettings extends React.Component {
 	state = {
@@ -181,6 +182,10 @@ export default class ProjectSettings extends React.Component {
 						</Level.Item>
 					</Level.Side>
 				</Level>
+
+				<Heading size={5}>Members</Heading>
+
+				<Members people={this.state.active.members} />
 
 				<Editor
 					show={this.state.showEditor}

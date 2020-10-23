@@ -77,7 +77,7 @@ export default class Project extends React.Component {
 						</Level.Item>
 					</Level.Side>
 				</Level>
-				<Avatars people={people} />
+				<Avatars people={this.props.project.members} />
 				<Summary tasks={this.state.tasks} />
 				<Button
 					color="light"
