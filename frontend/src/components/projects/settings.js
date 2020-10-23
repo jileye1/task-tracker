@@ -1,47 +1,143 @@
 import React from "react";
 
-import { Section, Heading, Dropdown } from "react-bulma-components";
+import {
+	Section,
+	Heading,
+	Dropdown,
+	Icon,
+	Button,
+} from "react-bulma-components";
+
+import { Icon as Iconify } from "@iconify/react";
+import edit from "@iconify/icons-ic/round-edit";
 
 import Style from "./style/settings.module.sass";
+import { getActive, getById } from "../../projects/index";
+
+import API from "../../api";
+
+import Editor from "../projects/projectEditor";
+import ProjectNotification from "../projects/notification";
 
 export default class ProjectSettings extends React.Component {
 	state = {
-		active: "",
+		activeId: getActive().id,
+		active: getActive(),
+		projects: [],
+		showEditor: false,
+		showNotify: false,
+		notifyAction: "update",
+		notifyStatus: "unauthorised",
 	};
 
 	componentDidMount() {
+		// get projects from storage
+		const projects = JSON.parse(localStorage.getItem("projects"));
+
+		this.setState({
+			projects: projects ? projects : [],
+		});
+
 		// get pre-emptive session storage project
 		const referred = sessionStorage.getItem("settings.project");
 
 		if (referred) {
 			this.setState(
-				{ selectedProject: referred },
+				{ activeId: referred, active: getById(referred) },
 				sessionStorage.removeItem("settings.project")
 			);
 		}
 	}
 
+	showEditor() {
+		this.setState({ showEditor: true });
+	}
+
+	hideEditor() {
+		this.setState({ showEditor: false });
+	}
+
 	onProjectChange(selectedProject) {
-		this.setState({ selectedProject });
+		this.setState({
+			activeId: selectedProject,
+			active: getById(selectedProject),
+		});
+	}
+
+	updateProject(projectToUpdate) {
+		API.updateProject(projectToUpdate).then((status) => {
+			if (status === "success") {
+				// replace project in state
+				const index = this.state.projects.findIndex(
+					(project) => project.id === projectToUpdate.id
+				);
+
+				const newProjects = this.state.projects
+					.slice(0, index)
+					.concat(projectToUpdate)
+					.concat(this.state.projects.slice(index + 1));
+
+				if (index > -1) {
+					this.setState({
+						projects: newProjects,
+					});
+				}
+			}
+
+			this.showNotification(status, "create");
+		});
+	}
+
+	showNotification(status, action) {
+		this.setState({
+			showNotify: true,
+			notifyAction: action,
+			notifyStatus: status,
+		});
+
+		const timer = setInterval(() => {
+			this.setState({
+				showNotify: false,
+			});
+
+			clearInterval(timer);
+		}, 4000);
 	}
 
 	render() {
-		const projects = JSON.parse(localStorage.getItem("projects"));
-
 		return (
 			<Section id="project">
 				<Heading size={4}>Project</Heading>
+				<Heading size={5}>Current Project</Heading>
 				<Dropdown
 					className={Style.dropdown}
-					value={this.state.selectedProject}
+					value={this.state.activeId}
 					onChange={this.onProjectChange.bind(this)}
 				>
-					{projects.map((project) => (
+					{this.state.projects.map((project) => (
 						<Dropdown.Item renderAs="a" value={project.id} key={project.id}>
 							{project.title || "Untitled Project"}
 						</Dropdown.Item>
 					))}
 				</Dropdown>
+				<Button color="light" onClick={this.showEditor.bind(this)}>
+					<Icon>
+						<Iconify icon={edit} width="100%" height="100%" />
+					</Icon>
+					<span>Edit title</span>
+				</Button>
+				<Editor
+					show={this.state.showEditor}
+					hideModal={this.hideEditor.bind(this)}
+					updater={this.updateProject.bind(this)}
+					edit={true}
+					project={this.state.active}
+				/>
+				<ProjectNotification
+					status={this.state.notifyStatus}
+					action={this.state.notifyAction}
+					show={this.state.showNotify}
+				/>
 			</Section>
 		);
 	}

@@ -5,24 +5,31 @@ import { Icon as Iconify } from "@iconify/react";
 import cancel from "@iconify/icons-ic/round-delete";
 import save from "@iconify/icons-ic/round-save";
 
-import Style from "./style/createModal.module.sass";
+import Style from "./style/projectEditor.module.sass";
 
-export default class CreateModal extends React.Component {
+export default class ProjectEditor extends React.Component {
 	state = {
-		title: "",
+		project: this.props.project,
 	};
+
+	componentWillReceiveProps(nextProps) {
+		// objects are equal if and only if they are perfect duplicates
+		// i.e. same props and they all match
+		if (this.state.project !== nextProps.project) {
+			this.setState({
+				...this.state,
+				project: nextProps.project,
+			});
+		}
+	}
 
 	closeDialog(shouldSave) {
 		if (shouldSave) {
-			const newProject = {
-				title: this.state.title,
-			};
-
-			this.props.addProject(newProject);
+			this.props.updater(this.state.project);
 		}
 
 		// clear state
-		this.setState({ title: "" });
+		this.setState({ project: { title: "" } });
 
 		this.props.hideModal();
 	}
@@ -30,7 +37,12 @@ export default class CreateModal extends React.Component {
 	_set(event) {
 		const value = event.target.value;
 
-		this.setState({ title: value });
+		this.setState({
+			project: {
+				...this.state.project,
+				title: value,
+			},
+		});
 	}
 
 	render() {
@@ -49,7 +61,7 @@ export default class CreateModal extends React.Component {
 							<input
 								type="text"
 								placeholder="Enter title"
-								value={this.state.title}
+								value={this.state.project ? this.state.project.title : ""}
 								name="title"
 								className={Style.title}
 								onChange={(e) => this._set(e)}
@@ -71,7 +83,7 @@ export default class CreateModal extends React.Component {
 							<Icon size="small">
 								<Iconify icon={save} width="100%" height="100%" />
 							</Icon>
-							<span>{"Create"}</span>
+							<span>{this.props.edit ? "Update" : "Create"}</span>
 						</Button>
 					</Modal.Card.Foot>
 				</Modal.Card>

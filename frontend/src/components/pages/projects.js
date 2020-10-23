@@ -13,7 +13,7 @@ import Style from "../style/projects.module.sass";
 // components
 import Project from "../projects/projectInfo";
 import Create from "../projects/createButton";
-import ProjectCreator from "../projects/createModal";
+import ProjectCreator from "../projects/projectEditor";
 import ProjectNotification from "../projects/notification";
 
 export default class Projects extends React.Component {
@@ -132,7 +132,7 @@ export default class Projects extends React.Component {
 				<ProjectCreator
 					show={this.state.showCreate}
 					hideModal={this.hideCreate.bind(this)}
-					addProject={this.addProject.bind(this)}
+					updater={this.addProject.bind(this)}
 				/>
 				<ProjectNotification
 					status={this.state.notifyStatus}

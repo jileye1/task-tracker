@@ -10,7 +10,7 @@ import Page from "../layout/page";
 import Style from "./style/onboard.module.sass";
 
 import Create from "./createButton";
-import ProjectCreator from "./createModal";
+import ProjectCreator from "./projectEditor";
 
 export default class Onboarding extends React.Component {
 	state = {
