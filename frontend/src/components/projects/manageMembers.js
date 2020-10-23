@@ -58,7 +58,7 @@ export default class Members extends React.Component {
 			<List className={Style.list}>
 				{this.state.people &&
 					this.state.people.map((person) => (
-						<List.Item>
+						<List.Item key={person.id}>
 							<Columns>
 								<Columns.Column narrow className={Style.person}>
 									<Avatar

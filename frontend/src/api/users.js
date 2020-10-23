@@ -99,12 +99,12 @@ export async function getUser(id) {
 }
 
 /**
- * Returns a user's UUID given their email address.
+ * Returns a user's info their email address.
  *
  * @param {String} email a **single** email for a registed user
- * @returns undefined if not found, a UUID if found
+ * @returns undefined if not found, a user object if found
  */
-export async function getUserId(email) {
+export async function getUserByEmail(email) {
 	async function _get(token) {
 		return fetch(`${config.apiUrl}/${config.endpoints.user}?email=${email}`, {
 			method: "GET",
@@ -116,11 +116,10 @@ export async function getUserId(email) {
 			.then((res) => {
 				if (res.status === 200) {
 					return res.json();
-				}
-				return;
+				} else return res.status;
 			})
 			.then((user) => {
-				if (user) {
+				if (typeof user !== "number") {
 					// save to localStorage
 					const storedUsers = JSON.parse(localStorage.getItem("people"));
 
@@ -140,7 +139,23 @@ export async function getUserId(email) {
 					}
 
 					return user;
-				} else return;
+				}
+				if (typeof user === "number") {
+					switch (user) {
+						case 401:
+							return "unauthorised";
+						case 403:
+							return "unauthorised";
+						case 404:
+							return "notfound";
+						case 500:
+							return "error";
+						default:
+							return "unexpected";
+					}
+				}
+
+				return;
 			});
 	}
 

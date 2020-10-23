@@ -14,7 +14,7 @@ import {
 } from "./projects";
 
 // users
-import { updateUser, getUser } from "./users";
+import { updateUser, getUser, getUserByEmail } from "./users";
 
 export default {
 	fetchTasks,
@@ -24,6 +24,7 @@ export default {
 	fetchProjects,
 	updateUser,
 	getUser,
+	getUserByEmail,
 	createProject,
 	updateProject,
 	deleteProject,
