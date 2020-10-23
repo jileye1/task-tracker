@@ -6,7 +6,12 @@
 import { fetchTasks, addTask, updateTask, removeTask } from "./tasks";
 
 // projects
-import { fetchProjects, createProject, updateProject } from "./projects";
+import {
+	fetchProjects,
+	createProject,
+	updateProject,
+	deleteProject,
+} from "./projects";
 
 // users
 import { updateUser, getUser } from "./users";
@@ -21,4 +26,5 @@ export default {
 	getUser,
 	createProject,
 	updateProject,
+	deleteProject,
 };

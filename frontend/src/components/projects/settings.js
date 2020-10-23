@@ -6,18 +6,21 @@ import {
 	Dropdown,
 	Icon,
 	Button,
+	Level,
 } from "react-bulma-components";
 
 import { Icon as Iconify } from "@iconify/react";
 import edit from "@iconify/icons-ic/round-edit";
+import del from "@iconify/icons-ic/round-delete";
 
 import Style from "./style/settings.module.sass";
 import { getActive, getById } from "../../projects/index";
 
 import API from "../../api";
 
-import Editor from "../projects/projectEditor";
-import ProjectNotification from "../projects/notification";
+import Editor from "./projectEditor";
+import ProjectNotification from "./notification";
+import ConfirmDelete from "./confirmDelete";
 
 export default class ProjectSettings extends React.Component {
 	state = {
@@ -25,6 +28,7 @@ export default class ProjectSettings extends React.Component {
 		active: getActive(),
 		projects: [],
 		showEditor: false,
+		showConfirm: false,
 		showNotify: false,
 		notifyAction: "update",
 		notifyStatus: "unauthorised",
@@ -55,6 +59,14 @@ export default class ProjectSettings extends React.Component {
 
 	hideEditor() {
 		this.setState({ showEditor: false });
+	}
+
+	showConfirm() {
+		this.setState({ showConfirm: true });
+	}
+
+	hideConfirm() {
+		this.setState({ showConfirm: false });
 	}
 
 	onProjectChange(selectedProject) {
@@ -88,6 +100,29 @@ export default class ProjectSettings extends React.Component {
 		});
 	}
 
+	deleteProject() {
+		const projectToDelete = this.state.active;
+
+		API.deleteProject(projectToDelete).then((status) => {
+			if (status === "success") {
+				// remove project from state
+				const newProjects = this.state.projects.filter(
+					(project) => project.id !== projectToDelete.id
+				);
+
+				this.setState({
+					projects: newProjects,
+				});
+			}
+
+			this.showNotification(status, "delete");
+		});
+
+		this.setState({
+			showConfirm: false,
+		});
+	}
+
 	showNotification(status, action) {
 		this.setState({
 			showNotify: true,
@@ -109,23 +144,44 @@ export default class ProjectSettings extends React.Component {
 			<Section id="project">
 				<Heading size={4}>Project</Heading>
 				<Heading size={5}>Current Project</Heading>
-				<Dropdown
-					className={Style.dropdown}
-					value={this.state.activeId}
-					onChange={this.onProjectChange.bind(this)}
-				>
-					{this.state.projects.map((project) => (
-						<Dropdown.Item renderAs="a" value={project.id} key={project.id}>
-							{project.title || "Untitled Project"}
-						</Dropdown.Item>
-					))}
-				</Dropdown>
-				<Button color="light" onClick={this.showEditor.bind(this)}>
-					<Icon>
-						<Iconify icon={edit} width="100%" height="100%" />
-					</Icon>
-					<span>Edit title</span>
-				</Button>
+				<Level>
+					<Level.Side align="left">
+						<Level.Item>
+							<Dropdown
+								className={Style.dropdown}
+								value={this.state.activeId}
+								onChange={this.onProjectChange.bind(this)}
+							>
+								{this.state.projects.map((project) => (
+									<Dropdown.Item
+										renderAs="a"
+										value={project.id}
+										key={project.id}
+									>
+										{project.title || "Untitled Project"}
+									</Dropdown.Item>
+								))}
+							</Dropdown>
+						</Level.Item>
+						<Level.Item>
+							<Button color="light" onClick={this.showEditor.bind(this)}>
+								<Icon>
+									<Iconify icon={edit} width="100%" height="100%" />
+								</Icon>
+								<span>Edit title</span>
+							</Button>
+						</Level.Item>
+						<Level.Item>
+							<Button color="danger" onClick={this.showConfirm.bind(this)}>
+								<Icon>
+									<Iconify icon={del} width="100%" height="100%" />
+								</Icon>
+								<span>Delete</span>
+							</Button>
+						</Level.Item>
+					</Level.Side>
+				</Level>
+
 				<Editor
 					show={this.state.showEditor}
 					hideModal={this.hideEditor.bind(this)}
@@ -137,6 +193,12 @@ export default class ProjectSettings extends React.Component {
 					status={this.state.notifyStatus}
 					action={this.state.notifyAction}
 					show={this.state.showNotify}
+				/>
+				<ConfirmDelete
+					show={this.state.showConfirm}
+					hideModal={this.hideConfirm.bind(this)}
+					confirm={this.deleteProject.bind(this)}
+					project={this.state.active}
 				/>
 			</Section>
 		);

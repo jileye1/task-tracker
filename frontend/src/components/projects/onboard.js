@@ -63,7 +63,7 @@ export default class Onboarding extends React.Component {
 				<ProjectCreator
 					show={this.state.showCreate}
 					hideModal={this.hideCreate.bind(this)}
-					addProject={this.addProject.bind(this)}
+					updater={this.addProject.bind(this)}
 				/>
 			</Page>
 		);

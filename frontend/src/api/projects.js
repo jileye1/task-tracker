@@ -102,6 +102,50 @@ export async function updateProject(projectToUpdate) {
 		});
 }
 
+export function deleteProject(projectToDelete) {
+	async function _delete(token) {
+		return fetch(
+			`${config.apiUrl}/${config.endpoints.project}/${projectToDelete.id}?projectId=${projectToDelete.id}`,
+			{
+				method: "DELETE",
+				credentials: "include",
+				headers: {
+					Authorization: `Bearer ${token.accessToken}`,
+				},
+			}
+		)
+			.then((res) => {
+				// log server failures
+				if (res.status === 500) {
+					console.error(
+						"The API encountered an error: please contact an administrator."
+					);
+
+					return "error";
+				}
+				if (res.status === 200) {
+					purgeProject(projectToDelete);
+
+					return "success";
+				}
+				if (res.status === 403 || res.status === 401) return "unauthorised";
+
+				// other cases
+				return "unexpected";
+			})
+			.catch((_) => devOffline());
+	}
+
+	return msal()
+		.acquireTokenSilent(apiRequest)
+		.then((token) => _delete(token))
+		.catch((error) => {
+			// get via redirect
+			msal().acquireTokenRedirect(apiRequest);
+			return null;
+		});
+}
+
 function storeProject(projectToStore) {
 	// get projects
 	const projects = JSON.parse(localStorage.getItem("projects"));
@@ -123,5 +167,20 @@ function storeProject(projectToStore) {
 		}
 	} else {
 		localStorage.setItem("projects", JSON.stringify([projectToStore]));
+	}
+}
+
+function purgeProject(projectToPurge) {
+	// get projects
+	const projects = JSON.parse(localStorage.getItem("projects"));
+
+	if (projects && projects.length > 0) {
+		// filter
+		const newProjects = projects.filter(
+			(project) => project.id !== projectToPurge.id
+		);
+
+		// store
+		localStorage.setItem("projects", JSON.stringify(projects));
 	}
 }
