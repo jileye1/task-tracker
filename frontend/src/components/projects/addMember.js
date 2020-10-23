@@ -9,8 +9,16 @@ import Style from "./style/projectEditor.module.sass";
 
 export default class ProjectEditor extends React.Component {
 	state = {
-		email: "",
+		email: this.props.newMemberEmail,
 	};
+
+	componentWillReceiveProps(nextProps) {
+		if (this.state.email !== nextProps.email) {
+			this.setState({
+				email: nextProps.email,
+			});
+		}
+	}
 
 	closeDialog(shouldSave) {
 		if (shouldSave) {
@@ -109,7 +117,7 @@ export default class ProjectEditor extends React.Component {
 									}
 									type="email"
 									placeholder="Enter an email"
-									value={this.state.email}
+									value={this.state.email || ""}
 									onChange={this._set.bind(this)}
 								/>
 							</Form.Control>

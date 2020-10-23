@@ -38,6 +38,7 @@ export default class ProjectSettings extends React.Component {
 		notifyAction: "update",
 		notifyStatus: "unauthorised",
 		addStatus: false,
+		newMemberEmail: "",
 	};
 
 	componentDidMount() {
@@ -133,11 +134,11 @@ export default class ProjectSettings extends React.Component {
 	}
 
 	showAdd() {
-		this.setState({ showAdd: true });
+		this.setState({ showAdd: true, newMemberEmail: "" });
 	}
 
 	hideAdd() {
-		this.setState({ showAdd: false });
+		this.setState({ showAdd: false, newMemberEmail: "" });
 	}
 
 	onProjectChange(selectedProject) {
@@ -260,6 +261,7 @@ export default class ProjectSettings extends React.Component {
 										addStatus: false,
 										showAdd: false,
 										members: [],
+										newMemberEmail: "",
 									},
 									this.getMembers
 								);
@@ -527,6 +529,7 @@ export default class ProjectSettings extends React.Component {
 					hideModal={this.hideAdd.bind(this)}
 					add={this.addMember.bind(this)}
 					status={this.state.addStatus}
+					email={this.state.newMemberEmail}
 				/>
 			</Section>
 		);
