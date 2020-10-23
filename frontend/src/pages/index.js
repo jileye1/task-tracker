@@ -88,6 +88,10 @@ class Home extends React.Component {
 			// set active project
 			getActive();
 
+			const mustUpdateUserDB = JSON.parse(
+				localStorage.getItem("user.info.update")
+			);
+
 			// get projects list
 			const projects = JSON.parse(localStorage.getItem("projects"));
 
