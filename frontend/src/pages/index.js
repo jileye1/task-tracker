@@ -92,6 +92,22 @@ class Home extends React.Component {
 				localStorage.getItem("user.info.update")
 			);
 
+			if (mustUpdateUserDB) {
+				// get user data from MSAL
+				const user = {
+					id: msalObj.getAccount().accountIdentifier,
+					name: msalObj.getAccount().name,
+					email: msalObj.getAccount().idToken.emails[0],
+				};
+
+				// call API
+				API.updateUser(user).then((res) => {
+					if (res === "success") {
+						localStorage.setItem("user.info.update", "false");
+					}
+				});
+			}
+
 			// get projects list
 			const projects = JSON.parse(localStorage.getItem("projects"));
 
