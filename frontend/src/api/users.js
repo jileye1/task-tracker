@@ -12,7 +12,7 @@ export async function updateUser(user, accessToken) {
 			method: "PUT",
 			credentials: "include",
 			headers: {
-				Authorization: `Bearer ${token}`,
+				Authorization: `Bearer ${token.accessToken}`,
 			},
 			body: JSON.stringify(user),
 		})
@@ -53,7 +53,7 @@ export async function getUser(id) {
 			method: "GET",
 			credentials: "include",
 			headers: {
-				Authorization: `Bearer ${token}`,
+				Authorization: `Bearer ${token.accessToken}`,
 			},
 		})
 			.then((res) => {
@@ -110,7 +110,7 @@ export async function getUserByEmail(email) {
 			method: "GET",
 			credentials: "include",
 			headers: {
-				Authorization: `Bearer ${token}`,
+				Authorization: `Bearer ${token.accessToken}`,
 			},
 		})
 			.then((res) => {
