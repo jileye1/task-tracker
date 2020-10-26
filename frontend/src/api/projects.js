@@ -102,7 +102,7 @@ export async function updateProject(projectToUpdate) {
 		});
 }
 
-export function deleteProject(projectToDelete) {
+export async function deleteProject(projectToDelete) {
 	async function _delete(token) {
 		return fetch(
 			`${config.apiUrl}/${config.endpoints.project}/${projectToDelete.id}?projectId=${projectToDelete.id}`,
@@ -181,6 +181,6 @@ function purgeProject(projectToPurge) {
 		);
 
 		// store
-		localStorage.setItem("projects", JSON.stringify(projects));
+		localStorage.setItem("projects", JSON.stringify(newProjects));
 	}
 }
