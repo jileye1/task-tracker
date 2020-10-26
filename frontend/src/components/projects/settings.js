@@ -521,16 +521,18 @@ export default class ProjectSettings extends React.Component {
 					currentAccount={this.props.currentAccount}
 				/>
 
-				<Button
-					color="light"
-					className={Style.addButton}
-					onClick={this.showAdd.bind(this)}
-				>
-					<Icon>
-						<Iconify icon={addMember} width="100%" height="100%" />
-					</Icon>
-					<span>Add member</span>
-				</Button>
+				{isAdmin && (
+					<Button
+						color="light"
+						className={Style.addButton}
+						onClick={this.showAdd.bind(this)}
+					>
+						<Icon>
+							<Iconify icon={addMember} width="100%" height="100%" />
+						</Icon>
+						<span>Add member</span>
+					</Button>
+				)}
 
 				<Editor
 					show={this.state.showEditor}
