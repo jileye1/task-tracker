@@ -2,7 +2,7 @@ import React from "react";
 import { Router } from "@reach/router";
 
 // libs
-import { getActive } from "../projects";
+import { setActive } from "../projects";
 import API from "../api";
 
 // Our components
@@ -86,7 +86,7 @@ class Home extends React.Component {
 
 		if (msalObj.getAccount() !== null) {
 			// set active project
-			getActive();
+			setActive();
 
 			const mustUpdateUserDB = JSON.parse(
 				localStorage.getItem("user.info.update")
@@ -128,7 +128,7 @@ class Home extends React.Component {
 					if (projects && projects.length > 0) {
 						// we got a project back
 						// set an active project
-						getActive();
+						setActive();
 
 						// set page to show router
 						this.setState({ content: <Content msalObj={msalObj} /> });

@@ -12,13 +12,13 @@ export function getActive() {
 	// get projects store
 	const projects = JSON.parse(localStorage.getItem("projects"));
 
-	if (prefs && prefs.project) {
-		// get project
-		return projects.find((project) => project.id === prefs.project);
-	}
-
-	// select first project in projects store
 	if (projects && projects.length > 0) {
+		if (prefs && prefs.project) {
+			// get project
+			return projects.find((project) => project.id === prefs.project);
+		}
+
+		// no set active project: select first project in projects store
 		const project = projects[0];
 
 		// set user preference
