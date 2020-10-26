@@ -207,17 +207,17 @@ export default class ProjectSettings extends React.Component {
 
 				if (newProjects.length <= 0) {
 					this.props.projectDeleted();
+				} else {
+					this.setState(
+						{
+							projects: newProjects,
+							activeId: getActive().id,
+							active: getActive(),
+							members: [],
+						},
+						this.getMembers
+					);
 				}
-
-				this.setState(
-					{
-						projects: newProjects,
-						activeId: getActive().id,
-						active: getActive(),
-						members: [],
-					},
-					this.getMembers
-				);
 			}
 
 			this.showNotification(status, "delete");
