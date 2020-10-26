@@ -5,6 +5,18 @@ import { Container, Hero, Heading } from "react-bulma-components";
 // layout
 import Page from "../layout/page";
 
+// import API
+import API from "../../api";
+import { getActive } from "../../projects";
+
+class Graphs extends React.Component {
+	getProjectTasks(){
+		const activeProj = getActive();
+		const projectId = activeProj.id;
+	}
+
+}
+
 export default () => (
 	<Page>
 		<Hero color="info">
