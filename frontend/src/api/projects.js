@@ -1,7 +1,7 @@
 import { msal, apiRequest, devOffline, config } from "./lib";
 
 // projects
-export async function fetchProjects() {
+export async function fetchProjects(id) {
 	// gets actual tasks
 	async function _get(token, userId) {
 		return fetch(
@@ -40,7 +40,7 @@ export async function fetchProjects() {
 	}
 
 	// get user info
-	const userId = msal().getAccount().accountIdentifier;
+	const userId = id ? id : msal().getAccount().accountIdentifier;
 
 	return msal()
 		.acquireTokenSilent(apiRequest)
