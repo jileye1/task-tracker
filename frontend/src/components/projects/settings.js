@@ -81,14 +81,27 @@ export default class ProjectSettings extends React.Component {
 					role: person.role,
 				});
 			} else {
-				const stored = peopleStore.find((inStore) => inStore.id === person.id);
+				if (peopleStore && peopleStore.length > 0) {
+					const stored = peopleStore.find(
+						(inStore) => inStore.id === person.id
+					);
 
-				if (stored) {
-					this._addPerson({
-						...stored,
-						admin: person.admin,
-						role: person.role,
-					});
+					if (stored) {
+						this._addPerson({
+							...stored,
+							admin: person.admin,
+							role: person.role,
+						});
+					} else {
+						API.getUser(person.id).then((data) => {
+							if (data)
+								this._addPerson({
+									...data,
+									admin: person.admin,
+									role: person.role,
+								});
+						});
+					}
 				} else {
 					API.getUser(person.id).then((data) => {
 						if (data)

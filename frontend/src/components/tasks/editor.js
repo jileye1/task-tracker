@@ -120,7 +120,14 @@ class Editor extends React.Component {
 						<Form.Field>
 							<Form.Label>Assignee</Form.Label>
 							<Form.Control>
-								<Form.Select name="assignee" onChange={(e) => this._set(e)}>
+								<Form.Select
+									name="assignee"
+									value={
+										this.state.task ? this.state.task.assignee || null : null
+									}
+									onChange={(e) => this._set(e)}
+								>
+									<option value={null}>Unassigned</option>
 									{this.state.members.length > 0
 										? this.state.members.map((member) => (
 												<option key={member.id} value={member.id}>
