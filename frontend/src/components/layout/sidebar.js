@@ -80,17 +80,19 @@ export default ({ empty }) => {
 				/>
 			)}
 
-			<Link
-				to="/settings"
-				className={`${Style.item} ${Style.settings} ${
-					location === "settings" ? Style.active : ""
-				}`}
-			>
-				<Icon>
-					<Iconify icon={settings} width="100%" height="100%" />
-				</Icon>
-				<span className={Style.label}>Settings</span>
-			</Link>
+			{!empty && (
+				<Link
+					to="/settings"
+					className={`${Style.item} ${Style.settings} ${
+						location === "settings" ? Style.active : ""
+					}`}
+				>
+					<Icon>
+						<Iconify icon={settings} width="100%" height="100%" />
+					</Icon>
+					<span className={Style.label}>Settings</span>
+				</Link>
+			)}
 		</div>
 	);
 };

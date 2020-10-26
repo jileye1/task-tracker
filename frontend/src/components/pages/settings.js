@@ -95,7 +95,10 @@ export default class Settings extends React.Component {
 					</Card>
 				</Section>
 				{projects && projects.length > 0 && (
-					<ProjectSettings currentAccount={this.props.account} />
+					<ProjectSettings
+						currentAccount={this.props.account}
+						projectDeleted={this.props.projectDeleted}
+					/>
 				)}
 			</Page>
 		);

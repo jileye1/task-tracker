@@ -34,6 +34,7 @@ const Content = ({ msalObj, projectDeleted }) => (
 			Component={Settings}
 			logoutFunction={() => msalObj.logout()}
 			account={msalObj.getAccount()}
+			projectDeleted={projectDeleted}
 		/>
 		<Lazy path="projects" Component={Projects} msal={msalObj} />
 		<Lazy path="graphs" Component={Graphs} />
