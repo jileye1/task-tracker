@@ -2,7 +2,7 @@ import React from "react";
 import { Router } from "@reach/router";
 
 // libs
-import { setActive } from "../projects";
+import { setActive, getActive } from "../projects";
 import API from "../api";
 
 // Our components
