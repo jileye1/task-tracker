@@ -123,11 +123,13 @@ class Editor extends React.Component {
 								<Form.Select
 									name="assignee"
 									value={
-										this.state.task ? this.state.task.assignee || null : null
+										this.state.task
+											? this.state.task.assignee || "unassigned"
+											: "unassigned"
 									}
 									onChange={(e) => this._set(e)}
 								>
-									<option value={null}>Unassigned</option>
+									<option value={"unassigned"}>Unassigned</option>
 									{this.state.members.length > 0
 										? this.state.members.map((member) => (
 												<option key={member.id} value={member.id}>
