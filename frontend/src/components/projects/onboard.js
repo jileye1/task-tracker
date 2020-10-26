@@ -31,7 +31,7 @@ export default class Onboarding extends React.Component {
 
 		API.createProject(project).then((status) => {
 			if (status === "success") {
-				this.props.projectTrigger();
+				this.props.projectTrigger(project);
 			}
 		});
 

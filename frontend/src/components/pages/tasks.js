@@ -45,24 +45,36 @@ class Tasks extends React.Component {
 	};
 
 	componentDidMount() {
-		// get localstorage tasks
-		const activeProj = getActive();
-		const projectId = activeProj.id;
+		let activeProj;
 
-		const storedTasks = JSON.parse(localStorage.getItem(`${projectId}.tasks`));
+		// get initial project to combat race conditions
+		const initial = this.props.initialProject;
 
-		if (storedTasks && storedTasks.length > 0) {
-			this.setState({
-				tasks: storedTasks,
-			});
+		if (initial) {
+			activeProj = initial;
+		} else {
+			// get localstorage tasks
+			activeProj = getActive();
 		}
 
-		// We try to get the active project to access its members for task assignment.
-		if (activeProj.members && activeProj.members.length > 0) {
+		if (activeProj) {
+			const projectId = activeProj.id;
 
-			// Access user info for each member to get their name and email as well.
-			let usersInProject = []
-			for (let i = 0; i < activeProj.members.length; i++){
+			const storedTasks = JSON.parse(
+				localStorage.getItem(`${projectId}.tasks`)
+			);
+
+			if (storedTasks && storedTasks.length > 0) {
+				this.setState({
+					tasks: storedTasks,
+				});
+			}
+
+			// We try to get the active project to access its members for task assignment.
+			if (activeProj.members && activeProj.members.length > 0) {
+				// Access user info for each member to get their name and email as well.
+				let usersInProject = [];
+				for (let i = 0; i < activeProj.members.length; i++) {
 					API.getUser(activeProj.members[i].id).then((user) => {
 						usersInProject.push({
 							id: activeProj.members[i].id,
@@ -72,14 +84,15 @@ class Tasks extends React.Component {
 							email: user.email,
 						});
 					});
+				}
+				this.setState({
+					members: usersInProject,
+				});
 			}
-			this.setState({
-				members: usersInProject,
-			});
-		}
 
-		// start task fetch
-		this.fetchAllTasks();
+			// start task fetch
+			this.fetchAllTasks();
+		}
 	}
 
 	/**

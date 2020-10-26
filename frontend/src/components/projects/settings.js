@@ -459,6 +459,11 @@ export default class ProjectSettings extends React.Component {
 	}
 
 	render() {
+		const thisMember = this.state.active.members.find(
+			(member) => this.props.currentAccount.accountIdentifier === member.id
+		);
+		const isAdmin = thisMember.admin;
+
 		return (
 			<Section id="project">
 				<Heading size={4}>Project</Heading>
@@ -482,22 +487,26 @@ export default class ProjectSettings extends React.Component {
 								))}
 							</Dropdown>
 						</Level.Item>
-						<Level.Item>
-							<Button color="primary" onClick={this.showEditor.bind(this)}>
-								<Icon>
-									<Iconify icon={edit} width="100%" height="100%" />
-								</Icon>
-								<span>Edit title</span>
-							</Button>
-						</Level.Item>
-						<Level.Item>
-							<Button color="danger" onClick={this.showConfirm.bind(this)}>
-								<Icon>
-									<Iconify icon={del} width="100%" height="100%" />
-								</Icon>
-								<span>Delete</span>
-							</Button>
-						</Level.Item>
+						{isAdmin && (
+							<>
+								<Level.Item>
+									<Button color="primary" onClick={this.showEditor.bind(this)}>
+										<Icon>
+											<Iconify icon={edit} width="100%" height="100%" />
+										</Icon>
+										<span>Edit title</span>
+									</Button>
+								</Level.Item>
+								<Level.Item>
+									<Button color="danger" onClick={this.showConfirm.bind(this)}>
+										<Icon>
+											<Iconify icon={del} width="100%" height="100%" />
+										</Icon>
+										<span>Delete</span>
+									</Button>
+								</Level.Item>
+							</>
+						)}
 					</Level.Side>
 				</Level>
 

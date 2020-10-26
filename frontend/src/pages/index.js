@@ -26,9 +26,14 @@ const Lazy = ({ Component, ...props }) => (
 );
 
 // set up router
-const Content = ({ msalObj, projectDeleted }) => (
+const Content = ({ msalObj, projectDeleted, initialProject }) => (
 	<Router style={{ height: "100%" }}>
-		<Tasks path="/" msal={msalObj} projectDeleted={projectDeleted} />
+		<Tasks
+			path="/"
+			msal={msalObj}
+			projectDeleted={projectDeleted}
+			initialProj={initialProject}
+		/>
 		<Lazy
 			path="settings"
 			Component={Settings}
@@ -45,12 +50,13 @@ class Home extends React.Component {
 	state = { content: <Loading /> };
 
 	// trigger to update content if a project is created for the first time
-	projectCreated() {
+	projectCreated(project) {
 		this.setState({
 			content: (
 				<Content
 					msalObj={msal()}
 					projectDeleted={this.projectDeleted.bind(this)}
+					initialProject={project}
 				/>
 			),
 		});
