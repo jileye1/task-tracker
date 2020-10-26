@@ -12,7 +12,7 @@ export async function updateUser(user, accessToken) {
 			method: "PUT",
 			credentials: "include",
 			headers: {
-				Authorization: `Bearer ${token.accessToken}`,
+				Authorization: `Bearer ${token}`,
 			},
 			body: JSON.stringify(user),
 		})
@@ -34,7 +34,7 @@ export async function updateUser(user, accessToken) {
 	} else {
 		return msalObj
 			.acquireTokenSilent(apiRequest)
-			.then((token) => _update(user, token))
+			.then((token) => _update(user, token.accessToken))
 			.catch((error) => {
 				msalObj.acquireTokenRedirect(apiRequest);
 			});
