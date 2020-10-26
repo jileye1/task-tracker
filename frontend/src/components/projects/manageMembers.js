@@ -96,29 +96,41 @@ export default class Members extends React.Component {
 													</Icon>
 													<span className={Style.label}>Switch role</span>
 												</button>
-												{!person.admin && isLastAdmin(this.props.people) && (
+												{!person.admin && (
 													<button
 														className={`dropdown-item ${Style.action}`}
-														value={person.admin ? "demote" : "promote"}
-														onClick={
-															person.admin
-																? () => this.props.demote(person)
-																: () => this.props.promote(person)
-														}
+														value={"promote"}
+														onClick={() => this.props.promote(person)}
 													>
 														<Icon className={Style.icon}>
 															<Iconify
-																icon={person.admin ? demote : makeAdmin}
+																icon={makeAdmin}
 																width="100%"
 																height="100%"
 															/>
 														</Icon>
-														<span className={Style.label}>
-															{person.admin ? "Demote admin" : "Make admin"}
-														</span>
+														<span className={Style.label}>Make admin</span>
 													</button>
 												)}
-												{!person.admin && (
+												{person.admin &&
+													person.role !== "staff" &&
+													!isLastAdmin(this.props.people) && (
+														<button
+															className={`dropdown-item ${Style.action}`}
+															value={"demote"}
+															onClick={() => this.props.demote(person)}
+														>
+															<Icon className={Style.icon}>
+																<Iconify
+																	icon={demote}
+																	width="100%"
+																	height="100%"
+																/>
+															</Icon>
+															<span className={Style.label}>Demote admin</span>
+														</button>
+													)}
+												{userIsAdmin && !person.admin && (
 													<button
 														className={`dropdown-item ${Style.action}`}
 														value={"remove"}
