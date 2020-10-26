@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Section, Heading, Content } from "react-bulma-components";
+import { Section, Heading, Content, Button } from "react-bulma-components";
 
 // import libs
 import API from "../../api";
@@ -59,6 +59,9 @@ export default class Onboarding extends React.Component {
 					<div className={Style.button}>
 						<Create trigger={this.showCreate.bind(this)} />
 					</div>
+					<Button color="primary" onClick={() => this.props.msal.logout()}>
+						Log out
+					</Button>
 				</Section>
 				<ProjectCreator
 					show={this.state.showCreate}
