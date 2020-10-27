@@ -15,6 +15,7 @@ import close from "@iconify/icons-ic/round-close";
 import Task from "../tasks/task";
 import Timelog from "../tasks/timelog"
 
+
 import Style from "../style/taskdescription.module.sass";
 
 // Creating button to view tasks information
