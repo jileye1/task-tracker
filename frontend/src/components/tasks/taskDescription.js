@@ -68,7 +68,8 @@ export default class TaskDescription extends React.Component {
 										assignee={task.assignee}
 									></Task>
 								))} */}
-							<Timelog></Timelog>
+							<Timelog>
+							</Timelog>
 						</Section>
 					</Modal.Content>
 				</Modal>

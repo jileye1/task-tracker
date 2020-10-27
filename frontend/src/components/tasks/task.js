@@ -72,8 +72,6 @@ export default({
 		</Card.Content>
 		<Card.Footer>
 			<TaskDescription>
-				{task.timelog}
-				{task.assignee}
 			</TaskDescription>
 		</Card.Footer>
 	</Card>
