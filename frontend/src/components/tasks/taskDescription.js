@@ -13,9 +13,9 @@ import { Icon as Iconify } from "@iconify/react";
 import close from "@iconify/icons-ic/round-close";
 
 import Task from "../tasks/task";
+import Timelog from "../tasks/timelog"
 
 import Style from "../style/taskdescription.module.sass";
-import task from "../tasks/task";
 
 // Creating button to view tasks information
 export default class TaskDescription extends React.Component {
@@ -61,13 +61,14 @@ export default class TaskDescription extends React.Component {
 									</Button>
 								</Columns.Column>
 							</Columns>
-							{this.props.tasks &&
+							{/* {this.props.tasks &&
 								this.props.tasks.map((task) => (
 									<Task
 										timelog={task.timelog}
 										assignee={task.assignee}
 									></Task>
-								))}
+								))} */}
+							<Timelog></Timelog>
 						</Section>
 					</Modal.Content>
 				</Modal>
