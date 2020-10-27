@@ -1,8 +1,11 @@
 import React from "react";
 
-import { Card, Content, Button, Section, Modal, Columns } from "react-bulma-components";
+import { Card, Content, Button, Section, Modal, Columns, Heading, Icon, Form } from "react-bulma-components";
+import { Icon as Iconify } from "@iconify/react";
+import close from "@iconify/icons-ic/round-close";
 
 import TimelogTable from "../tasks/timelogTable"
+import Style from "../style/taskdescription.module.sass";
 
 
 export default class TimeLog extends React.Component {
@@ -47,8 +50,8 @@ export default class TimeLog extends React.Component {
 						<Card.Footer.Item>
 							<Button
 								fullwidth
-								// className={Style.button}
-								// color="white"
+								className={Style.button}
+								color="white"
 								onClick={this.open}
 							>
 								<span>Add Log</span>
@@ -63,13 +66,16 @@ export default class TimeLog extends React.Component {
 									onClose={this.close}
 								>
 									<Modal.Content>
-										<Section>
+										<Section className={Style.popup}>
 											<Columns>
-												{/* <Columns.Column>
-													<Heading>More Info...</Heading>
-												</Columns.Column> */}
+												<Columns.Column>
+													<Heading>Add a log</Heading>
+												</Columns.Column>
 												<Columns.Column narrow>
 													<Button color="danger" size="small" onClick={this.close}>
+														<Icon>
+															<Iconify icon={close} height="100%" width="100%" />
+														</Icon>
 													</Button>
 												</Columns.Column>
 											</Columns>
@@ -80,6 +86,29 @@ export default class TimeLog extends React.Component {
 															assignee={task.assignee}
 														></Task>
 													))} */}
+											<Form.Field>
+												<Form.Label>Name</Form.Label>
+													<Form.Control>
+														<Form.Textarea
+															name="Name"
+															placeholder="Enter name"
+															value={this.state.task ? this.state.task.description : ""}
+															onChange={(e) => this._set(e)}
+														/>
+													</Form.Control>
+											</Form.Field>
+											<Form.Field>
+												<Form.Label>Time Taken</Form.Label>
+													<Form.Control>
+														<Form.Textarea
+															name="Time Taken"
+															placeholder="Enter time taken for the task"
+															value={this.state.task ? this.state.task.description : ""}
+															onChange={(e) => this._set(e)}
+															type="number"
+														/>
+													</Form.Control>
+											</Form.Field>
 										</Section>
 									</Modal.Content>
 								</Modal>
@@ -87,9 +116,8 @@ export default class TimeLog extends React.Component {
 						<Card.Footer.Item>
 						<Button
 								fullwidth
-								// className={Style.button}
-								// color="white"
-								// onClick={this.open}
+								className={Style.button}
+								color="white"
 							>
 								<span>View Graph</span>
 							</Button>
