@@ -69,6 +69,7 @@ export default({
 		<Card.Content>
 			{task.description} <br></br>
 			<p>Estimated Time: {task.estimate} hour(s)</p>
+			<p>Task Assignee: {task.assignee}</p>
 		</Card.Content>
 		<Card.Footer>
 			<TaskDescription>

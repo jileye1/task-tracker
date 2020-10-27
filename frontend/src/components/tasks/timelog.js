@@ -10,10 +10,10 @@ import Style from "../style/taskdescription.module.sass";
 
 export default class TimeLog extends React.Component {
 
-	timelog = new Array("hello");
-
 	state = {
 		show: false,
+		timelog: [],
+		task: this.props.task
 	};
 
 	open = () => this.setState({ show: true });
@@ -27,7 +27,7 @@ export default class TimeLog extends React.Component {
 		array.pop(item)
 	}
 
-	displayTimlog(array){
+	displayTimelog(array){
 		return array
 	}
 
@@ -79,21 +79,16 @@ export default class TimeLog extends React.Component {
 													</Button>
 												</Columns.Column>
 											</Columns>
-												{/* {this.props.tasks &&
-													this.props.tasks.map((task) => (
-														<Task
-															timelog={task.timelog}
-															assignee={task.assignee}
-														></Task>
-													))} */}
 											<Form.Field>
 												<Form.Label>Name</Form.Label>
 													<Form.Control>
 														<Form.Textarea
 															name="Name"
 															placeholder="Enter name"
-															value={this.state.task ? this.state.task.description : ""}
-															onChange={(e) => this._set(e)}
+															// value={this.state.task ? this.state.task.description : ""}
+															// onChange={(e) => this._set(e)}
+															
+												 			//{...this.state.timelog.push(value)}
 														/>
 													</Form.Control>
 											</Form.Field>
@@ -103,8 +98,8 @@ export default class TimeLog extends React.Component {
 														<Form.Textarea
 															name="Time Taken"
 															placeholder="Enter time taken for the task"
-															value={this.state.task ? this.state.task.description : ""}
-															onChange={(e) => this._set(e)}
+															// value={this.state.task ? this.state.task.description : ""}
+															// onChange={(e) => this._set(e)}
 															type="number"
 														/>
 													</Form.Control>

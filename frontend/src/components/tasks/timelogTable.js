@@ -20,16 +20,3 @@ export default class TimeLogTable extends React.Component {
 		);
 	}
 }
-
-// export default () => (
-//     <>
-//     <Table>
-//         <thead>
-//             <tr>
-//             <th><abbr title="Assignee"></abbr></th>
-//             <th><abbr title="Time"></abbr></th>
-//             </tr>
-//         </thead>
-//     </Table>
-// </>
-// );
