@@ -13,14 +13,12 @@ import { Icon as Iconify } from "@iconify/react";
 import close from "@iconify/icons-ic/round-close";
 
 import Task from "../tasks/task";
-import Timelog from "../tasks/timelog"
-
+import Timelog from "../tasks/timelog";
 
 import Style from "../style/taskdescription.module.sass";
 
 // Creating button to view tasks information
 export default class TaskDescription extends React.Component {
-
 	state = {
 		show: false,
 	};
@@ -37,12 +35,10 @@ export default class TaskDescription extends React.Component {
 					color="white"
 					onClick={this.open}
 				>
-				<span>More Info...</span>
+					<span>More Info...</span>
 				</Button>
 				<Modal
-					show={
-						this.state.show
-					}
+					show={this.state.show}
 					closeOnBlur
 					showClose={false}
 					closeOnEsc
@@ -62,15 +58,10 @@ export default class TaskDescription extends React.Component {
 									</Button>
 								</Columns.Column>
 							</Columns>
-							{/* {this.props.tasks &&
-								this.props.tasks.map((task) => (
-									<Task
-										timelog={task.timelog}
-										assignee={task.assignee}
-									></Task>
-								))} */}
-							<Timelog>
-							</Timelog>
+							{/* {this.props.task &&
+								this.props.task.timelog &&
+								this.props.task.timelog.map((timelog) => <p>{timelog}</p>)} */}
+							<Timelog></Timelog>
 						</Section>
 					</Modal.Content>
 				</Modal>
