@@ -65,7 +65,6 @@ export default class Graphs extends React.Component {
 		});
 	}
 
-<<<<<<< HEAD
 	getTaskStatus(tasks) {
 		const completTasks = tasks.filter((task) => task.status === "done")
 			.length;
@@ -74,25 +73,18 @@ export default class Graphs extends React.Component {
 		this.setState({ complete: completTasks });
 		this.setState({ toDo: toDoTasks });
 		this.setState({ inProgress: inProgressTasks });
-=======
-	render() {
-		const active = getActive();
->>>>>>> 3b6d63b6f07f37edd4cc13186e697eeb25c2b8c5
 
 		const hasTasks =
 			this.state.tasks &&
 			this.state.tasks.filter(
 				(task) => task.status !== "backlog" || task.status !== "archived"
 			).length > 0;
+	}
 
-<<<<<<< HEAD
 	render() {
-=======
->>>>>>> 3b6d63b6f07f37edd4cc13186e697eeb25c2b8c5
 		return (
 			<Page>
 				<Section>
-<<<<<<< HEAD
 				<Container>
 							<Doughnut
 								data={[
@@ -127,35 +119,6 @@ export default class Graphs extends React.Component {
 								}}
 							/>
 						</Container>
-=======
-					<Heading>Graphs</Heading>
-					<Heading size={4}>
-						{(active && active.title) || "Untitled Project"}
-					</Heading>
-
-					{!hasTasks && (
-						<p>
-							You have no active tasks. Add or move tasks to the <b>To do</b>,{" "}
-							<b>In progress</b>, or <b>Done</b> columns to generate graphs.
-						</p>
-					)}
-
-					{hasTasks && (
-						<>
-							<Box className={Style.graph}>
-								<Heading size={5}>Task status</Heading>
-								<TaskStatus tasks={this.state.tasks} />
-							</Box>
-							<Box className={Style.graph}>
-								<Heading size={5}>Time share</Heading>
-								<TimeShare
-									tasks={this.state.tasks}
-									members={this.state.members}
-								/>
-							</Box>
-						</>
-					)}
->>>>>>> 3b6d63b6f07f37edd4cc13186e697eeb25c2b8c5
 				</Section>
 			</Page>
 		);
