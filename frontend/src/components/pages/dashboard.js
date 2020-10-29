@@ -1,6 +1,7 @@
 import React from "react";
+import { Link } from "@reach/router";
 
-import { Section, Heading, Tile } from "react-bulma-components";
+import { Section, Heading, Tile, Box, Button } from "react-bulma-components";
 
 // layout
 import Page from "../layout/page";
@@ -15,6 +16,7 @@ import Project from "../dashboard/project";
 import Tasks from "../dashboard/tasks";
 
 import Style from "./style/dashboard.module.sass";
+import Graphs from "../dashboard/graphs";
 
 export default class Dashboard extends React.Component {
 	state = {
@@ -95,9 +97,17 @@ export default class Dashboard extends React.Component {
 							<Tile kind="child">
 								<Project project={getActive()} />
 							</Tile>
+							<Tile kind="child">
+								<Graphs />
+							</Tile>
 							{isStaff && (
-								<Tile kind="child">
-									<p>Placeholder</p>
+								<Tile kind="child" notification color="info">
+									<Heading>Flags</Heading>
+									<Heading subtitle>Only visible to staff</Heading>
+									<p>
+										A summary or link to the flag management interface will be
+										added here.
+									</p>
 								</Tile>
 							)}
 						</Tile>

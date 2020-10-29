@@ -9,7 +9,7 @@ import change from "@iconify/icons-ic/baseline-swap-horiz";
 import Style from "./style/project.module.sass";
 
 export default ({ project }) => (
-	<Box className={Style.box}>
+	<Box>
 		<span>
 			<b>Project</b>
 		</span>
