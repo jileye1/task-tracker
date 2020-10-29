@@ -20,7 +20,7 @@ import TaskNotification from "../tasks/notification";
 
 // import API
 import API from "../../api";
-import { getActive } from "../../projects";
+import { getActive } from "../../lib/projects";
 
 // import uuid
 import { v4 as uuidv4 } from "uuid";

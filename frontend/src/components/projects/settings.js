@@ -15,7 +15,7 @@ import del from "@iconify/icons-ic/round-delete";
 import addMember from "@iconify/icons-ic/round-person-add";
 
 import Style from "./style/settings.module.sass";
-import { getActive, getById } from "../../projects/index";
+import { getActive, getById } from "../../lib/projects";
 
 import API from "../../api";
 

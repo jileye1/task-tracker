@@ -1,5 +1,5 @@
 import { msal, apiRequest, devOffline, config } from "./lib";
-import { getActive, clearProjectStores } from "../projects";
+import { getActive, clearProjectStores } from "../lib/projects";
 
 /**
  * Fetches all tasks associated with an input project ID.

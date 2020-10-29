@@ -4,7 +4,7 @@ import { Heading, Section, Columns } from "react-bulma-components";
 
 // import libs
 import API from "../../api";
-import { getActive, makeProject } from "../../projects";
+import { getActive, makeProject } from "../../lib/projects";
 
 // import layout and style
 import Page from "../layout/page";

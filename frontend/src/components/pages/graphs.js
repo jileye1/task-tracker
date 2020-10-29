@@ -7,7 +7,7 @@ import Page from "../layout/page";
 
 // // import API
 // import API from "../../api";
-// import { getActive } from "../../projects";
+// import { getActive } from "../../lib/projects";
 
 // class Graphs extends React.Component {
 // 	state = {

@@ -1,4 +1,4 @@
-import API from "../api";
+import API from "../../api";
 
 export function getById(id) {
 	// get from localStorage
