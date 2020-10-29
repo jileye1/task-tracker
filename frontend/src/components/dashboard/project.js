@@ -11,7 +11,7 @@ import Style from "./style/project.module.sass";
 export default ({ project }) => (
 	<Box>
 		<span>
-			<b>Project</b>
+			<b>Current Project</b>
 		</span>
 		<Heading>{project.title}</Heading>
 		<Button.Group>
