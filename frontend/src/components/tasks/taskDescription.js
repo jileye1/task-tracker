@@ -61,8 +61,8 @@ export default class TaskDescription extends React.Component {
 							{/* {this.props.task &&
 								this.props.task.timelog &&
 								this.props.task.timelog.map((timelog) => 
-								<TimelogTable>
-								</TimelogTable>)}  */}
+								<Timelog>
+								</Timelog>)}  */}
 							<Timelog>
 							</Timelog>
 						</Section>
