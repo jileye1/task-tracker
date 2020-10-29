@@ -14,6 +14,7 @@ import close from "@iconify/icons-ic/round-close";
 
 import Task from "../tasks/task";
 import Timelog from "../tasks/timelog";
+import TimelogTable from "../tasks/timelogTable"
 
 import Style from "../style/taskdescription.module.sass";
 
@@ -61,7 +62,8 @@ export default class TaskDescription extends React.Component {
 							{/* {this.props.task &&
 								this.props.task.timelog &&
 								this.props.task.timelog.map((timelog) => <p>{timelog}</p>)} */}
-							<Timelog></Timelog>
+							{/* <Timelog></Timelog> */}
+							<TimelogTable></TimelogTable>
 						</Section>
 					</Modal.Content>
 				</Modal>

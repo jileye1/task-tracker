@@ -109,7 +109,7 @@ export default class TimeLog extends React.Component {
 								</Modal>
 						</Card.Footer.Item>
 						<Card.Footer.Item>
-						<Button
+							<Button
 								fullwidth
 								className={Style.button}
 								color="white"
