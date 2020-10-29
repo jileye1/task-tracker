@@ -49,12 +49,12 @@ export function setActive() {
 
 		// set user preference
 		if (prefs) {
-			newPrefs = JSON.stringify({ ...prefs, project: project.id });
+			newPrefs = { ...prefs, project: project.id };
 		} else {
-			newPrefs = JSON.stringify({ project: project.id });
+			newPrefs = { project: project.id };
 		}
 
-		localStorage.setItem("user.prefs", newPrefs);
+		localStorage.setItem("user.prefs", JSON.stringify(newPrefs));
 	} else {
 		// remove project from prefs
 		const newPrefs = {
@@ -62,6 +62,6 @@ export function setActive() {
 			project: undefined,
 		};
 
-		localStorage.setItem("user.prefs", newPrefs);
+		localStorage.setItem("user.prefs", JSON.stringify(newPrefs));
 	}
 }
