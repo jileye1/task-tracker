@@ -129,7 +129,7 @@ export default class TimeLogTable extends React.Component {
 															name="Name"
 															placeholder="Enter name"
 															value={
-																this.state.task ? this.state.task.assignee : ""
+																this.state.task ? this.state.task.timelog.contributor : ""
 															}
 															onChange={(e) => this._set(e)}
 															type="text"
@@ -164,7 +164,7 @@ export default class TimeLogTable extends React.Component {
 															name="Time Taken"
 															placeholder="Enter time taken for the task (in hours)"
 															value={
-																this.state.task ? this.state.task.timelog : ""
+																this.state.task ? this.state.task.timelog.timetaken : ""
 															}
 															onChange={(e) => this._set(e)}
 															type="number"
