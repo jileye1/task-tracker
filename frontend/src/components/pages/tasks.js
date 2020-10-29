@@ -351,6 +351,7 @@ class Tasks extends React.Component {
 						editLog={this.editLog.bind(this)}
 						members={this.state.members}
 						hideView={this.hideTaskView.bind(this)}
+						account={this.props.msal.getAccount()}
 					/>
 					<MoveModal
 						show={this.state.showMove}

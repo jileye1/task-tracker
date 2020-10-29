@@ -115,6 +115,11 @@ export default class Viewer extends React.Component {
 	}
 
 	render() {
+		const hasAssignee = this.props.task && this.props.task.assignee;
+		const userIsAssignee =
+			this.props.task &&
+			this.props.task.assignee === this.props.account.accountIdentifier;
+
 		return (
 			<Modal
 				show={this.props.show}
@@ -137,7 +142,7 @@ export default class Viewer extends React.Component {
 									"No description."}
 							</p>
 						</Content>
-						{this.props.task && this.props.task.assignee && (
+						{hasAssignee && (
 							<>
 								<Heading size={5}>Assignee</Heading>
 								<div className={Style.assignee}>
@@ -152,11 +157,9 @@ export default class Viewer extends React.Component {
 								</div>
 							</>
 						)}
-						{this.props.task && this.props.task.assignee && (
-							<Heading size={5}>Time log</Heading>
-						)}
+						{hasAssignee && <Heading size={5}>Time log</Heading>}
 
-						{this.props.task && this.props.task.assignee && (
+						{hasAssignee && userIsAssignee && (
 							<div className={Style.formContainer}>
 								{this.state.showAddTime ? (
 									<Form.Field className={`${Style.form} has-addons`}>
@@ -196,14 +199,12 @@ export default class Viewer extends React.Component {
 							</div>
 						)}
 
-						{this.props.task &&
-							this.props.task.assignee &&
-							this.props.task.timelog && (
-								<Timelog
-									times={this.props.task && this.props.task.timelog}
-									deleter={this.deleteTime.bind(this)}
-								/>
-							)}
+						{hasAssignee && this.props.task.timelog && (
+							<Timelog
+								times={this.props.task && this.props.task.timelog}
+								deleter={this.deleteTime.bind(this)}
+							/>
+						)}
 					</Modal.Card.Body>
 					<Modal.Card.Foot>
 						<Button color="danger" onClick={this.props.hideView}>
