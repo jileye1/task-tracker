@@ -17,7 +17,7 @@ export default ({ tasks }) => (
 
 		<TaskStatus tasks={tasks} />
 
-		<Button className={Style.link} renderAs={Link} to="/tasks">
+		<Button color="primary" className={Style.link} renderAs={Link} to="/tasks">
 			<Icon>
 				<Iconify icon={tasksIcon} width="100%" height="100%" />
 			</Icon>
