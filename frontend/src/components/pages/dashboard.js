@@ -13,18 +13,48 @@ import { getTasksFromStorage } from "../../lib/tasks/get";
 // components
 import Project from "../dashboard/project";
 import Tasks from "../dashboard/tasks";
-import TaskStatus from "../dashboard/taskStatus";
 
 import Style from "./style/dashboard.module.sass";
 
 export default class Dashboard extends React.Component {
 	state = {
 		tasks: [],
+		projects: [],
 	};
 
 	componentDidMount() {
 		// get tasks
 		this.getProjectTasks();
+
+		// get projects
+		this.getProjects();
+	}
+
+	getProjects() {
+		// get projects from storage
+		const storedProjects = JSON.parse(localStorage.getItem("projects"));
+
+		// set active project
+		const active = getActive();
+
+		this.setState({
+			active: active ? active.id : "",
+		});
+
+		if (storedProjects) {
+			this.setState({
+				projects: storedProjects,
+			});
+		} else {
+			this.setState({ projects: null });
+		}
+
+		// get projects from API
+		API.fetchProjects().then((projects) =>
+			this.setState({
+				projects: projects ? projects : this.state.projects,
+			})
+		);
 	}
 
 	getProjectTasks() {
@@ -45,6 +75,17 @@ export default class Dashboard extends React.Component {
 	}
 
 	render() {
+		const currentId = this.props.msal.getAccount().accountIdentifier;
+		const isStaff = this.state.projects
+			? this.state.projects.reduce((acc, project) => {
+					const thisMember = project.members.find(
+						(member) => member.id === currentId
+					);
+
+					return acc || thisMember.role === "staff";
+			  }, false)
+			: false;
+
 		return (
 			<Page>
 				<Section>
@@ -54,13 +95,15 @@ export default class Dashboard extends React.Component {
 							<Tile kind="child">
 								<Project project={getActive()} />
 							</Tile>
-							<Tile kind="child">
-								<Tasks tasks={this.state.tasks} />
-							</Tile>
+							{isStaff && (
+								<Tile kind="child">
+									<p>Placeholder</p>
+								</Tile>
+							)}
 						</Tile>
 						<Tile kind="parent">
 							<Tile kind="child">
-								<TaskStatus tasks={this.state.tasks} />
+								<Tasks tasks={this.state.tasks} />
 							</Tile>
 						</Tile>
 					</Tile>

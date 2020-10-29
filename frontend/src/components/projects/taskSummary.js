@@ -9,8 +9,8 @@ import done from "@iconify/icons-ic/round-check";
 
 import Style from "./style/taskSummary.module.sass";
 
-export default ({ tasks, canCollapse = false }) => (
-	<div className={Style.container}>
+export default ({ tasks, canCollapse = true, center = false }) => (
+	<div className={center ? Style.center : Style.left}>
 		<div className={Style.item}>
 			<Icon className={Style.iconContainer}>
 				<Iconify icon={todo} className={Style.icon} />
