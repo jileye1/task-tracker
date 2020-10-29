@@ -1,5 +1,5 @@
 import React from "react";
-import { Doughnut } from 'react-chartjs-2';
+import { Doughnut, defaults } from 'react-chartjs-2';
 
 import { Container, Hero, Heading } from "react-bulma-components";
 
@@ -65,11 +65,23 @@ export default class Graphs extends React.Component {
 						</Heading>
 					</Container>
 					<Container>
-						<canvas id="myChart"></canvas>
-						<script src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0"></script>
-						<script>
-							var 
-						</script>
+						<Doughnut
+						data = {this.state.dummyData}
+						options = {{
+							responsive: true,
+							legend: {
+								position: 'top',
+							},
+							title: {
+								display: true,
+								text: 'Tasks remaining chart'
+							},
+							animation: {
+								animateScale: true,
+								animateRotate: true
+							}
+						}}
+						/>
 					</Container>
 				</Hero.Body>
 			</Hero>
