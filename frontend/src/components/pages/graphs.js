@@ -1,4 +1,5 @@
 import React from "react";
+import { Doughnut } from 'react-chartjs-2';
 
 import { Container, Hero, Heading } from "react-bulma-components";
 
@@ -13,7 +14,27 @@ export default class Graphs extends React.Component {
 	state = {
 		tasks: [],
 		complete: 0,
-		incomplete: 0
+		incomplete: 0,
+		dummyData: {
+			datasets: [{
+				data: [
+					2,
+					6,
+					1
+				],
+				backgroundColor: [
+					'rgba(100, 238, 79, 0.8)',
+					'rgba(249, 123, 211, 0.8)',
+					'rgba(209, 94, 247, 0.9)'
+				],
+				label: 'Tasks remaining'
+			}],
+			labels: [
+				'To Do',
+				'In Progress',
+				'Complete'
+			]
+		}
 	};
 
 	getProjectTasks() {
@@ -38,10 +59,17 @@ export default class Graphs extends React.Component {
 			<Hero color="info">
 				<Hero.Body>
 					<Container>
-						<Heading>Not implemented</Heading>
+						<Heading>Tasks Remaining</Heading>
 						<Heading subtitle size={5}>
 						The graphs page will be here when work on it begins.
 						</Heading>
+					</Container>
+					<Container>
+						<canvas id="myChart"></canvas>
+						<script src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0"></script>
+						<script>
+							var 
+						</script>
 					</Container>
 				</Hero.Body>
 			</Hero>
