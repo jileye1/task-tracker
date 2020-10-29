@@ -12,8 +12,8 @@ import { getActive } from "../../projects";
 export default class Graphs extends React.Component {
 	state = {
 		tasks: [],
-		complete: [],
-		incomplete: []
+		complete: 0,
+		incomplete: 0
 	};
 
 	getProjectTasks() {
@@ -25,6 +25,11 @@ export default class Graphs extends React.Component {
 				this.setState({ tasks: tasks });
 			} 
 		});
+	}
+
+	getTaskStatus ( tasks ) {
+		const completTasks = tasks.filter((task) => task.status === "complete").length
+		this.setState({ complete: completTasks });
 	}
 	
 	render () {
