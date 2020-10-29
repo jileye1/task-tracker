@@ -15,7 +15,10 @@ export function getActive() {
 	if (projects && projects.length > 0) {
 		if (prefs && prefs.project) {
 			// get project
-			return projects.find((project) => project.id === prefs.project);
+			const fromPrefs = projects.find(
+				(project) => project.id === prefs.project
+			);
+			if (fromPrefs && fromPrefs.id) return fromPrefs;
 		}
 
 		// no set active project: select first project in projects store
@@ -50,6 +53,14 @@ export function setActive() {
 		} else {
 			newPrefs = JSON.stringify({ project: project.id });
 		}
+
+		localStorage.setItem("user.prefs", newPrefs);
+	} else {
+		// remove project from prefs
+		const newPrefs = {
+			...prefs,
+			project: undefined,
+		};
 
 		localStorage.setItem("user.prefs", newPrefs);
 	}
