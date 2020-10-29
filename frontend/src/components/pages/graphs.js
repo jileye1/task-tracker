@@ -11,12 +11,22 @@ import { getActive } from "../../projects";
 
 export default class Graphs extends React.Component {
 	state = {
-		complete
-	}
-	getProjectTasks(){
+		tasks: [],
+		complete: [],
+		incomplete: []
+	};
+
+	getProjectTasks() {
 		const activeProj = getActive();
 		const projectId = activeProj.id;
+	
+		API.fetchTasks(projectId).then((tasks) => {
+			if (typeof tasks === "object" && tasks.length >= 0) {
+				this.setState({ tasks: tasks });
+			} 
+		});
 	}
+	
 	render () {
 		return (		
 		<Page>
