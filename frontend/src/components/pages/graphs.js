@@ -9,13 +9,12 @@ import Page from "../layout/page";
 // import API
 import API from "../../api";
 import { getActive } from "../../lib/projects";
+import { getTasksFromStorage } from "../../lib/tasks/get";
+import task from "../tasks/task";
 
 export default class Graphs extends React.Component {
 	state = {
 		tasks: [],
-		complete: 3,
-		toDo: 6,
-		inProgress: 4,
 		dummyData: {
 			datasets: [
 				{
@@ -32,30 +31,60 @@ export default class Graphs extends React.Component {
 		},
 	};
 
+	componentDidMount() {
+		this.getProjectTasks();
+	}
+
 	getProjectTasks() {
 		const activeProj = getActive();
 		const projectId = activeProj.id;
 
+		const stored = getTasksFromStorage(projectId);
+
+		if (stored) {
+			this.setState({ tasks: stored }, () => this.getTaskStatus(stored));
+		}
+
 		API.fetchTasks(projectId).then((tasks) => {
 			if (typeof tasks === "object" && tasks.length >= 0) {
-				this.setState({ tasks: tasks });
+				this.setState({ tasks: tasks }, () => this.getTaskStatus(tasks));
 			}
 		});
 	}
 
-	getTaskStatus(tasks) {
-		const completTasks = tasks.filter((task) => task.status === "done")
-			.length;
-		const toDoTasks = tasks.filter((tasks) => task.status === "toDo").length;
-		const inProgressTasks = tasks.filter((tasks) => task.status === "inProgress").length;
-		this.setState({ complete: completTasks });
-		this.setState({ toDo: toDoTasks });
-		this.setState({ inProgress: inProgressTasks });
+	getTaskStatus() {
+		let data = [0, 0, 0];
 
+		if (this.state.tasks && this.state.tasks.length > 0) {
+			const toDoTasks = this.state.tasks.filter(
+				(task) => task.status === "toDo"
+			).length;
+			const inProgressTasks = this.state.tasks.filter(
+				(task) => task.status === "inProgress"
+			).length;
+			const completeTasks = this.state.tasks.filter(
+				(task) => task.status === "done"
+			).length;
+
+			data = [toDoTasks, inProgressTasks, completeTasks];
+		}
+
+		return data;
 	}
 
 	render() {
-		this.getTaskStatus
+		const data = {
+			labels: ["To Do", "In Progress", "Done"],
+			datasets: [
+				{
+					label: "Tasks remaining",
+					data: this.getTaskStatus(),
+					backgroundColor: ["#faaf", "#feaf", "#afcf"],
+					borderWidth: 0,
+				},
+			],
+		};
+
 		return (
 			<Page>
 				<Hero color="info">
@@ -69,40 +98,25 @@ export default class Graphs extends React.Component {
 					</Hero.Body>
 				</Hero>
 				<Section>
-				<Container>
-							<Doughnut
-								data={[
-									{
-										data: [
-											this.state.toDo,
-											this.state.inProgress,
-											this.state.complete
-										],
-										backgroundColor: [
-											"rgba(100, 238, 79, 0.8)",
-											"rgba(249, 123, 211, 0.8)",
-											"rgba(209, 94, 247, 0.9)",
-										],
-										label: "Tasks remaining",
-									},
-								],
-								labels= ["To Do", "In Progress", "Done"]}
-								options={{
-									responsive: true,
-									legend: {
-										position: "top",
-									},
-									title: {
-										display: true,
-										text: "Tasks remaining chart",
-									},
-									animation: {
-										animateScale: true,
-										animateRotate: true,
-									},
-								}}
-							/>
-						</Container>
+					<Container>
+						<Doughnut
+							data={data}
+							options={{
+								responsive: true,
+								legend: {
+									position: "top",
+								},
+								title: {
+									display: true,
+									text: "Tasks remaining chart",
+								},
+								animation: {
+									animateScale: true,
+									animateRotate: true,
+								},
+							}}
+						/>
+					</Container>
 				</Section>
 			</Page>
 		);
