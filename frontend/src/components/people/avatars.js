@@ -22,10 +22,16 @@ export default class Avatars extends React.Component {
 			if (person.id === currentUser.Id) {
 				this._addPerson(currentUser);
 			} else {
-				const stored = peopleStore.find((inStore) => inStore.id === person);
+				if (peopleStore && peopleStore.length > 0) {
+					const stored = peopleStore.find((inStore) => inStore.id === person);
 
-				if (stored) this._addPerson(stored);
-				else {
+					if (stored) this._addPerson(stored);
+					else {
+						API.getUser(person.id).then((data) => {
+							if (data) this._addPerson(data);
+						});
+					}
+				} else {
 					API.getUser(person.id).then((data) => {
 						if (data) this._addPerson(data);
 					});

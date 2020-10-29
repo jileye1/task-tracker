@@ -1,7 +1,22 @@
 import get from "../parseStorage";
 import API from "../../api";
 
-export default (uuid) => {
+export const getOrFetch = (uuid) => {
+	const found = getFromStorage(uuid);
+
+	if (found) return found;
+
+	// not stored, call API
+	API.getUser(uuid);
+
+	// return request to view again later
+	return {
+		id: uuid,
+		name: "Data pending...",
+	};
+};
+
+export const getFromStorage = (uuid) => {
 	const people = get("people");
 
 	if (people && people.length > 0) {
@@ -10,12 +25,5 @@ export default (uuid) => {
 		if (found) return found;
 	}
 
-	// not stored, call API
-	API.getUser(uuid);
-
-	// return request to view again later
-	return {
-		id: uuid,
-		name: "Retrieving data, view again later.",
-	};
+	return;
 };

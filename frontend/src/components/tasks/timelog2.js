@@ -4,7 +4,7 @@ import { Table, Dropdown, Icon } from "react-bulma-components";
 
 import { Icon as Iconify } from "@iconify/react";
 
-import getDetails from "../../lib/people/getDetails";
+import { getOrFetch } from "../../lib/people/getDetails";
 import Actions from "./timelogActions";
 
 import Style from "./style/timelog.module.sass";
@@ -46,7 +46,7 @@ export default class Timelog extends React.Component {
 						this.props.times.map((entry) => (
 							<tr key={entry.id}>
 								<td>{this.formatTime(entry.ts)}</td>
-								<td>{getDetails(entry.member).name}</td>
+								<td>{getOrFetch(entry.member).name}</td>
 								<td>{entry.amount}</td>
 								<td>
 									<Actions deleter={() => this.props.deleter(entry)} />

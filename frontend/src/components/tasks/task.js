@@ -80,9 +80,11 @@ export default ({
 			</Card.Header>
 			<Card.Content>
 				<p className={Style.description}>{task.description}</p>
-				{assignee && (
-					<Person size={24} person={assignee} className={Style.person} />
-				)}
+				<Person
+					size={24}
+					person={assignee ? assignee : "unassigned"}
+					className={Style.person}
+				/>
 				<TimeSummary task={task} className={Style.summary} />
 			</Card.Content>
 			<Card.Footer>

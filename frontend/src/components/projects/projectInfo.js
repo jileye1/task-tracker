@@ -15,7 +15,7 @@ import { getActive } from "../../lib/projects";
 import Style from "./style/project.module.sass";
 
 import Avatars from "../people/avatars";
-import Summary from "./taskSummary";
+import TaskBlock from "./taskBlock";
 
 const people = [
 	{ id: 1, email: "mcro0014@student.monash.edu" },
@@ -78,7 +78,7 @@ export default class Project extends React.Component {
 					</Level.Side>
 				</Level>
 				<Avatars people={this.props.project.members} />
-				<Summary tasks={this.state.tasks} />
+				<TaskBlock tasks={this.state.tasks} />
 				<Button
 					color="light"
 					fullwidth
