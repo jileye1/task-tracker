@@ -13,9 +13,9 @@ export default class TimeLogTable extends React.Component {
 
     state = {
 		show: false,
-		timelog: ["Jason Marshall", "1"],
+		timelog: this.props.timelog,
 		task: this.props.task,
-		newTaskStatus: this.props.newTaskStatus,
+		//newTaskStatus: this.props.newTaskStatus,
 		members: this.props.members,
 	};
 
@@ -31,10 +31,10 @@ export default class TimeLogTable extends React.Component {
 				task: nextProps.task,
 			});
 		}
-		if (this.state.newTaskStatus !== nextProps.newTaskStatus) {
+		if (this.state.timelog !== nextProps.timelog) {
 			this.setState({
 				...this.state,
-				newTaskStatus: nextProps.newTaskStatus,
+				timelog: nextProps.timelog,
 			});
 		}
 		if (this.state.members !== nextProps.members) {
@@ -44,27 +44,6 @@ export default class TimeLogTable extends React.Component {
 			});
 		}
 	}
-
-	// closeDialog(shouldSave) {
-	// 	if (shouldSave) {
-	// 		// use new task status to determine if add or edit
-	// 		if (!this.state.newTaskStatus) {
-	// 			this.props.editTask(this.state.task);
-	// 		} else {
-	// 			// add status
-	// 			const status = this.state.newTaskStatus;
-
-	// 			const newTask = {
-	// 				...this.state.task,
-	// 				status: status,
-	// 			};
-
-	// 			this.props.addTask(newTask);
-	// 		}
-	// 	}
-
-	// 	this.props.hideTimelog();
-	// }
 
 	_set(event) {
 		const property = event.target.name;
