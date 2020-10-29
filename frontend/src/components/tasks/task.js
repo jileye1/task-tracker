@@ -67,7 +67,7 @@ export default({
 			</Dropdown>
 		</Card.Header>
 		<Card.Content>
-			{task.description} <br></br>
+			<p>{task.description}</p>
 			<p>Estimated Time: {task.estimate} hour(s)</p>
 			<p>Task Assignee: {task.assignee}</p>
 		</Card.Content>
