@@ -27,7 +27,7 @@ export default class Graphs extends React.Component {
 					label: "Tasks remaining",
 				},
 			],
-			labels: ["To Do", "In Progress", "Complete"],
+			labels: ["To Do", "In Progress", "Done"],
 		},
 	};
 
@@ -43,7 +43,7 @@ export default class Graphs extends React.Component {
 	}
 
 	getTaskStatus(tasks) {
-		const completTasks = tasks.filter((task) => task.status === "complete")
+		const completTasks = tasks.filter((task) => task.status === "done")
 			.length;
 		this.setState({ complete: completTasks });
 	}
