@@ -2,7 +2,7 @@ const CosmosClient = require("@azure/cosmos").CosmosClient;
 const config = require("../config");
 const jwtDecode = require("jwt-decode");
 
-module.exports = async function (context, req, projects) {
+module.exports = async function (context, req, projects, tasks) {
 	context.log("Trigger remove task request.");
 
 	const { endpoint, databaseId } = config;
@@ -14,7 +14,8 @@ module.exports = async function (context, req, projects) {
 	const client = new CosmosClient(connectionString);
 
 	const database = client.database(databaseId);
-	const container = database.container("projects");
+	const projectContainer = database.container("projects");
+	const tasksContainer = database.container("tasks");
 
 	const id = req.params.id;
 
@@ -34,9 +35,15 @@ module.exports = async function (context, req, projects) {
 		(member, index) => member.id == userId
 	);
 
-	if (userInProject || project.id === "951bc569-0981-45af-a10c-a5fc61ab72f7") {
+	if (userInProject && userInProject.admin) {
 		// authorised: do deletion
-		const result = await container.item(id, project.org).delete();
+		// purge all tasks
+		tasks.forEach((task) =>
+			tasksContainer.item(task.id, task.projectId).delete()
+		);
+
+		// delete the project
+		const result = await projectContainer.item(id, project.org).delete();
 
 		context.res = {
 			body: result.resource,
