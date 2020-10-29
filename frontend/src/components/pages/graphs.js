@@ -59,51 +59,66 @@ export default class Graphs extends React.Component {
 		}
 
 		API.fetchTasks(projectId).then((tasks) => {
-			if (typeof tasks === "object" && tasks.length >= 0) {
-				this.setState({ tasks: tasks });
+			if (tasks && tasks.length >= 0) {
+				this.setState({ tasks: tasks }, () => this.getTaskStatus(tasks));
 			}
 		});
 	}
 
-	render() {
-		const active = getActive();
+	getTaskStatus(tasks) {
+		const completTasks = tasks.filter((task) => task.status === "done")
+			.length;
+		const toDoTasks = tasks.filter((task) => task.status === "toDo").length;
+		const inProgressTasks = tasks.filter((task) => task.status === "inProgress").length;
+		this.setState({ complete: completTasks });
+		this.setState({ toDo: toDoTasks });
+		this.setState({ inProgress: inProgressTasks });
 
 		const hasTasks =
 			this.state.tasks &&
 			this.state.tasks.filter(
 				(task) => task.status !== "backlog" || task.status !== "archived"
 			).length > 0;
+	}
 
+	render() {
 		return (
 			<Page>
 				<Section>
-					<Heading>Graphs</Heading>
-					<Heading size={4}>
-						{(active && active.title) || "Untitled Project"}
-					</Heading>
-
-					{!hasTasks && (
-						<p>
-							You have no active tasks. Add or move tasks to the <b>To do</b>,{" "}
-							<b>In progress</b>, or <b>Done</b> columns to generate graphs.
-						</p>
-					)}
-
-					{hasTasks && (
-						<>
-							<Box className={Style.graph}>
-								<Heading size={5}>Task status</Heading>
-								<TaskStatus tasks={this.state.tasks} />
-							</Box>
-							<Box className={Style.graph}>
-								<Heading size={5}>Time share</Heading>
-								<TimeShare
-									tasks={this.state.tasks}
-									members={this.state.members}
-								/>
-							</Box>
-						</>
-					)}
+				<Container>
+							<Doughnut
+								data={[
+									{
+										data: [
+											this.state.toDo,
+											this.state.inProgress,
+											this.state.complete
+										],
+										backgroundColor: [
+											"rgba(100, 238, 79, 0.8)",
+											"rgba(249, 123, 211, 0.8)",
+											"rgba(209, 94, 247, 0.9)",
+										],
+										label: "Tasks remaining",
+									},
+								]}
+								labels= {["To Do", "In Progress", "Done"]}
+								options={{
+									responsive: true,
+									legend: {
+										position: "top",
+									},
+									title: {
+										display: true,
+										text: "Tasks remaining chart",
+									},
+									animation: {
+										animateScale: true,
+										animateRotate: true,
+									},
+								}}
+							/>
+						</Container>
 				</Section>
 			</Page>
 		);
