@@ -1,36 +1,86 @@
 import React from "react";
+import { Doughnut, defaults } from "react-chartjs-2";
 
 import { Container, Hero, Heading } from "react-bulma-components";
 
 // layout
 import Page from "../layout/page";
 
-// // import API
-// import API from "../../api";
-// import { getActive } from "../../lib/projects";
+// import API
+import API from "../../api";
+import { getActive } from "../../projects";
 
-// class Graphs extends React.Component {
-// 	state = {
-// 		complete
-// 	}
-// 	getProjectTasks(){
-// 		const activeProj = getActive();
-// 		const projectId = activeProj.id;
-// 	}
+export default class Graphs extends React.Component {
+	state = {
+		tasks: [],
+		complete: 0,
+		incomplete: 0,
+		dummyData: {
+			datasets: [
+				{
+					data: [2, 6, 1],
+					backgroundColor: [
+						"rgba(100, 238, 79, 0.8)",
+						"rgba(249, 123, 211, 0.8)",
+						"rgba(209, 94, 247, 0.9)",
+					],
+					label: "Tasks remaining",
+				},
+			],
+			labels: ["To Do", "In Progress", "Complete"],
+		},
+	};
 
-// }
+	getProjectTasks() {
+		const activeProj = getActive();
+		const projectId = activeProj.id;
 
-export default () => (
-	<Page>
-		<Hero color="info">
-			<Hero.Body>
-				<Container>
-					<Heading>Not implemented</Heading>
-					<Heading subtitle size={5}>
-						The graphs page will be here when work on it begins.
-					</Heading>
-				</Container>
-			</Hero.Body>
-		</Hero>
-	</Page>
-);
+		API.fetchTasks(projectId).then((tasks) => {
+			if (typeof tasks === "object" && tasks.length >= 0) {
+				this.setState({ tasks: tasks });
+			}
+		});
+	}
+
+	getTaskStatus(tasks) {
+		const completTasks = tasks.filter((task) => task.status === "complete")
+			.length;
+		this.setState({ complete: completTasks });
+	}
+
+	render() {
+		return (
+			<Page>
+				<Hero color="info">
+					<Hero.Body>
+						<Container>
+							<Heading>Tasks Remaining</Heading>
+							<Heading subtitle size={5}>
+								The graphs page will be here when work on it begins.
+							</Heading>
+						</Container>
+						<Container>
+							<Doughnut
+								data={this.state.dummyData}
+								options={{
+									responsive: true,
+									legend: {
+										position: "top",
+									},
+									title: {
+										display: true,
+										text: "Tasks remaining chart",
+									},
+									animation: {
+										animateScale: true,
+										animateRotate: true,
+									},
+								}}
+							/>
+						</Container>
+					</Hero.Body>
+				</Hero>
+			</Page>
+		);
+	}
+}
