@@ -88,6 +88,32 @@ export default class Viewer extends React.Component {
 		this.closeForm();
 	}
 
+	deleteTime(entryToDelete) {
+		// get task
+		const task = this.props.task;
+
+		// get time log
+		const timelog = task.timelog;
+
+		if (timelog) {
+			// remove this task
+			const filtered = timelog.filter((entry) => entry.id !== entryToDelete.id);
+
+			// new timelog
+			const newTimelog = filtered.length > 0 ? filtered : undefined;
+
+			// new task
+			const newTask = {
+				...task,
+				timelog: newTimelog,
+			};
+
+			// call edit
+			this.props.editLog(newTask);
+		}
+		// if no timelog: do nothing
+	}
+
 	render() {
 		return (
 			<Modal
@@ -173,7 +199,10 @@ export default class Viewer extends React.Component {
 						{this.props.task &&
 							this.props.task.assignee &&
 							this.props.task.timelog && (
-								<Timelog times={this.props.task && this.props.task.timelog} />
+								<Timelog
+									times={this.props.task && this.props.task.timelog}
+									deleter={this.deleteTime.bind(this)}
+								/>
 							)}
 					</Modal.Card.Body>
 					<Modal.Card.Foot>

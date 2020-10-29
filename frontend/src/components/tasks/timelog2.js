@@ -49,7 +49,7 @@ export default class Timelog extends React.Component {
 								<td>{getDetails(entry.member).name}</td>
 								<td>{entry.amount}</td>
 								<td>
-									<Actions />
+									<Actions deleter={() => this.props.deleter(entry)} />
 								</td>
 							</tr>
 						))}

@@ -8,12 +8,12 @@ import more from "@iconify/icons-ic/round-more-horiz";
 
 import Style from "./style/timelogActions.module.sass";
 
-export default () => (
+export default ({ deleter }) => (
 	<Dropdown className={Style.dropdown} right label={<Iconify icon={more} />}>
 		<button
 			className={`dropdown-item ${Style.action}`}
 			value="del"
-			onClick={() => console.log()}
+			onClick={deleter}
 		>
 			<Icon className={Style.icon}>
 				<Iconify icon={del} width="100%" height="100%" />
