@@ -13,7 +13,7 @@ import { Icon as Iconify } from "@iconify/react";
 import close from "@iconify/icons-ic/round-close";
 import add from "@iconify/icons-ic/round-add";
 
-import getDetails from "../../lib/people/getDetails";
+import { getOrFetch } from "../../lib/people/getDetails";
 
 import Timelog from "./timelog2";
 import Avatar from "../people/avatar";
@@ -26,10 +26,10 @@ export default class Viewer extends React.Component {
 		showAddTime: false,
 	};
 
-	getDetails(uuid) {
+	getOrFetch(uuid) {
 		return (
 			this.props.members.find((member) => member.id === uuid) ||
-			getDetails(uuid)
+			getOrFetch(uuid)
 		);
 	}
 
@@ -149,10 +149,10 @@ export default class Viewer extends React.Component {
 									<Avatar
 										size={32}
 										className={Style.avatar}
-										person={this.getDetails(this.props.task.assignee)}
+										person={this.getOrFetch(this.props.task.assignee)}
 									/>
 									<span className={Style.assigneeName}>
-										{this.getDetails(this.props.task.assignee).name}
+										{this.getOrFetch(this.props.task.assignee).name}
 									</span>
 								</div>
 							</>
