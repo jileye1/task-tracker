@@ -107,24 +107,32 @@ export default class TimeShare extends React.Component {
 			],
 		};
 
+		const blank =
+			timeShareData.datasets[0].data.reduce((acc, cur) => acc + cur, 0) === 0;
+
 		return (
-			<Doughnut
-				data={timeShareData}
-				options={{
-					responsive: true,
-					legend: {
-						position: "top",
-					},
-					title: {
-						display: true,
-						text: "Time Share",
-					},
-					animation: {
-						animateScale: true,
-						animateRotate: true,
-					},
-				}}
-			/>
+			<>
+				{blank ? (
+					<p>
+						No time logs: add time log entries to tasks to generate a time share
+						graph.
+					</p>
+				) : (
+					<Doughnut
+						data={timeShareData}
+						options={{
+							responsive: true,
+							legend: {
+								position: "top",
+							},
+							animation: {
+								animateScale: true,
+								animateRotate: true,
+							},
+						}}
+					/>
+				)}
+			</>
 		);
 	}
 }

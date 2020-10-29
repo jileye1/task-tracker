@@ -7,7 +7,11 @@ export default ({ size = 32, className, person }) => (
 		rounded
 		className={className}
 		size={size}
-		src={`https://www.gravatar.com/avatar/${md5(person.email)}?d=identicon`}
+		src={
+			person === null
+				? ""
+				: `https://www.gravatar.com/avatar/${md5(person.email)}?d=identicon`
+		}
 		alt="your photo"
 	/>
 );

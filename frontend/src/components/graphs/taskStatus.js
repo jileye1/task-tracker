@@ -42,10 +42,6 @@ export default class TimeShare extends React.Component {
 					legend: {
 						position: "top",
 					},
-					title: {
-						display: true,
-						text: "Task Status",
-					},
 					animation: {
 						animateScale: true,
 						animateRotate: true,

@@ -68,6 +68,12 @@ export default class Graphs extends React.Component {
 	render() {
 		const active = getActive();
 
+		const hasTasks =
+			this.state.tasks &&
+			this.state.tasks.filter(
+				(task) => task.status !== "backlog" || task.status !== "archived"
+			).length > 0;
+
 		return (
 			<Page>
 				<Section>
@@ -75,12 +81,29 @@ export default class Graphs extends React.Component {
 					<Heading size={4}>
 						{(active && active.title) || "Untitled Project"}
 					</Heading>
-					<Box className={Style.graph}>
-						<TaskStatus tasks={this.state.tasks} />
-					</Box>
-					<Box className={Style.graph}>
-						<TimeShare tasks={this.state.tasks} members={this.state.members} />
-					</Box>
+
+					{!hasTasks && (
+						<p>
+							You have no active tasks. Add or move tasks to the <b>To do</b>,{" "}
+							<b>In progress</b>, or <b>Done</b> columns to generate graphs.
+						</p>
+					)}
+
+					{hasTasks && (
+						<>
+							<Box className={Style.graph}>
+								<Heading size={5}>Task status</Heading>
+								<TaskStatus tasks={this.state.tasks} />
+							</Box>
+							<Box className={Style.graph}>
+								<Heading size={5}>Time share</Heading>
+								<TimeShare
+									tasks={this.state.tasks}
+									members={this.state.members}
+								/>
+							</Box>
+						</>
+					)}
 				</Section>
 			</Page>
 		);
