@@ -14,40 +14,39 @@ class Board extends React.Component {
 	}
 
 	render() {
+		const columns = [
+			{
+				title: "Backlog",
+				prop: "backlog",
+			},
+			{
+				title: "To do",
+				prop: "toDo",
+			},
+			{
+				title: "In progress",
+				prop: "inProgress",
+			},
+			{
+				title: "Done",
+				prop: "done",
+			},
+		];
+
 		return (
 			<div className={"columns is-mobile " + Style.columns}>
-				<TaskList
-					title="Backlog"
-					tasks={this.filterByStatus("backlog")}
-					editTask={this.props.editTask}
-					addTask={() => this.props.addTask("backlog")}
-					archiveTask={this.props.archiveTask}
-					moveTask={this.props.moveTask}
-				></TaskList>
-				<TaskList
-					title="To do"
-					tasks={this.filterByStatus("toDo")}
-					editTask={this.props.editTask}
-					addTask={() => this.props.addTask("toDo")}
-					archiveTask={this.props.archiveTask}
-					moveTask={this.props.moveTask}
-				></TaskList>
-				<TaskList
-					title="In progress"
-					tasks={this.filterByStatus("inProgress")}
-					editTask={this.props.editTask}
-					addTask={() => this.props.addTask("inProgress")}
-					archiveTask={this.props.archiveTask}
-					moveTask={this.props.moveTask}
-				></TaskList>
-				<TaskList
-					title="Done"
-					tasks={this.filterByStatus("done")}
-					editTask={this.props.editTask}
-					addTask={() => this.props.addTask("done")}
-					archiveTask={this.props.archiveTask}
-					moveTask={this.props.moveTask}
-				></TaskList>
+				{columns.map((column) => (
+					<TaskList
+						title={column.title}
+						key={column.prop}
+						tasks={this.filterByStatus(column.prop)}
+						editTask={this.props.editTask}
+						addTask={() => this.props.addTask(column.prop)}
+						archiveTask={this.props.archiveTask}
+						moveTask={this.props.moveTask}
+						viewTask={this.props.viewTask}
+					></TaskList>
+				))}
 			</div>
 		);
 	}

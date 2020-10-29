@@ -23,6 +23,7 @@ export default ({
 	moveTask,
 	deleteTask,
 	archived = false,
+	viewTask,
 }) => {
 	const assignee = getStorage("people").find(
 		(person) => person.id === task.assignee
@@ -85,7 +86,9 @@ export default ({
 				<TimeSummary task={task} className={Style.summary} />
 			</Card.Content>
 			<Card.Footer>
-				<TaskDescription></TaskDescription>
+				<Card.Footer.Item renderAs="a" onClick={() => viewTask(task)}>
+					More info
+				</Card.Footer.Item>
 			</Card.Footer>
 		</Card>
 	);

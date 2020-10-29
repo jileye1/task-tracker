@@ -11,10 +11,8 @@ import Archive from "../tasks/archive";
 // import layout
 import Page from "../layout/page";
 
-// Dialog for editing task
 import Editor from "../tasks/editor";
-
-// dialog for moving
+import TaskView from "../tasks/taskView";
 import MoveModal from "../tasks/move";
 
 // notification for adding/editing
@@ -35,11 +33,12 @@ class Tasks extends React.Component {
 	state = {
 		tasks: [],
 		showEditor: false,
+		showTaskView: false,
+		showMove: false,
+		showNotify: false,
 		activeTask: null,
 		editorNewTaskStatus: null,
 		members: [],
-		showMove: false,
-		showNotify: false,
 		notifyStatus: "unauthorised",
 		notifyAction: "add",
 	};
@@ -140,14 +139,14 @@ class Tasks extends React.Component {
 		});
 	}
 
-	editTask(editedTask) {
+	async editTask(editedTask) {
 		const location = this.state.tasks.findIndex(
 			(task) => task.id === editedTask.id
 		);
 
 		// api call
-		API.updateTask(editedTask).then((status) => {
-			if (status === "success")
+		return API.updateTask(editedTask).then((status) => {
+			if (status === "success") {
 				this.setState(
 					update(this.state, {
 						tasks: {
@@ -157,8 +156,26 @@ class Tasks extends React.Component {
 						},
 					})
 				);
+				return "success";
+			}
 
 			this.showNotification(status, "edit");
+			return "failed";
+		});
+	}
+
+	/**
+	 * Edits a task with an updated timelog. Calls editTask and then modifies
+	 * activeTask to update the task viewer.
+	 *
+	 * @param {Object} taskToEdit target to modify
+	 */
+	editLog(taskToEdit) {
+		// call editTask
+		this.editTask(taskToEdit).then((status) => {
+			if (status === "success") {
+				this.setState({ activeTask: taskToEdit });
+			}
 		});
 	}
 
@@ -218,6 +235,14 @@ class Tasks extends React.Component {
 		this.setState({ showEditor: true });
 	}
 
+	hideTaskView() {
+		this.setState({ showTaskView: false, activeTask: null });
+	}
+
+	showTaskView() {
+		this.setState({ showTaskView: true });
+	}
+
 	showMove() {
 		this.setState({ showMove: true });
 	}
@@ -262,6 +287,15 @@ class Tasks extends React.Component {
 		);
 	}
 
+	viewTaskButton(task) {
+		this.setState(
+			{
+				activeTask: task,
+			},
+			this.showTaskView
+		);
+	}
+
 	moveTaskButton(task) {
 		this.setState(
 			{
@@ -290,6 +324,7 @@ class Tasks extends React.Component {
 								}
 								moveTask={this.moveTaskButton.bind(this)}
 								deleteTask={this.deleteTask.bind(this)}
+								viewTask={this.viewTaskButton.bind(this)}
 							/>
 						</Columns.Column>
 					</Columns>
@@ -299,6 +334,7 @@ class Tasks extends React.Component {
 						editTask={this.editTaskButton.bind(this)}
 						archiveTask={this.archiveTask.bind(this)}
 						moveTask={this.moveTaskButton.bind(this)}
+						viewTask={this.viewTaskButton.bind(this)}
 					/>
 					<Editor
 						show={this.state.showEditor}
@@ -308,6 +344,13 @@ class Tasks extends React.Component {
 						addTask={this.addTask.bind(this)}
 						editTask={this.editTask.bind(this)}
 						hideEditor={this.hideEditor.bind(this)}
+					/>
+					<TaskView
+						show={this.state.showTaskView}
+						task={this.state.activeTask}
+						editLog={this.editLog.bind(this)}
+						members={this.state.members}
+						hideView={this.hideTaskView.bind(this)}
 					/>
 					<MoveModal
 						show={this.state.showMove}
