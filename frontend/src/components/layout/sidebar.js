@@ -10,6 +10,7 @@ import { Icon } from "react-bulma-components";
 import Logo from "../../images/logo.svg";
 
 // icons
+import home from "@iconify/icons-ic/round-home";
 import tasks from "@iconify/icons-ic/round-dashboard";
 import projects from "@iconify/icons-ic/round-group-work";
 import graphs from "@iconify/icons-ic/round-insert-chart";
@@ -47,11 +48,18 @@ export default ({ empty }) => {
 			{!empty && (
 				<>
 					<Item
-						icon={tasks}
-						label="Tasks"
+						icon={home}
+						label="Dashboard"
 						path={""}
 						location={location}
 						destination={"/"}
+					/>
+					<Item
+						icon={tasks}
+						label="Tasks"
+						path={"tasks"}
+						location={location}
+						destination={"/tasks"}
 					/>
 					<Item
 						icon={projects}

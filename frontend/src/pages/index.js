@@ -6,7 +6,7 @@ import { setActive, getActive } from "../lib/projects";
 import API from "../api";
 
 // Our components
-import Tasks from "../components/pages/tasks";
+import Dashboard from "../components/pages/dashboard";
 import Landing from "../components/pages/landing";
 import Loading from "../components/pages/loading";
 import Onboard from "../components/projects/onboard";
@@ -15,6 +15,7 @@ import Onboard from "../components/projects/onboard";
 import { msal, loginRequest } from "../auth/provider";
 
 // set up lazy components
+const Tasks = React.lazy(() => import("../components/pages/tasks"));
 const Settings = React.lazy(() => import("../components/pages/settings"));
 const Projects = React.lazy(() => import("../components/pages/projects"));
 const Graphs = React.lazy(() => import("../components/pages/graphs"));
@@ -28,8 +29,10 @@ const Lazy = ({ Component, ...props }) => (
 // set up router
 const Content = ({ msalObj, projectDeleted, initialProject }) => (
 	<Router style={{ height: "100%" }}>
-		<Tasks
-			path="/"
+		<Dashboard path="/" msal={msalObj} initialProj={initialProject} />
+		<Lazy
+			Component={Tasks}
+			path="/tasks"
 			msal={msalObj}
 			projectDeleted={projectDeleted}
 			initialProj={initialProject}
