@@ -41,12 +41,27 @@ function _projects(userInfo) {
 function _projectSync(projects) {
 	// check how many projects
 	if (projects.length > 0) {
+		// get people
+		const people = getParse("people");
+
 		projects.forEach((project) => {
 			// fetch tasks for each
-			API.fetchTasks(project.id);
+			_tasksSync(project.id);
 
 			// fetch people for each
-			projects.members.forEach((member) => API.getUser(member.id));
+			projects.members.forEach((member) => {
+				const found = people.find((person) => person.id === member.id);
+
+				if (!found) API.getUser(member.id);
+			});
 		});
 	}
+}
+
+function _tasksSync(projectId) {
+	// check tasks
+	const tasks = getParse(`${projectId}.tasks`);
+
+	if (!tasks) API.fetchTasks(projectId);
+	else API.fetchTasks(projectId);
 }
