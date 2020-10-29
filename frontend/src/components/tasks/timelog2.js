@@ -5,13 +5,13 @@ import { Table, Dropdown, Icon } from "react-bulma-components";
 import { Icon as Iconify } from "@iconify/react";
 
 import getDetails from "../../lib/people/getDetails";
+import Actions from "./timelogActions";
 
 import Style from "./style/timelog.module.sass";
 
 export default class Timelog extends React.Component {
 	formatTime(ts) {
-		// convert UNIX timestamp to ES timestamp
-		const date = new Date(ts * 1000);
+		const date = new Date(ts);
 
 		// get current date
 		const current = new Date();
@@ -42,21 +42,17 @@ export default class Timelog extends React.Component {
 					</tr>
 				</thead>
 				<tbody>
-					<tr>
-						<td>{this.formatTime(1603946437)}</td>
-						<td>{getDetails("486818a4-2e2c-44f5-835c-ed6e8ed983ef").name}</td>
-						<td>3</td>
-						<td>actions tbd</td>
-					</tr>
-					{/* {this.props.times &&
-						this.props.times.map((time) => (
-							<tr key={time.id}>
-								<td>{getDetails(time.member)}</td>
-								<td>{time.amount}</td>
-								<td>{time.ts}</td>
-								<td>actions tbd</td>
+					{this.props.times &&
+						this.props.times.map((entry) => (
+							<tr key={entry.id}>
+								<td>{this.formatTime(entry.ts)}</td>
+								<td>{getDetails(entry.member).name}</td>
+								<td>{entry.amount}</td>
+								<td>
+									<Actions />
+								</td>
 							</tr>
-						))} */}
+						))}
 				</tbody>
 			</Table>
 		);

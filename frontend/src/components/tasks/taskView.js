@@ -1,8 +1,17 @@
 import React from "react";
+import { v4 as uuidv4 } from "uuid";
 
-import { Modal, Button, Icon, Heading, Content } from "react-bulma-components";
+import {
+	Modal,
+	Button,
+	Form,
+	Icon,
+	Heading,
+	Content,
+} from "react-bulma-components";
 import { Icon as Iconify } from "@iconify/react";
 import close from "@iconify/icons-ic/round-close";
+import add from "@iconify/icons-ic/round-add";
 
 import getDetails from "../../lib/people/getDetails";
 
@@ -12,11 +21,71 @@ import Avatar from "../people/avatar";
 import Style from "./style/viewer.module.sass";
 
 export default class Viewer extends React.Component {
+	state = {
+		tlInput: "",
+		showAddTime: false,
+	};
+
 	getDetails(uuid) {
 		return (
 			this.props.members.find((member) => member.id === uuid) ||
 			getDetails(uuid)
 		);
+	}
+
+	_set(event) {
+		const property = event.target.name;
+		const value = event.target.value;
+
+		this.setState({ tlInput: value });
+	}
+
+	openForm() {
+		this.setState({ showAddTime: true });
+	}
+
+	closeForm() {
+		this.setState({ showAddTime: false, tlInput: "" });
+	}
+
+	addTime() {
+		// get time from state
+		const time = this.state.tlInput;
+
+		// get current task
+		const task = this.props.task;
+
+		// get the time log
+		const timelog = task.timelog;
+
+		// make new entry
+		const newEntry = {
+			id: uuidv4(),
+			member: task.assignee,
+			amount: time,
+			ts: new Date().getTime(),
+		};
+
+		let newTimelog;
+
+		if (timelog && timelog.length > 0) {
+			// add to start of timelog
+			newTimelog = [newEntry].concat(timelog);
+		} else {
+			// create time log with this new time
+			newTimelog = [newEntry];
+		}
+
+		const newTask = {
+			...task,
+			timelog: newTimelog,
+		};
+
+		// call an edit
+		this.props.editLog(newTask);
+
+		// close the form
+		this.closeForm();
 	}
 
 	render() {
@@ -34,10 +103,13 @@ export default class Viewer extends React.Component {
 							{this.props.task && this.props.task.title}
 						</Modal.Card.Title>
 					</Modal.Card.Head>
-					<Modal.Card.Body>
+					<Modal.Card.Body className={Style.body}>
 						<Content>
 							<h4>Description</h4>
-							<p>{this.props.task && this.props.task.description}</p>
+							<p>
+								{(this.props.task && this.props.task.description) ||
+									"No description."}
+							</p>
 						</Content>
 						{this.props.task && this.props.task.assignee && (
 							<>
@@ -54,8 +126,55 @@ export default class Viewer extends React.Component {
 								</div>
 							</>
 						)}
-						<Heading size={5}>Time log</Heading>
-						<Timelog times={this.props.task && this.props.task.timelog} />
+						{this.props.task && this.props.task.assignee && (
+							<Heading size={5}>Time log</Heading>
+						)}
+
+						{this.props.task && this.props.task.assignee && (
+							<div className={Style.formContainer}>
+								{this.state.showAddTime ? (
+									<Form.Field className={`${Style.form} has-addons`}>
+										<Form.Control>
+											<Form.Input
+												type="number"
+												placeholder="Time spent (in hours)"
+												value={this.state.tlInput || ""}
+												onChange={this._set.bind(this)}
+											/>
+										</Form.Control>
+										<Form.Control>
+											<Button onClick={this.closeForm.bind(this)}>
+												<Icon>
+													<Iconify icon={close} width="100%" height="100%" />
+												</Icon>
+												<span>Cancel</span>
+											</Button>
+										</Form.Control>
+										<Form.Control>
+											<Button color="success" onClick={this.addTime.bind(this)}>
+												<Icon>
+													<Iconify icon={add} width="100%" height="100%" />
+												</Icon>
+												<span>Add</span>
+											</Button>
+										</Form.Control>
+									</Form.Field>
+								) : (
+									<Button color="light" onClick={this.openForm.bind(this)}>
+										<Icon>
+											<Iconify icon={add} width="100%" height="100%" />
+										</Icon>
+										<span>Add time</span>
+									</Button>
+								)}
+							</div>
+						)}
+
+						{this.props.task &&
+							this.props.task.assignee &&
+							this.props.task.timelog && (
+								<Timelog times={this.props.task && this.props.task.timelog} />
+							)}
 					</Modal.Card.Body>
 					<Modal.Card.Foot>
 						<Button color="danger" onClick={this.props.hideView}>
