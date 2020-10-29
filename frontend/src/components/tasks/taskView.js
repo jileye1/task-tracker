@@ -58,10 +58,13 @@ export default class Viewer extends React.Component {
 		// get the time log
 		const timelog = task.timelog;
 
+		// get current user ID
+		const userId = this.props.account.accountIdentifier;
+
 		// make new entry
 		const newEntry = {
 			id: uuidv4(),
-			member: task.assignee,
+			member: userId,
 			amount: time,
 			ts: new Date().getTime(),
 		};
@@ -116,9 +119,6 @@ export default class Viewer extends React.Component {
 
 	render() {
 		const hasAssignee = this.props.task && this.props.task.assignee;
-		const userIsAssignee =
-			this.props.task &&
-			this.props.task.assignee === this.props.account.accountIdentifier;
 
 		return (
 			<Modal
@@ -159,7 +159,7 @@ export default class Viewer extends React.Component {
 						)}
 						{hasAssignee && <Heading size={5}>Time log</Heading>}
 
-						{hasAssignee && userIsAssignee && (
+						{hasAssignee && (
 							<div className={Style.formContainer}>
 								{this.state.showAddTime ? (
 									<Form.Field className={`${Style.form} has-addons`}>
