@@ -1,7 +1,7 @@
 import React from "react";
 import { Doughnut, defaults } from "react-chartjs-2";
 
-import { Container, Hero, Heading } from "react-bulma-components";
+import { Container, Hero, Heading, Section } from "react-bulma-components";
 
 // layout
 import Page from "../layout/page";
@@ -59,7 +59,10 @@ export default class Graphs extends React.Component {
 								The graphs page will be here when work on it begins.
 							</Heading>
 						</Container>
-						<Container>
+					</Hero.Body>
+				</Hero>
+				<Section>
+				<Container>
 							<Doughnut
 								data={this.state.dummyData}
 								options={{
@@ -78,8 +81,7 @@ export default class Graphs extends React.Component {
 								}}
 							/>
 						</Container>
-					</Hero.Body>
-				</Hero>
+				</Section>
 			</Page>
 		);
 	}
