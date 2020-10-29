@@ -1,12 +1,24 @@
 import React from "react";
 
-import { Modal, Form, Button, Icon } from "react-bulma-components";
+import { Modal, Button, Icon, Heading, Content } from "react-bulma-components";
 import { Icon as Iconify } from "@iconify/react";
 import close from "@iconify/icons-ic/round-close";
+
+import getDetails from "../../lib/people/getDetails";
+
+import Timelog from "./timelog2";
+import Avatar from "../people/avatar";
 
 import Style from "./style/viewer.module.sass";
 
 export default class Viewer extends React.Component {
+	getDetails(uuid) {
+		return (
+			this.props.members.find((member) => member.id === uuid) ||
+			getDetails(uuid)
+		);
+	}
+
 	render() {
 		return (
 			<Modal
@@ -23,7 +35,27 @@ export default class Viewer extends React.Component {
 						</Modal.Card.Title>
 					</Modal.Card.Head>
 					<Modal.Card.Body>
-						<p>{this.props.task && this.props.task.description}</p>
+						<Content>
+							<h4>Description</h4>
+							<p>{this.props.task && this.props.task.description}</p>
+						</Content>
+						{this.props.task && this.props.task.assignee && (
+							<>
+								<Heading size={5}>Assignee</Heading>
+								<div className={Style.assignee}>
+									<Avatar
+										size={32}
+										className={Style.avatar}
+										person={this.getDetails(this.props.task.assignee)}
+									/>
+									<span className={Style.assigneeName}>
+										{this.getDetails(this.props.task.assignee).name}
+									</span>
+								</div>
+							</>
+						)}
+						<Heading size={5}>Time log</Heading>
+						<Timelog times={this.props.task && this.props.task.timelog} />
 					</Modal.Card.Body>
 					<Modal.Card.Foot>
 						<Button color="danger" onClick={this.props.hideView}>
