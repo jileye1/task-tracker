@@ -37,8 +37,8 @@ export default class Graphs extends React.Component {
 		const projectId = activeProj.id;
 
 		API.fetchTasks(projectId).then((tasks) => {
-			if (typeof tasks === "object" && tasks.length >= 0) {
-				this.setState({ tasks: tasks });
+			if (tasks && tasks.length >= 0) {
+				this.setState({ tasks: tasks }, () => this.getTaskStatus(tasks));
 			}
 		});
 	}
@@ -46,8 +46,8 @@ export default class Graphs extends React.Component {
 	getTaskStatus(tasks) {
 		const completTasks = tasks.filter((task) => task.status === "done")
 			.length;
-		const toDoTasks = tasks.filter((tasks) => task.status === "toDo").length;
-		const inProgressTasks = tasks.filter((tasks) => task.status === "inProgress").length;
+		const toDoTasks = tasks.filter((task) => task.status === "toDo").length;
+		const inProgressTasks = tasks.filter((task) => task.status === "inProgress").length;
 		this.setState({ complete: completTasks });
 		this.setState({ toDo: toDoTasks });
 		this.setState({ inProgress: inProgressTasks });
@@ -55,7 +55,6 @@ export default class Graphs extends React.Component {
 	}
 
 	render() {
-		this.getTaskStatus
 		return (
 			<Page>
 				<Hero color="info">
@@ -85,8 +84,8 @@ export default class Graphs extends React.Component {
 										],
 										label: "Tasks remaining",
 									},
-								],
-								labels= ["To Do", "In Progress", "Done"]}
+								]}
+								labels= {["To Do", "In Progress", "Done"]}
 								options={{
 									responsive: true,
 									legend: {
