@@ -12,7 +12,6 @@ import move from "@iconify/icons-ic/round-swap-horiz";
 
 import getStorage from "../../lib/parseStorage";
 
-import TaskDescription from "../tasks/taskDescription";
 import TimeSummary from "./timeSummary";
 import Person from "../people/person";
 

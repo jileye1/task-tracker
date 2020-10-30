@@ -15,7 +15,7 @@ import add from "@iconify/icons-ic/round-add";
 
 import { getOrFetch } from "../../lib/people/getDetails";
 
-import Timelog from "./timelog2";
+import Timelog from "./timelog";
 import Avatar from "../people/avatar";
 
 import Style from "./style/viewer.module.sass";
