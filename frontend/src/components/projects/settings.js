@@ -4,6 +4,7 @@ import {
 	Section,
 	Heading,
 	Dropdown,
+	Form,
 	Icon,
 	Button,
 	Level,
@@ -526,47 +527,38 @@ export default class ProjectSettings extends React.Component {
 			<Section id="project">
 				<Heading size={4}>Project</Heading>
 				<Heading size={5}>Current Project</Heading>
-				<Level className="is-mobile">
-					<Level.Side align="left">
-						<Level.Item>
-							<Dropdown
-								className={Style.dropdown}
-								value={this.state.activeId}
-								onChange={this.onProjectChange.bind(this)}
-							>
-								{this.state.projects.map((project) => (
-									<Dropdown.Item
-										renderAs="a"
-										value={project.id}
-										key={project.id}
-									>
-										{project.title || "Untitled Project"}
-									</Dropdown.Item>
-								))}
-							</Dropdown>
-						</Level.Item>
-						{isAdmin && (
-							<>
-								<Level.Item>
-									<Button color="info" onClick={this.showEditor.bind(this)}>
-										<Icon>
-											<Iconify icon={edit} width="100%" height="100%" />
-										</Icon>
-										<span>Edit title</span>
-									</Button>
-								</Level.Item>
-								<Level.Item>
-									<Button color="danger" onClick={this.showConfirm.bind(this)}>
-										<Icon>
-											<Iconify icon={del} width="100%" height="100%" />
-										</Icon>
-										<span>Delete</span>
-									</Button>
-								</Level.Item>
-							</>
-						)}
-					</Level.Side>
-				</Level>
+
+				<Form.Field className="has-addons">
+					<Form.Control>
+						<Form.Select
+							name="active"
+							value={this.state.activeId}
+							onChange={this.onProjectChange.bind(this)}
+						>
+							{this.state.projects.map((project) => (
+								<option key={project.id} value={project.id}>
+									{project.title}
+								</option>
+							))}
+						</Form.Select>
+					</Form.Control>
+					<Form.Control>
+						<Button color="info" onClick={this.showEditor.bind(this)}>
+							<Icon>
+								<Iconify icon={edit} width="100%" height="100%" />
+							</Icon>
+							<span>Edit title</span>
+						</Button>
+					</Form.Control>
+					<Form.Control>
+						<Button color="danger" onClick={this.showConfirm.bind(this)}>
+							<Icon>
+								<Iconify icon={del} width="100%" height="100%" />
+							</Icon>
+							<span>Delete</span>
+						</Button>
+					</Form.Control>
+				</Form.Field>
 
 				<Heading size={5}>Members</Heading>
 
