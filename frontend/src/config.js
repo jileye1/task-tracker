@@ -28,6 +28,7 @@ module.exports = {
 		getProjects: "projects",
 		user: "user",
 		project: "project",
+		leaveProject: "project/leave",
 	},
 	dummyProjectId: "951bc569-0981-45af-a10c-a5fc61ab72f7",
 	dummyProjectData: {

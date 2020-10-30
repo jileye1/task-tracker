@@ -154,6 +154,29 @@ export async function deleteProject(
 	return getToken(msal(), refreshTrigger, _delete);
 }
 
+export async function leaveProject(
+	projectToLeave,
+	accessToken = null,
+	refreshTrigger = null
+) {
+	async function _leave(token) {
+		return fetch(
+			`${config.apiUrl}/${config.endpoints.leaveProject}?projectId=${projectToLeave.id}`,
+			{
+				method: "POST",
+				credentials: "include",
+				headers: {
+					Authorization: `Bearer ${token.accessToken}`,
+				},
+			}
+		);
+	}
+
+	if (accessToken && accessToken.accessToken) return _leave(accessToken);
+
+	return getToken(msal(), refreshTrigger, _leave);
+}
+
 function storeProject(projectToStore) {
 	// get projects
 	const projects = JSON.parse(localStorage.getItem("projects"));
