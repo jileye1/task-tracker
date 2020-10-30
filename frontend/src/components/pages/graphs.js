@@ -1,7 +1,6 @@
 import React from "react";
-import { Doughnut, defaults } from "react-chartjs-2";
 
-import { Box, Heading, Section } from "react-bulma-components";
+import { Box, Heading, Section, Columns } from "react-bulma-components";
 
 // layout
 import Page from "../layout/page";
@@ -94,9 +93,6 @@ export default class Graphs extends React.Component {
 			<Page>
 				<Section>
 					<Heading>Graphs</Heading>
-					<Heading size={4}>
-						{(active && active.title) || "Untitled Project"}
-					</Heading>
 
 					{!hasTasks && (
 						<p>
@@ -106,19 +102,23 @@ export default class Graphs extends React.Component {
 					)}
 
 					{hasTasks && (
-						<>
-							<Box className={Style.graph}>
-								<Heading size={5}>Task status</Heading>
-								<TaskStatus tasks={this.state.tasks} />
-							</Box>
-							<Box className={Style.graph}>
-								<Heading size={5}>Time share</Heading>
-								<TimeShare
-									tasks={this.state.tasks}
-									members={this.state.members}
-								/>
-							</Box>
-						</>
+						<Columns>
+							<Columns.Column narrow>
+								<Box className={Style.graph}>
+									<Heading size={5}>Task status</Heading>
+									<TaskStatus tasks={this.state.tasks} />
+								</Box>
+							</Columns.Column>
+							<Columns.Column narrow>
+								<Box className={Style.graph}>
+									<Heading size={5}>Time share</Heading>
+									<TimeShare
+										tasks={this.state.tasks}
+										members={this.state.members}
+									/>
+								</Box>
+							</Columns.Column>
+						</Columns>
 					)}
 				</Section>
 			</Page>
