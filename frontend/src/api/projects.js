@@ -1,5 +1,5 @@
 import { setActive } from "../lib/projects";
-import { msal, apiRequest, devOffline, config } from "./lib";
+import { msal, apiRequest, devOffline, config, getToken } from "./lib";
 
 /**
  * Fetches all projects for a certain user.
@@ -7,9 +7,13 @@ import { msal, apiRequest, devOffline, config } from "./lib";
  * @param {String} id user's UUID for whom to fetch tasks. Will get it from MSAL otherwise.
  * @param {Object} accessToken MSAL access token for API. Prevents duplicate token fetch.
  */
-export async function fetchProjects(id = null, accessToken = null) {
+export async function fetchProjects(
+	id = null,
+	accessToken = null,
+	refreshTrigger = null
+) {
 	// gets actual tasks
-	async function _get(token, userId) {
+	async function _get(token) {
 		return fetch(
 			`${config.apiUrl}/${config.endpoints.getProjects}?userId=${userId}`,
 			{
@@ -48,22 +52,24 @@ export async function fetchProjects(id = null, accessToken = null) {
 	// get user info
 	const userId = id ? id : msal().getAccount().accountIdentifier;
 
-	if (accessToken && accessToken.accessToken) return _get(accessToken, userId);
+	if (accessToken && accessToken.accessToken) return _get(accessToken);
 
-	return msal()
-		.acquireTokenSilent(apiRequest)
-		.then((token) => _get(token, userId))
-		.catch((error) => {
-			msal().acquireTokenRedirect(apiRequest);
-			return null;
-		});
+	return getToken(msal(), refreshTrigger, _get);
 }
 
-export async function createProject(projectToCreate) {
-	return updateProject(projectToCreate);
+export async function createProject(
+	projectToCreate,
+	accessToken = null,
+	refreshTrigger = null
+) {
+	return updateProject(projectToCreate, accessToken, refreshTrigger);
 }
 
-export async function updateProject(projectToUpdate) {
+export async function updateProject(
+	projectToUpdate,
+	accessToken = null,
+	refreshTrigger = null
+) {
 	async function _update(token) {
 		// get data
 		return fetch(
@@ -100,17 +106,16 @@ export async function updateProject(projectToUpdate) {
 			.catch((_) => devOffline());
 	}
 
-	return msal()
-		.acquireTokenSilent(apiRequest)
-		.then((token) => _update(token))
-		.catch((error) => {
-			// get via redirect
-			msal().acquireTokenRedirect(apiRequest);
-			return null;
-		});
+	if (accessToken && accessToken.accessToken) return _update(accessToken);
+
+	return getToken(msal(), refreshTrigger, _update);
 }
 
-export async function deleteProject(projectToDelete) {
+export async function deleteProject(
+	projectToDelete,
+	accessToken = null,
+	refreshTrigger = null
+) {
 	async function _delete(token) {
 		return fetch(
 			`${config.apiUrl}/${config.endpoints.project}/${projectToDelete.id}?projectId=${projectToDelete.id}`,
@@ -144,14 +149,9 @@ export async function deleteProject(projectToDelete) {
 			.catch((_) => devOffline());
 	}
 
-	return msal()
-		.acquireTokenSilent(apiRequest)
-		.then((token) => _delete(token))
-		.catch((error) => {
-			// get via redirect
-			msal().acquireTokenRedirect(apiRequest);
-			return null;
-		});
+	if (accessToken && accessToken.accessToken) return _delete(accessToken);
+
+	return getToken(msal(), refreshTrigger, _delete);
 }
 
 function storeProject(projectToStore) {

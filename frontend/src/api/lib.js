@@ -14,4 +14,16 @@ function devOffline() {
 	return "blocked";
 }
 
+// handles token retrieval
+export async function getToken(msal, refreshTrigger, callback) {
+	return msal
+		.acquireTokenSilent(apiRequest)
+		.then((token) => callback(token))
+		.catch((error) => {
+			if (typeof refreshTrigger === "function") refreshTrigger();
+			msal.acquireTokenRedirect(apiRequest);
+			return null;
+		});
+}
+
 export { config, msal, apiRequest, devOffline };

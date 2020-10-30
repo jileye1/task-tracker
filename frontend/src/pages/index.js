@@ -27,13 +27,20 @@ const Lazy = ({ Component, ...props }) => (
 );
 
 // set up router
-const Content = ({ msalObj, projectDeleted, initialProject, accessToken }) => (
+const Content = ({
+	msalObj,
+	projectDeleted,
+	initialProject,
+	accessToken,
+	refreshTrigger,
+}) => (
 	<Router style={{ height: "100%" }}>
 		<Dashboard
 			path="/"
 			msal={msalObj}
 			initialProj={initialProject}
 			accessToken={accessToken}
+			refreshTrigger={refreshTrigger}
 		/>
 		<Lazy
 			Component={Tasks}
@@ -42,6 +49,7 @@ const Content = ({ msalObj, projectDeleted, initialProject, accessToken }) => (
 			projectDeleted={projectDeleted}
 			initialProj={initialProject}
 			accessToken={accessToken}
+			refreshTrigger={refreshTrigger}
 		/>
 		<Lazy
 			path="settings"
@@ -50,14 +58,21 @@ const Content = ({ msalObj, projectDeleted, initialProject, accessToken }) => (
 			account={msalObj.getAccount()}
 			projectDeleted={projectDeleted}
 			accessToken={accessToken}
+			refreshTrigger={refreshTrigger}
 		/>
 		<Lazy
 			path="projects"
 			Component={Projects}
 			msal={msalObj}
 			accessToken={accessToken}
+			refreshTrigger={refreshTrigger}
 		/>
-		<Lazy path="graphs" Component={Graphs} accessToken={accessToken} />
+		<Lazy
+			path="graphs"
+			Component={Graphs}
+			accessToken={accessToken}
+			refreshTrigger={refreshTrigger}
+		/>
 	</Router>
 );
 
@@ -88,6 +103,7 @@ class Home extends React.Component {
 					<Content
 						msalObj={msal()}
 						projectDeleted={this.projectDeleted.bind(this)}
+						refreshTrigger={this.refreshTrigger.bind(this)}
 					/>
 				),
 			});
@@ -97,6 +113,7 @@ class Home extends React.Component {
 					<Onboard
 						msal={msal()}
 						projectTrigger={this.projectCreated.bind(this)}
+						refreshTrigger={this.refreshTrigger.bind(this)}
 					/>
 				),
 			});
@@ -115,6 +132,9 @@ class Home extends React.Component {
 				.acquireTokenSilent(apiRequest)
 				.then((token) => this.initialFetch(msalObj, token))
 				.catch((error) => {
+					this.setState({
+						content: <Loading />,
+					});
 					msalObj.acquireTokenRedirect(apiRequest);
 				});
 		} else {
@@ -158,6 +178,7 @@ class Home extends React.Component {
 						msalObj={msalObj}
 						projectDeleted={this.projectDeleted.bind(this)}
 						accessToken={accessToken}
+						refreshTrigger={this.refreshTrigger.bind(this)}
 					/>
 				),
 			});
@@ -180,6 +201,7 @@ class Home extends React.Component {
 								msalObj={msalObj}
 								projectDeleted={this.projectDeleted.bind(this)}
 								accessToken={accessToken}
+								refreshTrigger={this.refreshTrigger.bind(this)}
 							/>
 						),
 					});
@@ -191,12 +213,22 @@ class Home extends React.Component {
 								msal={msalObj}
 								projectTrigger={this.projectCreated.bind(this)}
 								accessToken={accessToken}
+								refreshTrigger={this.refreshTrigger.bind(this)}
 							/>
 						),
 					});
 				}
 			});
 		}
+	}
+
+	/**
+	 * Launched when MSAL requires a token refresh
+	 */
+	refreshTrigger() {
+		this.setState({
+			content: <Loading sidebar />,
+		});
 	}
 
 	render() {

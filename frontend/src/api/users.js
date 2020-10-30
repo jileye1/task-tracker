@@ -1,4 +1,4 @@
-import { msal, apiRequest, devOffline, config } from "./lib";
+import { msal, apiRequest, devOffline, config, getToken } from "./lib";
 
 /**
  * Updates user's info in the user database.
@@ -6,8 +6,12 @@ import { msal, apiRequest, devOffline, config } from "./lib";
  * @param {Object} user a user's information as gathered from MSAL
  * @param {Object} accessToken MSAL access token - can be undefined if not in an MSAL context
  */
-export async function updateUser(user, accessToken = null) {
-	async function _update(user, token) {
+export async function updateUser(
+	user,
+	accessToken = null,
+	refreshTrigger = null
+) {
+	async function _update(token) {
 		return fetch(`${config.apiUrl}/${config.endpoints.user}/${user.id}`, {
 			method: "PUT",
 			credentials: "include",
@@ -25,18 +29,10 @@ export async function updateUser(user, accessToken = null) {
 			.catch((error) => devOffline());
 	}
 
-	// call API
-	const msalObj = msal();
-
 	// check if token
-	if (accessToken && accessToken.accessToken) return _update(user, accessToken);
+	if (accessToken && accessToken.accessToken) return _update(accessToken);
 
-	return msalObj
-		.acquireTokenSilent(apiRequest)
-		.then((token) => _update(user, token.accessToken))
-		.catch((error) => {
-			msalObj.acquireTokenRedirect(apiRequest);
-		});
+	return getToken(msal(), refreshTrigger, _update);
 }
 
 /**
@@ -45,7 +41,7 @@ export async function updateUser(user, accessToken = null) {
  * @param {*} id UUIDv4 which points to a user
  * @returns undefined if error or no user, user object if a user is found
  */
-export async function getUser(id, accessToken = null) {
+export async function getUser(id, accessToken = null, refreshTrigger = null) {
 	async function _get(token) {
 		return fetch(`${config.apiUrl}/${config.endpoints.user}/${id}`, {
 			method: "GET",
@@ -88,14 +84,7 @@ export async function getUser(id, accessToken = null) {
 	// call API
 	if (accessToken && accessToken.accessToken) _get(accessToken);
 
-	const msalObj = msal();
-
-	return msalObj
-		.acquireTokenSilent(apiRequest)
-		.then((token) => _get(token))
-		.catch((error) => {
-			msalObj.acquireTokenRedirect(apiRequest);
-		});
+	return getToken(msal(), refreshTrigger, _get);
 }
 
 /**
@@ -104,7 +93,11 @@ export async function getUser(id, accessToken = null) {
  * @param {String} email a **single** email for a registed user
  * @returns undefined if not found, a user object if found
  */
-export async function getUserByEmail(email, accessToken = null) {
+export async function getUserByEmail(
+	email,
+	accessToken = null,
+	refreshTrigger = null
+) {
 	async function _get(token) {
 		return fetch(`${config.apiUrl}/${config.endpoints.user}?email=${email}`, {
 			method: "GET",
@@ -162,12 +155,5 @@ export async function getUserByEmail(email, accessToken = null) {
 	// call API
 	if (accessToken && accessToken.accessToken) _get(accessToken);
 
-	const msalObj = msal();
-
-	return msalObj
-		.acquireTokenSilent(apiRequest)
-		.then((token) => _get(token))
-		.catch((error) => {
-			msalObj.acquireTokenRedirect(apiRequest);
-		});
+	return getToken(msal(), refreshTrigger, _get);
 }
