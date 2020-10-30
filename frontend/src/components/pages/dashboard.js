@@ -101,9 +101,11 @@ export default class Dashboard extends React.Component {
 								<Graphs />
 							</Tile>
 							{isStaff && (
-								<Tile kind="child" notification color="info">
-									<Heading>Flags</Heading>
-									<Heading subtitle>Only visible to staff</Heading>
+								<Tile kind="child" notification color="light">
+									<Heading size={4}>Flags</Heading>
+									<Heading size={5} subtitle>
+										Only visible to staff
+									</Heading>
 									<p>
 										A summary or link to the flag management interface will be
 										added here.
