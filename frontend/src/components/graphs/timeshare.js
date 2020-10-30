@@ -20,8 +20,8 @@ export default class TimeShare extends React.Component {
 	colours(amount) {
 		// gradient to get colours from
 		const gradient = {
-			0: [203, 102, 124, 1],
-			100: [187, 68, 170, 1],
+			0: [187, 68, 170, 1],
+			100: [50, 152, 220, 1],
 		};
 
 		//Get a sorted array of the gradient keys
