@@ -119,7 +119,7 @@ export default class Graphs extends React.Component {
 							</Columns.Column>
 							<Columns.Column narrow>
 								<Box className={Style.graph}>
-									<Heading size={5}>Time share (hours)</Heading>
+									<Heading size={5}>Time share</Heading>
 									<TimeShare
 										tasks={this.state.tasks}
 										members={this.state.members}
