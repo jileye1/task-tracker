@@ -18,26 +18,27 @@ export default class Avatars extends React.Component {
 		// get current user
 		const currentUser = JSON.parse(localStorage.getItem("user.info"));
 
-		this.props.people.forEach((person, index) => {
-			if (person.id === currentUser.Id) {
-				this._addPerson(currentUser);
-			} else {
-				if (peopleStore && peopleStore.length > 0) {
-					const stored = peopleStore.find((inStore) => inStore.id === person);
+		if (this.props.people && this.props.people.length > 0)
+			this.props.people.forEach((person, index) => {
+				if (person && currentUser && person.id === currentUser.Id) {
+					this._addPerson(currentUser);
+				} else {
+					if (peopleStore && peopleStore.length > 0) {
+						const stored = peopleStore.find((inStore) => inStore.id === person);
 
-					if (stored) this._addPerson(stored);
-					else {
+						if (stored) this._addPerson(stored);
+						else {
+							API.getUser(person.id).then((data) => {
+								if (data) this._addPerson(data);
+							});
+						}
+					} else {
 						API.getUser(person.id).then((data) => {
 							if (data) this._addPerson(data);
 						});
 					}
-				} else {
-					API.getUser(person.id).then((data) => {
-						if (data) this._addPerson(data);
-					});
 				}
-			}
-		});
+			});
 	}
 
 	_addPerson(newPerson) {
