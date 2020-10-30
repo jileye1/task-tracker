@@ -1,3 +1,4 @@
+import { setActive } from "../lib/projects";
 import { msal, apiRequest, devOffline, config } from "./lib";
 
 // projects
@@ -174,6 +175,8 @@ function purgeProject(projectToPurge) {
 	// get projects
 	const projects = JSON.parse(localStorage.getItem("projects"));
 
+	const prefs = JSON.parse(localStorage.getItem("user.prefs"));
+
 	if (projects && projects.length > 0) {
 		// filter
 		const newProjects = projects.filter(
@@ -183,4 +186,17 @@ function purgeProject(projectToPurge) {
 		// store
 		localStorage.setItem("projects", JSON.stringify(newProjects));
 	}
+
+	// purge prefs
+	if (prefs && prefs.project === projectToPurge.id) {
+		localStorage.setItem(
+			"user.prefs",
+			JSON.stringify({ ...prefs, project: undefined })
+		);
+
+		setActive();
+	}
+
+	// purge tasks
+	localStorage.removeItem(`${projectToPurge.id}.tasks`);
 }
