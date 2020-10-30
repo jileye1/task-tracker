@@ -113,6 +113,7 @@ export default class Graphs extends React.Component {
 										center
 										tasks={this.state.tasks}
 										className={Style.tasks}
+										canCollapse={false}
 									/>
 								</Box>
 							</Columns.Column>

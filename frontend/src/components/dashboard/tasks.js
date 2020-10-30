@@ -13,9 +13,9 @@ import TaskStatus from "../graphs/taskStatus";
 export default ({ tasks }) => (
 	<Box className={Style.box}>
 		<Heading size={4}>Tasks</Heading>
-		<Summary tasks={tasks} center />
 
 		<TaskStatus tasks={tasks} />
+		<Summary className={Style.tasks} tasks={tasks} center canCollapse={false} />
 
 		<Button color="primary" className={Style.link} renderAs={Link} to="/tasks">
 			<Icon>
