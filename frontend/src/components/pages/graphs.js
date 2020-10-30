@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Box, Heading, Section, Columns } from "react-bulma-components";
+import { Box, Heading, Section, Columns, Table } from "react-bulma-components";
 
 // layout
 import Page from "../layout/page";
@@ -14,6 +14,8 @@ import { getFromStorage } from "../../lib/people/getDetails";
 // components
 import TimeShare from "../graphs/timeshare";
 import TaskStatus from "../graphs/taskStatus";
+import Summary from "../projects/taskSummary";
+import Person from "../people/person";
 
 import Style from "./style/graphs.module.sass";
 
@@ -107,14 +109,20 @@ export default class Graphs extends React.Component {
 								<Box className={Style.graph}>
 									<Heading size={5}>Task status</Heading>
 									<TaskStatus tasks={this.state.tasks} />
+									<Summary
+										center
+										tasks={this.state.tasks}
+										className={Style.tasks}
+									/>
 								</Box>
 							</Columns.Column>
 							<Columns.Column narrow>
 								<Box className={Style.graph}>
-									<Heading size={5}>Time share</Heading>
+									<Heading size={5}>Time share (hours)</Heading>
 									<TimeShare
 										tasks={this.state.tasks}
 										members={this.state.members}
+										data
 									/>
 								</Box>
 							</Columns.Column>

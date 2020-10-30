@@ -1,6 +1,11 @@
 import React from "react";
 import { Doughnut } from "react-chartjs-2";
 
+import { Table } from "react-bulma-components";
+import Person from "../people/person";
+
+import Style from "./style/timeshare.module.sass";
+
 export default class TimeShare extends React.Component {
 	/**
 	 * Generates colours based on a gradient pallette.
@@ -63,7 +68,7 @@ export default class TimeShare extends React.Component {
 		return chartColors;
 	}
 
-	getTimeShare() {
+	getTimeShare(indexed = false) {
 		// get tasks
 		const tasks = this.props.tasks;
 
@@ -87,18 +92,21 @@ export default class TimeShare extends React.Component {
 			});
 
 			// make an array
-			return Object.values(tallies);
+			return indexed ? tallies : Object.values(tallies);
 		}
 	}
 
 	render() {
+		const memberTimes = this.getTimeShare(true);
+		const memberTimesArray = this.getTimeShare(false);
+
 		const timeShareData = {
 			labels: this.props.members
 				? this.props.members.map((member) => member.name || "Unknown")
 				: [],
 			datasets: [
 				{
-					data: this.getTimeShare(),
+					data: memberTimesArray,
 					backgroundColor: this.colours(
 						this.props.members && this.props.members.length
 					),
@@ -118,19 +126,50 @@ export default class TimeShare extends React.Component {
 						graph.
 					</p>
 				) : (
-					<Doughnut
-						data={timeShareData}
-						options={{
-							responsive: true,
-							legend: {
-								position: "top",
-							},
-							animation: {
-								animateScale: true,
-								animateRotate: true,
-							},
-						}}
-					/>
+					<>
+						<Doughnut
+							data={timeShareData}
+							options={{
+								responsive: true,
+								legend: {
+									position: "top",
+								},
+								animation: {
+									animateScale: true,
+									animateRotate: true,
+								},
+							}}
+						/>
+						{this.props.data &&
+							this.props.members &&
+							this.props.members.length > 0 && (
+								<Table className={Style.table}>
+									<thead>
+										<th>Member</th>
+										<th>
+											<abbr title="Time in hours">Time</abbr>
+										</th>
+									</thead>
+									<tbody>
+										{this.props.members.map((member) => {
+											const time = memberTimes[member.id];
+											return (
+												<tr>
+													<td>
+														<Person
+															size={24}
+															person={member}
+															className={Style.person}
+														/>
+													</td>
+													<td>{time}</td>
+												</tr>
+											);
+										})}
+									</tbody>
+								</Table>
+							)}
+					</>
 				)}
 			</>
 		);
