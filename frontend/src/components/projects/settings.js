@@ -167,7 +167,11 @@ export default class ProjectSettings extends React.Component {
 	}
 
 	updateProject(projectToUpdate) {
-		API.updateProject(projectToUpdate).then((status) => {
+		API.updateProject(
+			projectToUpdate,
+			this.props.accessToken,
+			this.props.refreshTrigger
+		).then((status) => {
 			if (status === "success") {
 				// replace project in state
 				const index = this.state.projects.findIndex(
@@ -199,7 +203,11 @@ export default class ProjectSettings extends React.Component {
 	deleteProject() {
 		const projectToDelete = this.state.active;
 
-		API.deleteProject(projectToDelete).then((status) => {
+		API.deleteProject(
+			projectToDelete,
+			this.props.accessToken,
+			this.props.refreshTrigger
+		).then((status) => {
 			if (status === "success") {
 				// remove project from state
 				const newProjects = this.state.projects.filter(
@@ -230,7 +238,11 @@ export default class ProjectSettings extends React.Component {
 	}
 
 	addMember(email) {
-		API.getUserByEmail(email).then((user) => {
+		API.getUserByEmail(
+			email,
+			this.props.accessToken,
+			this.props.refreshTrigger
+		).then((user) => {
 			// if a user object
 			if (typeof user === "object" && user.id) {
 				// add user to active project
