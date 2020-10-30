@@ -34,20 +34,31 @@ export default class TimeShare extends React.Component {
 			],
 		};
 
+		const noActiveTasks =
+			this.getTaskStatus().reduce((acc, value) => acc + value, 0) === 0;
+
 		return (
-			<Doughnut
-				data={taskStatusData}
-				options={{
-					responsive: true,
-					legend: {
-						position: "top",
-					},
-					animation: {
-						animateScale: true,
-						animateRotate: true,
-					},
-				}}
-			/>
+			<>
+				{noActiveTasks ? (
+					<p className="has-text-centered">
+						<b>No active tasks.</b>
+					</p>
+				) : (
+					<Doughnut
+						data={taskStatusData}
+						options={{
+							responsive: true,
+							legend: {
+								position: "top",
+							},
+							animation: {
+								animateScale: true,
+								animateRotate: true,
+							},
+						}}
+					/>
+				)}
+			</>
 		);
 	}
 }
