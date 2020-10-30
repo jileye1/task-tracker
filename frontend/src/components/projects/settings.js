@@ -63,9 +63,9 @@ export default class ProjectSettings extends React.Component {
 					this.getMembers();
 				}
 			);
+		} else {
+			this.getMembers();
 		}
-
-		this.getMembers();
 	}
 
 	getMembers() {
