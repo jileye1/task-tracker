@@ -462,7 +462,13 @@ export default class ProjectSettings extends React.Component {
 	leaveProject() {
 		const lastAdmin = this.getAdminCount() <= 1;
 
-		if (!lastAdmin)
+		const thisMember =
+			this.state.active.members &&
+			this.state.active.members.find(
+				(member) => this.props.currentAccount.accountIdentifier === member.id
+			);
+
+		if (!lastAdmin || !thisMember.admin)
 			API.leaveProject(
 				this.state.active,
 				this.props.accessToken,
