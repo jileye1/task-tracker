@@ -9,6 +9,7 @@ export default ({ show, status, action }) => {
 		create: "created",
 		update: "updated",
 		delete: "deleted",
+		leave: "left",
 	};
 
 	const options = {
@@ -36,6 +37,11 @@ export default ({ show, status, action }) => {
 		lastAdmin: {
 			colour: "warning",
 			message: "You must have at least one admin.",
+		},
+		lastAdminLeave: {
+			colour: "warning",
+			message:
+				"You can't leave the project without an admin. Make someone else an admin then try leaving again.",
 		},
 	};
 

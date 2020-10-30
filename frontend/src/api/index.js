@@ -11,6 +11,7 @@ import {
 	createProject,
 	updateProject,
 	deleteProject,
+	leaveProject,
 } from "./projects";
 
 // users
@@ -28,4 +29,5 @@ export default {
 	createProject,
 	updateProject,
 	deleteProject,
+	leaveProject,
 };

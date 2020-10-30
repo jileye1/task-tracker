@@ -13,6 +13,7 @@ import { Icon as Iconify } from "@iconify/react";
 import edit from "@iconify/icons-ic/round-edit";
 import del from "@iconify/icons-ic/round-delete";
 import addMember from "@iconify/icons-ic/round-person-add";
+import leave from "@iconify/icons-ic/round-log-out";
 
 import Style from "./style/settings.module.sass";
 import { getActive, getById } from "../../lib/projects";
@@ -442,6 +443,41 @@ export default class ProjectSettings extends React.Component {
 		this.updateProject(newProject);
 	}
 
+	leaveProject() {
+		const lastAdmin = this.getAdminCount() <= 1;
+
+		if (!lastAdmin)
+			API.leaveProject(
+				this.state.active,
+				this.props.accessToken,
+				this.props.refreshTrigger
+			).then((status) => {
+				if (status === "success") {
+					// remove project from state
+					const newProjects = this.state.projects.filter(
+						(project) => project.id !== this.state.active.id
+					);
+
+					if (newProjects.length <= 0) {
+						this.props.projectDeleted();
+					} else {
+						this.setState(
+							{
+								projects: newProjects,
+								activeId: getActive().id,
+								active: getActive(),
+								members: [],
+							},
+							this.getMembers
+						);
+					}
+				}
+
+				this.showNotification(status, "leave");
+			});
+		else this.showNotification("lastAdminLeave");
+	}
+
 	showNotification(status, action) {
 		this.setState({
 			showNotify: true,
@@ -458,11 +494,21 @@ export default class ProjectSettings extends React.Component {
 		}, 4000);
 	}
 
+	getAdminCount() {
+		if (this.state.active && this.state.active.members) {
+			return this.state.active.members.reduce(
+				(acc, member) => (member.admin ? acc + 1 : acc),
+				0
+			);
+		} else return 0;
+	}
+
 	render() {
 		const thisMember = this.state.active.members.find(
 			(member) => this.props.currentAccount.accountIdentifier === member.id
 		);
 		const isAdmin = thisMember.admin;
+		const isLastAdmin = this.getAdminCount() <= 1;
 
 		return (
 			<Section id="project">
@@ -490,7 +536,7 @@ export default class ProjectSettings extends React.Component {
 						{isAdmin && (
 							<>
 								<Level.Item>
-									<Button color="primary" onClick={this.showEditor.bind(this)}>
+									<Button color="info" onClick={this.showEditor.bind(this)}>
 										<Icon>
 											<Iconify icon={edit} width="100%" height="100%" />
 										</Icon>
@@ -521,18 +567,25 @@ export default class ProjectSettings extends React.Component {
 					currentAccount={this.props.currentAccount}
 				/>
 
-				{isAdmin && (
-					<Button
-						color="light"
-						className={Style.addButton}
-						onClick={this.showAdd.bind(this)}
-					>
-						<Icon>
-							<Iconify icon={addMember} width="100%" height="100%" />
-						</Icon>
-						<span>Add member</span>
-					</Button>
-				)}
+				<Button.Group>
+					{isAdmin && (
+						<Button color="success" onClick={this.showAdd.bind(this)}>
+							<Icon>
+								<Iconify icon={addMember} width="100%" height="100%" />
+							</Icon>
+							<span>Add member</span>
+						</Button>
+					)}
+
+					{(!isAdmin || (isAdmin && !isLastAdmin)) && (
+						<Button color="danger" onClick={this.leaveProject.bind(this)}>
+							<Icon>
+								<Iconify icon={leave} width="100%" height="100%" />
+							</Icon>
+							<span>Leave project</span>
+						</Button>
+					)}
+				</Button.Group>
 
 				<Editor
 					show={this.state.showEditor}

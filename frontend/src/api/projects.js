@@ -169,7 +169,19 @@ export async function leaveProject(
 					Authorization: `Bearer ${token.accessToken}`,
 				},
 			}
-		);
+		)
+			.then((res) => {
+				if (res.status === 500)
+					console.error(`API encountered an error: ${res.body}`);
+				if (res.status === 200) {
+					purgeProject(projectToLeave);
+					return "success";
+				}
+				if (res.status === 404) return "notfound";
+
+				return "unexpected";
+			})
+			.catch((_) => devOffline());
 	}
 
 	if (accessToken && accessToken.accessToken) return _leave(accessToken);

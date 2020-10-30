@@ -98,6 +98,8 @@ export default class Settings extends React.Component {
 					<ProjectSettings
 						currentAccount={this.props.account}
 						projectDeleted={this.props.projectDeleted}
+						accessToken={this.props.accessToken}
+						refreshTrigger={this.props.refreshTrigger}
 					/>
 				)}
 			</Page>
