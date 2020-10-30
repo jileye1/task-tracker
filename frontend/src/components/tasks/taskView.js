@@ -49,8 +49,8 @@ export default class Viewer extends React.Component {
 	}
 
 	addTime() {
-		// get time from state
-		const time = this.state.tlInput;
+		// get time from state: make it non-negative
+		const time = Math.abs(this.state.tlInput);
 
 		// get current task
 		const task = this.props.task;
