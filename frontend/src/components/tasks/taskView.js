@@ -35,7 +35,9 @@ export default class Viewer extends React.Component {
 
 	_set(event) {
 		const property = event.target.name;
-		const value = event.target.value;
+		let value = event.target.value;
+
+		if (Number(value) < 0) value = Math.abs(value);
 
 		this.setState({ tlInput: value });
 	}
@@ -169,6 +171,7 @@ export default class Viewer extends React.Component {
 												placeholder="Time spent (in hours)"
 												value={this.state.tlInput || ""}
 												onChange={this._set.bind(this)}
+												min="0"
 											/>
 										</Form.Control>
 										<Form.Control>

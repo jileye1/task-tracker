@@ -64,11 +64,14 @@ class Editor extends React.Component {
 
 	_set(event) {
 		const property = event.target.name;
-		const value = event.target.value;
+		let value = event.target.value;
+
+		if (property === "estimate" && Number(value) < 0)
+			value = Math.abs(Number(value));
 
 		const newTask = {
 			...this.state.task,
-			[property]: value,
+			[property]: String(value),
 		};
 
 		this.setState({ task: newTask });
@@ -118,6 +121,7 @@ class Editor extends React.Component {
 									value={this.state.task ? this.state.task.estimate : ""}
 									onChange={(e) => this._set(e)}
 									type="number"
+									min="0"
 								/>
 							</Form.Control>
 						</Form.Field>
