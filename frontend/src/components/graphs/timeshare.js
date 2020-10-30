@@ -146,9 +146,7 @@ export default class TimeShare extends React.Component {
 								<Table className={Style.table}>
 									<thead>
 										<th>Member</th>
-										<th>
-											<abbr title="Time in hours">Time</abbr>
-										</th>
+										<th>Time</th>
 									</thead>
 									<tbody>
 										{this.props.members.map((member) => {
@@ -162,7 +160,7 @@ export default class TimeShare extends React.Component {
 															className={Style.person}
 														/>
 													</td>
-													<td>{time}</td>
+													<td>{`${time} hour${time === 1 ? "" : "s"}`}</td>
 												</tr>
 											);
 										})}
