@@ -16,10 +16,7 @@ module.exports = async function (context, req, projects) {
 				(member, index) => member.id === userId
 			);
 
-			if (
-				userInProject ||
-				project.id === "951bc569-0981-45af-a10c-a5fc61ab72f7"
-			) {
+			if (userInProject) {
 				// access granted
 				context.bindings.taskDocument = JSON.stringify(task);
 
