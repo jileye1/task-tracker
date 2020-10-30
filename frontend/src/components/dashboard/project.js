@@ -15,13 +15,13 @@ export default ({ project }) => (
 		</span>
 		<Heading>{project.title}</Heading>
 		<Button.Group>
-			<Button renderAs={Link} to="/projects">
+			<Button renderAs={Link} to="/projects" color="primary">
 				<Icon>
 					<Iconify icon={change} width="100%" height="100%" />
 				</Icon>
 				<span>Switch project</span>
 			</Button>
-			<Button renderAs={Link} to="/settings">
+			<Button renderAs={Link} to="/settings" color="primary">
 				<Icon>
 					<Iconify icon={settings} width="100%" height="100%" />
 				</Icon>
