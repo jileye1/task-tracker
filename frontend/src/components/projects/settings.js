@@ -542,22 +542,26 @@ export default class ProjectSettings extends React.Component {
 							))}
 						</Form.Select>
 					</Form.Control>
-					<Form.Control>
-						<Button color="info" onClick={this.showEditor.bind(this)}>
-							<Icon>
-								<Iconify icon={edit} width="100%" height="100%" />
-							</Icon>
-							<span>Edit title</span>
-						</Button>
-					</Form.Control>
-					<Form.Control>
-						<Button color="danger" onClick={this.showConfirm.bind(this)}>
-							<Icon>
-								<Iconify icon={del} width="100%" height="100%" />
-							</Icon>
-							<span>Delete</span>
-						</Button>
-					</Form.Control>
+					{isAdmin && (
+						<>
+							<Form.Control>
+								<Button color="info" onClick={this.showEditor.bind(this)}>
+									<Icon>
+										<Iconify icon={edit} width="100%" height="100%" />
+									</Icon>
+									<span>Edit title</span>
+								</Button>
+							</Form.Control>
+							<Form.Control>
+								<Button color="danger" onClick={this.showConfirm.bind(this)}>
+									<Icon>
+										<Iconify icon={del} width="100%" height="100%" />
+									</Icon>
+									<span>Delete</span>
+								</Button>
+							</Form.Control>
+						</>
+					)}
 				</Form.Field>
 
 				<Heading size={5}>Members</Heading>
