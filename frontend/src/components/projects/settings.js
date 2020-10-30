@@ -75,25 +75,36 @@ export default class ProjectSettings extends React.Component {
 		// get current user
 		const currentUser = JSON.parse(localStorage.getItem("user.info"));
 
-		this.state.active.members.forEach((person) => {
-			if (currentUser && person.id === currentUser.Id) {
-				this._addPerson({
-					...currentUser,
-					admin: person.admin,
-					role: person.role,
-				});
-			} else {
-				if (peopleStore && peopleStore.length > 0) {
-					const stored = peopleStore.find(
-						(inStore) => inStore.id === person.id
-					);
+		if (this.state.active.members)
+			this.state.active.members.forEach((person) => {
+				if (currentUser && person.id === currentUser.Id) {
+					this._addPerson({
+						...currentUser,
+						admin: person.admin,
+						role: person.role,
+					});
+				} else {
+					if (peopleStore && peopleStore.length > 0) {
+						const stored = peopleStore.find(
+							(inStore) => inStore.id === person.id
+						);
 
-					if (stored) {
-						this._addPerson({
-							...stored,
-							admin: person.admin,
-							role: person.role,
-						});
+						if (stored) {
+							this._addPerson({
+								...stored,
+								admin: person.admin,
+								role: person.role,
+							});
+						} else {
+							API.getUser(person.id).then((data) => {
+								if (data)
+									this._addPerson({
+										...data,
+										admin: person.admin,
+										role: person.role,
+									});
+							});
+						}
 					} else {
 						API.getUser(person.id).then((data) => {
 							if (data)
@@ -104,18 +115,8 @@ export default class ProjectSettings extends React.Component {
 								});
 						});
 					}
-				} else {
-					API.getUser(person.id).then((data) => {
-						if (data)
-							this._addPerson({
-								...data,
-								admin: person.admin,
-								role: person.role,
-							});
-					});
 				}
-			}
-		});
+			});
 	}
 
 	_addPerson(newMember) {
@@ -156,11 +157,13 @@ export default class ProjectSettings extends React.Component {
 		this.setState({ showAdd: false, newMemberEmail: "" });
 	}
 
-	onProjectChange(selectedProject) {
+	onProjectChange(event) {
+		const value = event.target.value;
+
 		this.setState(
 			{
-				activeId: selectedProject,
-				active: getById(selectedProject),
+				activeId: value,
+				active: getById(value),
 				members: [],
 			},
 			this.getMembers
@@ -517,10 +520,12 @@ export default class ProjectSettings extends React.Component {
 	}
 
 	render() {
-		const thisMember = this.state.active.members.find(
-			(member) => this.props.currentAccount.accountIdentifier === member.id
-		);
-		const isAdmin = thisMember.admin;
+		const thisMember =
+			this.state.active.members &&
+			this.state.active.members.find(
+				(member) => this.props.currentAccount.accountIdentifier === member.id
+			);
+		const isAdmin = thisMember ? thisMember.admin : false;
 		const isLastAdmin = this.getAdminCount() <= 1;
 
 		return (
@@ -537,7 +542,7 @@ export default class ProjectSettings extends React.Component {
 						>
 							{this.state.projects.map((project) => (
 								<option key={project.id} value={project.id}>
-									{project.title}
+									{project.title || "Untitled Project"}
 								</option>
 							))}
 						</Form.Select>
