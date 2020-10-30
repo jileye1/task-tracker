@@ -526,7 +526,7 @@ export default class ProjectSettings extends React.Component {
 			<Section id="project">
 				<Heading size={4}>Project</Heading>
 				<Heading size={5}>Current Project</Heading>
-				<Level>
+				<Level className="is-mobile">
 					<Level.Side align="left">
 						<Level.Item>
 							<Dropdown
