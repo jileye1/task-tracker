@@ -1,0 +1,34 @@
+{
+	"bindings": [
+		{
+			"authLevel": "anonymous",
+			"type": "httpTrigger",
+			"direction": "in",
+			"name": "req",
+			"methods": ["PUT"],
+			"route": "project/{id}"
+		},
+		{
+			"type": "http",
+			"direction": "out",
+			"name": "res"
+		},
+		{
+			"type": "cosmosDB",
+			"direction": "in",
+			"name": "projects",
+			"ConnectionStringSetting": "fit2101ro",
+			"databaseName": "fit2101",
+			"collectionName": "projects",
+			"sqlQuery": "SELECT * FROM c WHERE c.id = {id}"
+		},
+		{
+			"name": "projectDocument",
+			"type": "cosmosDB",
+			"databaseName": "fit2101",
+			"collectionName": "projects",
+			"connectionStringSetting": "fit2101rw",
+			"direction": "out"
+		}
+	]
+}

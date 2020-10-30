@@ -6,12 +6,21 @@
 			"direction": "in",
 			"name": "req",
 			"methods": ["PUT"],
-			"route": "task"
+			"route": "task/{id}"
 		},
 		{
 			"type": "http",
 			"direction": "out",
 			"name": "res"
+		},
+		{
+			"type": "cosmosDB",
+			"direction": "in",
+			"name": "projects",
+			"ConnectionStringSetting": "fit2101ro",
+			"databaseName": "fit2101",
+			"collectionName": "projects",
+			"sqlQuery": "SELECT * FROM c WHERE c.id = {projectId}"
 		},
 		{
 			"name": "taskDocument",

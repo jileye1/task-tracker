@@ -11,7 +11,7 @@ class Editor extends React.Component {
 	state = {
 		task: this.props.task,
 		newTaskStatus: this.props.newTaskStatus,
-		members: this.props.members
+		members: this.props.members,
 	};
 
 	componentWillReceiveProps(nextProps) {
@@ -41,7 +41,10 @@ class Editor extends React.Component {
 		if (shouldSave) {
 			// use new task status to determine if add or edit
 			if (!this.state.newTaskStatus) {
-				this.props.editTask(this.state.task);
+				this.props.editTask({
+					...this.state.task,
+					estimate: Math.abs(this.state.task.estimate),
+				});
 			} else {
 				// add status
 				const status = this.state.newTaskStatus;
@@ -49,6 +52,7 @@ class Editor extends React.Component {
 				const newTask = {
 					...this.state.task,
 					status: status,
+					estimate: Math.abs(this.state.task.estimate),
 				};
 
 				this.props.addTask(newTask);
@@ -60,11 +64,14 @@ class Editor extends React.Component {
 
 	_set(event) {
 		const property = event.target.name;
-		const value = event.target.value;
+		let value = event.target.value;
+
+		if (property === "estimate" && Number(value) < 0)
+			value = Math.abs(Number(value));
 
 		const newTask = {
 			...this.state.task,
-			[property]: value,
+			[property]: String(value),
 		};
 
 		this.setState({ task: newTask });
@@ -94,36 +101,53 @@ class Editor extends React.Component {
 						</Modal.Card.Title>
 					</Modal.Card.Head>
 					<Modal.Card.Body>
-						<div>
-							<Form.Field>
-								<Form.Label>Description</Form.Label>
-								<Form.Control>
-									<Form.Textarea
-										name="description"
-										placeholder="Enter description"
-										value={this.state.task ? this.state.task.description : ""}
-										onChange={(e) => this._set(e)}
-									/>
-								</Form.Control>
-							</Form.Field>
-						</div>
-						<div>
-							<Form.Field>
-								<Form.Label>Assignee</Form.Label>
-									<Form.Control>
-										<Form.Select name="assignee" onChange={(e) => this._set(e)}>
-												{this.state.members.length > 0
-													? this.state.members.map((member) => (
-														<option
-														key={member.id}
-														value={member.id}>
-														{member.id}</option>
-													))
-													: null}
-										</Form.Select>
-									</Form.Control>
-							</Form.Field>
-						</div>
+						<Form.Field>
+							<Form.Label>Description</Form.Label>
+							<Form.Control>
+								<Form.Textarea
+									name="description"
+									placeholder="Enter description"
+									value={this.state.task ? this.state.task.description : ""}
+									onChange={(e) => this._set(e)}
+								/>
+							</Form.Control>
+						</Form.Field>
+						<Form.Field>
+							<Form.Label>Time Estimate</Form.Label>
+							<Form.Control>
+								<Form.Input
+									name="estimate"
+									placeholder="How long will this task take to do (in hours)?"
+									value={this.state.task ? this.state.task.estimate : ""}
+									onChange={(e) => this._set(e)}
+									type="number"
+									min="0"
+								/>
+							</Form.Control>
+						</Form.Field>
+						<Form.Field>
+							<Form.Label>Assignee</Form.Label>
+							<Form.Control>
+								<Form.Select
+									name="assignee"
+									value={
+										this.state.task
+											? this.state.task.assignee || "unassigned"
+											: "unassigned"
+									}
+									onChange={(e) => this._set(e)}
+								>
+									<option value={"unassigned"}>Unassigned</option>
+									{this.state.members.length > 0
+										? this.state.members.map((member) => (
+												<option key={member.id} value={member.id}>
+													{member.name}
+												</option>
+										  ))
+										: null}
+								</Form.Select>
+							</Form.Control>
+						</Form.Field>
 					</Modal.Card.Body>
 					<Modal.Card.Foot>
 						<Button color="danger" onClick={() => this.closeDialog(false)}>

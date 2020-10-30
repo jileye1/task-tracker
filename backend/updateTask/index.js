@@ -1,14 +1,44 @@
-module.exports = async function (context, req) {
+const jwtDecode = require("jwt-decode");
+
+module.exports = async function (context, req, projects) {
 	try {
-		const task = req.body;
+		if (projects) {
+			const project = projects[0];
+			const task = req.body;
 
-		context.bindings.taskDocument = JSON.stringify(task);
+			// get user info
+			const jwt = String(req.headers.authorization).split(" ")[1];
+			const token = jwtDecode(jwt);
+			const userId = token.sub;
 
-		context.res = {
-			body: `Added task ${task.id} to project ${task.projectId}`,
-		};
+			// check if user is a member
+			const userInProject = project.members.find(
+				(member, index) => member.id === userId
+			);
 
-		context.done();
+			if (userInProject) {
+				// access granted
+				context.bindings.taskDocument = JSON.stringify(task);
+
+				context.res = {
+					body: `Added task ${task.id} to project ${task.projectId}`,
+				};
+
+				context.done();
+			} else {
+				context.res = {
+					status: 403,
+					body: "You do not have access to this project.",
+				};
+			}
+		} else {
+			context.res = {
+				status: 400,
+				body: "Project ID is either not in the query or erroneous.",
+			};
+
+			context.done();
+		}
 	} catch (err) {
 		context.res = {
 			status: 500,

@@ -75,7 +75,7 @@ export default class MoveModal extends React.Component {
 								fullwidth
 								className={Style.button}
 								size="large"
-								color={this.statusMatch(destination.name) ? "white" : "info"}
+								color={this.statusMatch(destination.name) ? "white" : "light"}
 								disabled={this.statusMatch(destination.name)}
 								onClick={() => this.move(destination.name)}
 								key={destination.name}

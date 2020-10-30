@@ -1,17 +1,18 @@
 .notification
 	display: block
 	position: fixed
-	top: 1rem
+	top: -9rem
 	left: 50%
-	transform: translate(-50%, 0)
+	transform: translate(-50%, 10rem)
 	width: calc(100% - 2rem)
 	max-width: 30rem
 	padding: 0
 	overflow: hidden
 	z-index: 999
+	transition: transform .5s
 
 	.content
 		border-radius: 0
 
 .hidden
-	display: none
+	transform: translate(-50%, 0)

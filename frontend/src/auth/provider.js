@@ -35,28 +35,6 @@ const authCallback = (msalObj) => (error, response) => {
 						scopes: config.auth.apiScopes,
 					});
 				});
-		} else if (response.tokenType === "access_token") {
-			// get access token
-			const token = response.accessToken;
-
-			// check if we need to update
-			const mustUpdate = JSON.parse(localStorage.getItem("user.info.update"));
-
-			if (mustUpdate && token) {
-				// get user data from MSAL
-				const user = {
-					id: msalObj.getAccount().accountIdentifier,
-					name: msalObj.getAccount().name,
-					email: msalObj.getAccount().idToken.emails[0],
-				};
-
-				// call API
-				API.updateUser(user, token).then((res) => {
-					if (res === "success") {
-						localStorage.setItem("user.info.update", "false");
-					}
-				});
-			}
 		}
 	}
 };

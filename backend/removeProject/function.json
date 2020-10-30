@@ -1,0 +1,35 @@
+{
+	"bindings": [
+		{
+			"authLevel": "anonymous",
+			"type": "httpTrigger",
+			"direction": "in",
+			"name": "req",
+			"methods": ["delete"],
+			"route": "project/{id}"
+		},
+		{
+			"type": "http",
+			"direction": "out",
+			"name": "res"
+		},
+		{
+			"name": "projects",
+			"type": "cosmosDB",
+			"databaseName": "fit2101",
+			"collectionName": "projects",
+			"connectionStringSetting": "fit2101ro",
+			"direction": "in",
+			"sqlQuery": "SELECT * FROM c WHERE c.id = {projectId}"
+		},
+		{
+			"name": "tasks",
+			"type": "cosmosDB",
+			"databaseName": "fit2101",
+			"collectionName": "tasks",
+			"connectionStringSetting": "fit2101ro",
+			"direction": "in",
+			"sqlQuery": "SELECT * FROM c WHERE c.projectId = {projectId}"
+		}
+	]
+}

@@ -1,4 +1,5 @@
-import { msal, apiRequest, devOffline, config } from "./lib";
+import { msal, apiRequest, devOffline, config, getToken } from "./lib";
+import { getActive, clearProjectStores } from "../lib/projects";
 
 /**
  * Fetches all tasks associated with an input project ID.
@@ -6,8 +7,13 @@ import { msal, apiRequest, devOffline, config } from "./lib";
  * Will return null if unauthorised, the project doesn't exist, etc.
  *
  * @param {String} projectId UUID for the project to fetch from
+ * @param {Object} accessToken MSAL API access - optional
  */
-async function fetchTasks(projectId) {
+async function fetchTasks(
+	projectId,
+	accessToken = null,
+	refreshTrigger = null
+) {
 	/**
 	 * Private function to actually perform a fetch after getting an access token
 	 *
@@ -38,10 +44,20 @@ async function fetchTasks(projectId) {
 					// return nothing
 					return null;
 				}
+				if (res.status === 404) {
+					// deleted project - clear storage
+					clearProjectStores(projectId);
+
+					// pass notifier
+					return "deleted";
+				}
 
 				return res.json();
 			})
 			.then((data) => {
+				if (data === null) return null;
+				if (data === "deleted") return "deleted";
+
 				// store to localStorage
 				localStorage.setItem(`${projectId}.tasks`, JSON.stringify(data));
 
@@ -51,16 +67,10 @@ async function fetchTasks(projectId) {
 			.catch((error) => devOffline());
 	}
 
-	// acquire token silently: i.e. get the token if we have one already
-	// this will fail over to going through a redirect flow if no token is present
-	// we can't chain an API action during a redirect as it will be interrupted
-	return msal()
-		.acquireTokenSilent(apiRequest)
-		.then((token) => _get(token))
-		.catch((error) => {
-			// get via redirect
-			return msal().acquireTokenRedirect(apiRequest);
-		});
+	// shortcut if we have accessToken
+	if (accessToken && accessToken.accessToken) return _get(accessToken);
+
+	return getToken(msal(), refreshTrigger, _get);
 }
 
 /**
@@ -69,10 +79,9 @@ async function fetchTasks(projectId) {
  *
  * @param {Object} taskToAdd produced from editor dialogue; a minimal task
  */
-async function addTask(taskToAdd) {
+async function addTask(taskToAdd, accessToken = null, refreshTrigger = null) {
 	// get project ID
-	const prefs = JSON.parse(localStorage.getItem("user.prefs"));
-	const projectId = prefs ? prefs.projectId : config.dummyProjectId;
+	const projectId = getActive().id;
 
 	// finalise task
 	const newTask = {
@@ -81,7 +90,7 @@ async function addTask(taskToAdd) {
 	};
 
 	// call an update
-	return updateTask(newTask);
+	return updateTask(newTask, accessToken, refreshTrigger);
 }
 
 /**
@@ -90,17 +99,23 @@ async function addTask(taskToAdd) {
  *
  * @param {Object} taskToUpdate a task object to update or add
  */
-async function updateTask(taskToUpdate) {
-	async function _update(token, task) {
-		// get data
-		return fetch(`${config.apiUrl}/${config.endpoints.tasks}`, {
-			method: "PUT",
-			credentials: "include",
-			body: JSON.stringify(task),
-			headers: {
-				Authorization: `Bearer ${token.accessToken}`,
-			},
-		})
+async function updateTask(
+	taskToUpdate,
+	accessToken = null,
+	refreshTrigger = null
+) {
+	async function _update(token) {
+		return fetch(
+			`${config.apiUrl}/${config.endpoints.task}/${taskToUpdate.id}?projectId=${taskToUpdate.projectId}`,
+			{
+				method: "PUT",
+				credentials: "include",
+				body: JSON.stringify(taskToUpdate),
+				headers: {
+					Authorization: `Bearer ${token.accessToken}`,
+				},
+			}
+		)
 			.then((res) => {
 				// log server failures
 				if (res.status === 500) {
@@ -112,7 +127,7 @@ async function updateTask(taskToUpdate) {
 				}
 				if (res.status === 200) {
 					// store task
-					storeTask(task);
+					storeTask(taskToUpdate);
 
 					return "success";
 				}
@@ -124,23 +139,20 @@ async function updateTask(taskToUpdate) {
 			.catch((_) => devOffline());
 	}
 
-	// acquire token silently: i.e. get the token if we have one already
-	// this will fail over to going through a redirect flow if no token is present
-	// we can't chain an API action during a redirect as it will be interrupted
-	return msal()
-		.acquireTokenSilent(apiRequest)
-		.then((token) => _update(token, taskToUpdate))
-		.catch((error) => {
-			// get via redirect
-			msal().acquireTokenRedirect(apiRequest);
-			return null;
-		});
+	if (accessToken && accessToken.accessToken)
+		return _update(accessToken, taskToUpdate);
+
+	return getToken(msal(), refreshTrigger, _update);
 }
 
-async function removeTask(taskToRemove) {
+async function removeTask(
+	taskToRemove,
+	accessToken = null,
+	refreshTrigger = null
+) {
 	async function _delete(token, task) {
 		return fetch(
-			`${config.apiUrl}/${config.endpoints.tasks}?id=${task.id}&projectId=${task.projectId}`,
+			`${config.apiUrl}/${config.endpoints.task}/${task.id}?projectId=${task.projectId}`,
 			{
 				method: "DELETE",
 				credentials: "include",
@@ -172,17 +184,10 @@ async function removeTask(taskToRemove) {
 			.catch((_) => devOffline());
 	}
 
-	// acquire token silently: i.e. get the token if we have one already
-	// this will fail over to going through a redirect flow if no token is present
-	// we can't chain an API action during a redirect as it will be interrupted
-	return msal()
-		.acquireTokenSilent(apiRequest)
-		.then((token) => _delete(token, taskToRemove))
-		.catch((error) => {
-			// get via redirect
-			msal().acquireTokenRedirect(apiRequest);
-			return null;
-		});
+	if (accessToken && accessToken.accessToken)
+		_delete(accessToken, taskToRemove);
+
+	return getToken(msal(), refreshTrigger, _delete);
 }
 
 function storeTask(taskToStore) {

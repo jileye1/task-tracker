@@ -16,7 +16,7 @@ module.exports = async function (context, req, projects) {
 	const database = client.database(databaseId);
 	const container = database.container("tasks");
 
-	const id = req.query.id;
+	const id = req.params.id;
 
 	// get JWT
 	const jwt = String(req.headers.authorization).split(" ")[1];
@@ -34,7 +34,7 @@ module.exports = async function (context, req, projects) {
 		(member, index) => member.id == userId
 	);
 
-	if (userInProject || project.id === "951bc569-0981-45af-a10c-a5fc61ab72f7") {
+	if (userInProject) {
 		// authorised: do deletion
 		const result = await container.item(id, project.id).delete();
 

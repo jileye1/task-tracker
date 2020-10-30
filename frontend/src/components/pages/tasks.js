@@ -11,10 +11,8 @@ import Archive from "../tasks/archive";
 // import layout
 import Page from "../layout/page";
 
-// Dialog for editing task
 import Editor from "../tasks/editor";
-
-// dialog for moving
+import TaskView from "../tasks/taskView";
 import MoveModal from "../tasks/move";
 
 // notification for adding/editing
@@ -22,6 +20,7 @@ import TaskNotification from "../tasks/notification";
 
 // import API
 import API from "../../api";
+import { getActive } from "../../lib/projects";
 
 // import uuid
 import { v4 as uuidv4 } from "uuid";
@@ -34,56 +33,86 @@ class Tasks extends React.Component {
 	state = {
 		tasks: [],
 		showEditor: false,
+		showTaskView: false,
+		showMove: false,
+		showNotify: false,
 		activeTask: null,
 		editorNewTaskStatus: null,
 		members: [],
-		showMove: false,
-		showNotify: false,
 		notifyStatus: "unauthorised",
 		notifyAction: "add",
 	};
 
 	componentDidMount() {
-		// get localstorage tasks
-		const prefs = JSON.parse(localStorage.getItem("user.prefs"));
-		const projectId = (prefs && prefs.project) || config.dummyProjectId;
+		let activeProj;
 
-		const storedTasks = JSON.parse(localStorage.getItem(`${projectId}.tasks`));
+		// get initial project to combat race conditions
+		const initial = this.props.initialProject;
 
-		if (storedTasks && storedTasks.length > 0) {
-			this.setState({
-				tasks: storedTasks,
-			});
+		if (initial) {
+			activeProj = initial;
+		} else {
+			// get localstorage tasks
+			activeProj = getActive();
 		}
 
-		// We try to get the active project to access its members for task assignment.
-		let projects = JSON.parse(localStorage.getItem("projects"));
+		if (activeProj) {
+			const projectId = activeProj.id;
 
-		if (projects){
-			const activeProjIndex = projects.findIndex((project) => project.id === projectId);
-			if (activeProjIndex > -1){
-				if (projects[activeProjIndex].members && projects[activeProjIndex].members.length > 0) {
-					this.setState({
-						members: projects[activeProjIndex].members,
+			const storedTasks = JSON.parse(
+				localStorage.getItem(`${projectId}.tasks`)
+			);
+
+			if (storedTasks && storedTasks.length > 0) {
+				this.setState({
+					tasks: storedTasks,
+				});
+			}
+
+			// We try to get the active project to access its members for task assignment.
+			if (activeProj.members && activeProj.members.length > 0) {
+				// Access user info for each member to get their name and email as well.
+				let usersInProject = [];
+				for (let i = 0; i < activeProj.members.length; i++) {
+					API.getUser(activeProj.members[i].id).then((user) => {
+						usersInProject.push({
+							id: activeProj.members[i].id,
+							role: activeProj.members[i].role,
+							admin: activeProj.members[i].admin,
+							name: user.name,
+							email: user.email,
+						});
 					});
 				}
+				this.setState({
+					members: usersInProject,
+				});
 			}
+
+			// start task fetch
+			this.fetchAllTasks();
 		}
-		// start task fetch
-		this.fetchAllTasks();
 	}
 
 	/**
 	 * Performs the fetch
 	 */
 	fetchAllTasks() {
-		// project id from personal preferences
-		const prefs = JSON.parse(localStorage.getItem("user.prefs"));
-		const projectId = (prefs && prefs.project) || config.dummyProjectId;
+		const projectId = getActive().id;
 
-		API.fetchTasks(projectId).then((tasks) => {
-			if (typeof tasks === "object") {
+		API.fetchTasks(projectId, this.props.accessToken).then((tasks) => {
+			if (typeof tasks === "object" && tasks.length >= 0) {
 				this.setState({ tasks: tasks });
+			} else if (tasks === "deleted") {
+				// clear tasks
+				this.setState({ tasks: [] });
+
+				// set new active project if possible
+				getActive();
+				console.log("deleted project");
+
+				// request redirect to onboarding
+				this.props.projectDeleted();
 			}
 		});
 	}
@@ -100,7 +129,7 @@ class Tasks extends React.Component {
 		};
 
 		// TODO: make API call to add task in DB
-		API.addTask(newTaskWithID).then((status) => {
+		API.addTask(newTaskWithID, this.props.accessToken).then((status) => {
 			if (status === "success")
 				this.setState({
 					tasks: this.state.tasks.concat(newTaskWithID),
@@ -110,14 +139,14 @@ class Tasks extends React.Component {
 		});
 	}
 
-	editTask(editedTask) {
+	async editTask(editedTask) {
 		const location = this.state.tasks.findIndex(
 			(task) => task.id === editedTask.id
 		);
 
 		// api call
-		API.updateTask(editedTask).then((status) => {
-			if (status === "success")
+		return API.updateTask(editedTask, this.props.accessToken).then((status) => {
+			if (status === "success") {
 				this.setState(
 					update(this.state, {
 						tasks: {
@@ -127,8 +156,26 @@ class Tasks extends React.Component {
 						},
 					})
 				);
+				return "success";
+			}
 
 			this.showNotification(status, "edit");
+			return "failed";
+		});
+	}
+
+	/**
+	 * Edits a task with an updated timelog. Calls editTask and then modifies
+	 * activeTask to update the task viewer.
+	 *
+	 * @param {Object} taskToEdit target to modify
+	 */
+	editLog(taskToEdit) {
+		// call editTask
+		this.editTask(taskToEdit).then((status) => {
+			if (status === "success") {
+				this.setState({ activeTask: taskToEdit });
+			}
 		});
 	}
 
@@ -148,7 +195,7 @@ class Tasks extends React.Component {
 		};
 
 		// api call
-		API.updateTask(movedTask).then((status) => {
+		API.updateTask(movedTask, this.props.accessToken).then((status) => {
 			if (status === "success")
 				this.setState(
 					update(this.state, {
@@ -169,7 +216,7 @@ class Tasks extends React.Component {
 			(task) => task.id !== taskToDelete.id
 		);
 
-		API.removeTask(taskToDelete).then((status) => {
+		API.removeTask(taskToDelete, this.props.accessToken).then((status) => {
 			if (status === "success")
 				this.setState({
 					tasks: without,
@@ -186,6 +233,14 @@ class Tasks extends React.Component {
 
 	showEditor() {
 		this.setState({ showEditor: true });
+	}
+
+	hideTaskView() {
+		this.setState({ showTaskView: false, activeTask: null });
+	}
+
+	showTaskView() {
+		this.setState({ showTaskView: true });
 	}
 
 	showMove() {
@@ -209,7 +264,7 @@ class Tasks extends React.Component {
 			});
 
 			clearInterval(timer);
-		}, 2000);
+		}, 4000);
 	}
 
 	addTaskButton(category) {
@@ -229,6 +284,15 @@ class Tasks extends React.Component {
 				editorNewTaskStatus: null,
 			},
 			this.showEditor
+		);
+	}
+
+	viewTaskButton(task) {
+		this.setState(
+			{
+				activeTask: task,
+			},
+			this.showTaskView
 		);
 	}
 
@@ -260,6 +324,7 @@ class Tasks extends React.Component {
 								}
 								moveTask={this.moveTaskButton.bind(this)}
 								deleteTask={this.deleteTask.bind(this)}
+								viewTask={this.viewTaskButton.bind(this)}
 							/>
 						</Columns.Column>
 					</Columns>
@@ -269,6 +334,7 @@ class Tasks extends React.Component {
 						editTask={this.editTaskButton.bind(this)}
 						archiveTask={this.archiveTask.bind(this)}
 						moveTask={this.moveTaskButton.bind(this)}
+						viewTask={this.viewTaskButton.bind(this)}
 					/>
 					<Editor
 						show={this.state.showEditor}
@@ -278,6 +344,14 @@ class Tasks extends React.Component {
 						addTask={this.addTask.bind(this)}
 						editTask={this.editTask.bind(this)}
 						hideEditor={this.hideEditor.bind(this)}
+					/>
+					<TaskView
+						show={this.state.showTaskView}
+						task={this.state.activeTask}
+						editLog={this.editLog.bind(this)}
+						members={this.state.members}
+						hideView={this.hideTaskView.bind(this)}
+						account={this.props.msal.getAccount()}
 					/>
 					<MoveModal
 						show={this.state.showMove}
