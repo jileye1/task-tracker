@@ -75,7 +75,7 @@ export default class ProjectSettings extends React.Component {
 		const currentUser = JSON.parse(localStorage.getItem("user.info"));
 
 		this.state.active.members.forEach((person) => {
-			if (person.id === currentUser.Id) {
+			if (currentUser && person.id === currentUser.Id) {
 				this._addPerson({
 					...currentUser,
 					admin: person.admin,
