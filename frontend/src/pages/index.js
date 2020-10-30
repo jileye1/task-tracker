@@ -12,7 +12,7 @@ import Loading from "../components/pages/loading";
 import Onboard from "../components/projects/onboard";
 
 // get msal obj to validate login
-import { msal, loginRequest } from "../auth/provider";
+import { msal, loginRequest, apiRequest } from "../auth/provider";
 
 // set up lazy components
 const Tasks = React.lazy(() => import("../components/pages/tasks"));
@@ -27,15 +27,21 @@ const Lazy = ({ Component, ...props }) => (
 );
 
 // set up router
-const Content = ({ msalObj, projectDeleted, initialProject }) => (
+const Content = ({ msalObj, projectDeleted, initialProject, accessToken }) => (
 	<Router style={{ height: "100%" }}>
-		<Dashboard path="/" msal={msalObj} initialProj={initialProject} />
+		<Dashboard
+			path="/"
+			msal={msalObj}
+			initialProj={initialProject}
+			accessToken={accessToken}
+		/>
 		<Lazy
 			Component={Tasks}
 			path="/tasks"
 			msal={msalObj}
 			projectDeleted={projectDeleted}
 			initialProj={initialProject}
+			accessToken={accessToken}
 		/>
 		<Lazy
 			path="settings"
@@ -43,9 +49,15 @@ const Content = ({ msalObj, projectDeleted, initialProject }) => (
 			logoutFunction={() => msalObj.logout()}
 			account={msalObj.getAccount()}
 			projectDeleted={projectDeleted}
+			accessToken={accessToken}
 		/>
-		<Lazy path="projects" Component={Projects} msal={msalObj} />
-		<Lazy path="graphs" Component={Graphs} />
+		<Lazy
+			path="projects"
+			Component={Projects}
+			msal={msalObj}
+			accessToken={accessToken}
+		/>
+		<Lazy path="graphs" Component={Graphs} accessToken={accessToken} />
 	</Router>
 );
 
@@ -98,68 +110,91 @@ class Home extends React.Component {
 			// set active project
 			setActive();
 
-			const mustUpdateUserDB = JSON.parse(
-				localStorage.getItem("user.info.update")
-			);
-
-			if (mustUpdateUserDB) {
-				// get user data from MSAL
-				const user = {
-					id: msalObj.getAccount().accountIdentifier,
-					name: msalObj.getAccount().name,
-					email: msalObj.getAccount().idToken.emails[0],
-				};
-
-				// call API
-				API.updateUser(user).then((res) => {
-					if (res === "success") {
-						localStorage.setItem("user.info.update", "false");
-					}
+			// perform initial fetch
+			msalObj
+				.acquireTokenSilent(apiRequest)
+				.then((token) => this.initialFetch(msalObj, token))
+				.catch((error) => {
+					msalObj.acquireTokenRedirect(apiRequest);
 				});
-			}
-
-			// get projects list
-			const projects = JSON.parse(localStorage.getItem("projects"));
-
-			if (projects && projects.length > 0) {
-				// if we have projects, we must have an active project
-				this.setState({
-					content: (
-						<Content
-							msalObj={msalObj}
-							projectDeleted={this.projectDeleted.bind(this)}
-						/>
-					),
-				});
-			} else {
-				// if no projects in storage
-				// fetch from API (may require redirect)
-				API.fetchProjects().then((projects) => {
-					if (projects && projects.length > 0) {
-						// we got a project back
-						// set an active project
-						setActive();
-
-						// set page to show router
-						this.setState({ content: <Content msalObj={msalObj} /> });
-					} else {
-						// we got nothing, so show new project prompt
-						this.setState({
-							content: (
-								<Onboard
-									msal={msalObj}
-									projectTrigger={this.projectCreated.bind(this)}
-								/>
-							),
-						});
-					}
-				});
-			}
 		} else {
 			this.setState({
 				content: (
 					<Landing loginFunction={() => msalObj.loginRedirect(loginRequest)} />
 				),
+			});
+		}
+	}
+
+	initialFetch(msalObj, accessToken) {
+		const mustUpdateUserDB = JSON.parse(
+			localStorage.getItem("user.info.update")
+		);
+
+		if (mustUpdateUserDB) {
+			// get user data from MSAL
+			const user = {
+				id: msalObj.getAccount().accountIdentifier,
+				name: msalObj.getAccount().name,
+				email: msalObj.getAccount().idToken.emails[0],
+			};
+
+			// call API
+			API.updateUser(user, accessToken).then((res) => {
+				if (res === "success") {
+					localStorage.setItem("user.info.update", "false");
+				}
+			});
+		}
+
+		// get projects list
+		const projects = JSON.parse(localStorage.getItem("projects"));
+
+		if (projects && projects.length > 0) {
+			// if we have projects, we must have an active project
+			this.setState({
+				content: (
+					<Content
+						msalObj={msalObj}
+						projectDeleted={this.projectDeleted.bind(this)}
+						accessToken={accessToken}
+					/>
+				),
+			});
+		} else {
+			// if no projects in storage
+			// fetch from API (may require redirect)
+			API.fetchProjects(
+				msalObj.getAccount().accountIdentifier,
+				accessToken
+			).then((projects) => {
+				if (projects && projects.length > 0) {
+					// we got a project back
+					// set an active project
+					setActive();
+
+					// set page to show router
+					this.setState({
+						content: (
+							<Content
+								msalObj={msalObj}
+								projectDeleted={this.projectDeleted.bind(this)}
+								accessToken={accessToken}
+							/>
+						),
+					});
+				} else {
+					// we got nothing, so show new project prompt
+					this.setState({
+						content: (
+							<Onboard
+								msal={msalObj}
+								projectTrigger={this.projectCreated.bind(this)}
+								accessToken={accessToken}
+							/>
+						),
+					});
+				}
 			});
 		}
 	}

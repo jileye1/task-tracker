@@ -100,7 +100,7 @@ class Tasks extends React.Component {
 	fetchAllTasks() {
 		const projectId = getActive().id;
 
-		API.fetchTasks(projectId).then((tasks) => {
+		API.fetchTasks(projectId, this.props.accessToken).then((tasks) => {
 			if (typeof tasks === "object" && tasks.length >= 0) {
 				this.setState({ tasks: tasks });
 			} else if (tasks === "deleted") {
@@ -129,7 +129,7 @@ class Tasks extends React.Component {
 		};
 
 		// TODO: make API call to add task in DB
-		API.addTask(newTaskWithID).then((status) => {
+		API.addTask(newTaskWithID, this.props.accessToken).then((status) => {
 			if (status === "success")
 				this.setState({
 					tasks: this.state.tasks.concat(newTaskWithID),
@@ -145,7 +145,7 @@ class Tasks extends React.Component {
 		);
 
 		// api call
-		return API.updateTask(editedTask).then((status) => {
+		return API.updateTask(editedTask, this.props.accessToken).then((status) => {
 			if (status === "success") {
 				this.setState(
 					update(this.state, {
@@ -195,7 +195,7 @@ class Tasks extends React.Component {
 		};
 
 		// api call
-		API.updateTask(movedTask).then((status) => {
+		API.updateTask(movedTask, this.props.accessToken).then((status) => {
 			if (status === "success")
 				this.setState(
 					update(this.state, {
@@ -216,7 +216,7 @@ class Tasks extends React.Component {
 			(task) => task.id !== taskToDelete.id
 		);
 
-		API.removeTask(taskToDelete).then((status) => {
+		API.removeTask(taskToDelete, this.props.accessToken).then((status) => {
 			if (status === "success")
 				this.setState({
 					tasks: without,

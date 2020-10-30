@@ -7,8 +7,9 @@ import { getActive, clearProjectStores } from "../lib/projects";
  * Will return null if unauthorised, the project doesn't exist, etc.
  *
  * @param {String} projectId UUID for the project to fetch from
+ * @param {Object} accessToken MSAL API access - optional
  */
-async function fetchTasks(projectId) {
+async function fetchTasks(projectId, accessToken = null) {
 	/**
 	 * Private function to actually perform a fetch after getting an access token
 	 *
@@ -62,6 +63,9 @@ async function fetchTasks(projectId) {
 			.catch((error) => devOffline());
 	}
 
+	// shortcut if we have accessToken
+	if (accessToken && accessToken.accessToken) return _get(accessToken);
+
 	// acquire token silently: i.e. get the token if we have one already
 	// this will fail over to going through a redirect flow if no token is present
 	// we can't chain an API action during a redirect as it will be interrupted
@@ -80,7 +84,7 @@ async function fetchTasks(projectId) {
  *
  * @param {Object} taskToAdd produced from editor dialogue; a minimal task
  */
-async function addTask(taskToAdd) {
+async function addTask(taskToAdd, accessToken = null) {
 	// get project ID
 	const projectId = getActive().id;
 
@@ -91,7 +95,7 @@ async function addTask(taskToAdd) {
 	};
 
 	// call an update
-	return updateTask(newTask);
+	return updateTask(newTask, accessToken);
 }
 
 /**
@@ -100,7 +104,7 @@ async function addTask(taskToAdd) {
  *
  * @param {Object} taskToUpdate a task object to update or add
  */
-async function updateTask(taskToUpdate) {
+async function updateTask(taskToUpdate, accessToken = null) {
 	async function _update(token, task) {
 		return fetch(
 			`${config.apiUrl}/${config.endpoints.task}/${task.id}?projectId=${taskToUpdate.projectId}`,
@@ -136,6 +140,9 @@ async function updateTask(taskToUpdate) {
 			.catch((_) => devOffline());
 	}
 
+	if (accessToken && accessToken.accessToken)
+		return _update(accessToken, taskToUpdate);
+
 	// acquire token silently: i.e. get the token if we have one already
 	// this will fail over to going through a redirect flow if no token is present
 	// we can't chain an API action during a redirect as it will be interrupted
@@ -149,7 +156,7 @@ async function updateTask(taskToUpdate) {
 		});
 }
 
-async function removeTask(taskToRemove) {
+async function removeTask(taskToRemove, accessToken = null) {
 	async function _delete(token, task) {
 		return fetch(
 			`${config.apiUrl}/${config.endpoints.task}/${task.id}?projectId=${task.projectId}`,
@@ -183,6 +190,9 @@ async function removeTask(taskToRemove) {
 			})
 			.catch((_) => devOffline());
 	}
+
+	if (accessToken && accessToken.accessToken)
+		_delete(accessToken, taskToRemove);
 
 	// acquire token silently: i.e. get the token if we have one already
 	// this will fail over to going through a redirect flow if no token is present

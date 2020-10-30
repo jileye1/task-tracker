@@ -1,8 +1,13 @@
 import { setActive } from "../lib/projects";
 import { msal, apiRequest, devOffline, config } from "./lib";
 
-// projects
-export async function fetchProjects(id) {
+/**
+ * Fetches all projects for a certain user.
+ *
+ * @param {String} id user's UUID for whom to fetch tasks. Will get it from MSAL otherwise.
+ * @param {Object} accessToken MSAL access token for API. Prevents duplicate token fetch.
+ */
+export async function fetchProjects(id = null, accessToken = null) {
 	// gets actual tasks
 	async function _get(token, userId) {
 		return fetch(
@@ -42,6 +47,8 @@ export async function fetchProjects(id) {
 
 	// get user info
 	const userId = id ? id : msal().getAccount().accountIdentifier;
+
+	if (accessToken && accessToken.accessToken) return _get(accessToken, userId);
 
 	return msal()
 		.acquireTokenSilent(apiRequest)

@@ -44,6 +44,12 @@ export function setActive() {
 
 	// select first project in projects store
 	if (projects && projects.length > 0) {
+		// don't overwrite existing prefs
+		if (prefs.project) {
+			const found = projects.find((project) => project.id === prefs.project);
+			if (found) return;
+		}
+
 		const project = projects[0];
 		let newPrefs;
 

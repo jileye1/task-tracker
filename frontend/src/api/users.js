@@ -6,7 +6,7 @@ import { msal, apiRequest, devOffline, config } from "./lib";
  * @param {Object} user a user's information as gathered from MSAL
  * @param {Object} accessToken MSAL access token - can be undefined if not in an MSAL context
  */
-export async function updateUser(user, accessToken) {
+export async function updateUser(user, accessToken = null) {
 	async function _update(user, token) {
 		return fetch(`${config.apiUrl}/${config.endpoints.user}/${user.id}`, {
 			method: "PUT",
@@ -29,16 +29,14 @@ export async function updateUser(user, accessToken) {
 	const msalObj = msal();
 
 	// check if token
-	if (accessToken) {
-		return _update(user, accessToken);
-	} else {
-		return msalObj
-			.acquireTokenSilent(apiRequest)
-			.then((token) => _update(user, token.accessToken))
-			.catch((error) => {
-				msalObj.acquireTokenRedirect(apiRequest);
-			});
-	}
+	if (accessToken && accessToken.accessToken) return _update(user, accessToken);
+
+	return msalObj
+		.acquireTokenSilent(apiRequest)
+		.then((token) => _update(user, token.accessToken))
+		.catch((error) => {
+			msalObj.acquireTokenRedirect(apiRequest);
+		});
 }
 
 /**
@@ -47,7 +45,7 @@ export async function updateUser(user, accessToken) {
  * @param {*} id UUIDv4 which points to a user
  * @returns undefined if error or no user, user object if a user is found
  */
-export async function getUser(id) {
+export async function getUser(id, accessToken = null) {
 	async function _get(token) {
 		return fetch(`${config.apiUrl}/${config.endpoints.user}/${id}`, {
 			method: "GET",
@@ -88,6 +86,8 @@ export async function getUser(id) {
 	}
 
 	// call API
+	if (accessToken && accessToken.accessToken) _get(accessToken);
+
 	const msalObj = msal();
 
 	return msalObj
@@ -104,7 +104,7 @@ export async function getUser(id) {
  * @param {String} email a **single** email for a registed user
  * @returns undefined if not found, a user object if found
  */
-export async function getUserByEmail(email) {
+export async function getUserByEmail(email, accessToken = null) {
 	async function _get(token) {
 		return fetch(`${config.apiUrl}/${config.endpoints.user}?email=${email}`, {
 			method: "GET",
@@ -160,6 +160,8 @@ export async function getUserByEmail(email) {
 	}
 
 	// call API
+	if (accessToken && accessToken.accessToken) _get(accessToken);
+
 	const msalObj = msal();
 
 	return msalObj
