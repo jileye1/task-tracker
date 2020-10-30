@@ -41,7 +41,10 @@ class Editor extends React.Component {
 		if (shouldSave) {
 			// use new task status to determine if add or edit
 			if (!this.state.newTaskStatus) {
-				this.props.editTask(this.state.task);
+				this.props.editTask({
+					...this.state.task,
+					estimate: Math.abs(this.state.task.estimate),
+				});
 			} else {
 				// add status
 				const status = this.state.newTaskStatus;
@@ -49,6 +52,7 @@ class Editor extends React.Component {
 				const newTask = {
 					...this.state.task,
 					status: status,
+					estimate: Math.abs(this.state.task.estimate),
 				};
 
 				this.props.addTask(newTask);
